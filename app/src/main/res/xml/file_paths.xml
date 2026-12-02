@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Imported source images and camera captures. -->
+    <files-path name="sources" path="sources/" />
+    <!-- Temporary PDF before it is published to Downloads. -->
+    <cache-path name="exports" path="exports/" />
+    <!-- Legacy (Android 9 and below) public Downloads folder. -->
+    <external-path name="downloads" path="Download/" />
+</paths>
