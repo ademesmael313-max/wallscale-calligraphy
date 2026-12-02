@@ -1,1 +1,38 @@
-# wallscale-calligraphy
+# WallScale Calligraphy
+
+A native Android app for turning calligraphy artwork into accurately scaled, labeled paper tiles for wall tracing. Built with Kotlin, Jetpack Compose, Material 3, Android `PdfDocument`, and a small MVVM state layer.
+
+## Open in Android Studio
+
+1. Open this repository as a project in Android Studio (Koala or newer recommended).
+2. Let Gradle sync. The project uses Android Gradle Plugin 8.7.3, Kotlin 2.0.21, compile SDK 35, and JDK 17.
+3. Run the `app` configuration on an Android 8.0+ device/emulator.
+
+## Workflow
+
+- Pick an image from the system photo picker or take a camera photo. The image is copied into app-private storage so PDF rendering can region-decode it later.
+- Crop/trim, optionally lock the crop to the wall aspect ratio, mirror horizontally, and tune brightness/contrast.
+- Enter wall dimensions. **Fit whole design** preserves the source aspect ratio inside that wall; **Exact dimensions** maps the design to the exact width and height.
+- Choose A4/A3/A2 in portrait or landscape, or enter a custom sheet size in cm/mm.
+- Set overlap and an optional real-world grid cell. The live preview shows row/column labels and updates as settings change.
+- Export a PDF. Page 1 is the assembly map; the remaining pages are one physical sheet each. Print at **Actual size / 100%**, not “fit to page”. The PDF is saved in `Downloads/WallScaleCalligraphy` and can be shared from the completion prompt.
+- Use Screen trace for a single tile view with optional grid, brightness/contrast, dim control, and keep-screen-on behavior.
+
+## Scaling and memory notes
+
+`TilingMath` is pure Kotlin and uses centimetres for physical layout. Neighboring sheet origins advance by `sheet size - overlap`; artwork is centred in the resulting paper coverage. Every tile has an alphanumeric label and a clipped design intersection. The exporter converts centimetres to PDF points at 72 points/inch, yielding true 1:1 print dimensions.
+
+`BitmapLoader` reads EXIF orientation, keeps a sampled preview for Compose, and uses `BitmapRegionDecoder` to decode only the source pixels needed for each PDF sheet. This avoids holding a full-resolution working bitmap for every page. The original image is retained in app-private storage while the app runs. Low effective source DPI is surfaced before export.
+
+## Project layout
+
+- `model/Models.kt` — project, image, paper, crop and tiling models
+- `util/TilingMath.kt` — wall/paper calculations and tile coordinates
+- `util/BitmapLoader.kt`, `TileRenderer.kt` — oriented, bounded image decoding
+- `util/PdfExporter.kt` — assembly map and exact-size page rendering
+- `ui/WallScaleViewModel.kt` — configuration state, image import, and export lifecycle
+- `MainActivity.kt`, `ui/GridPreview.kt` — Compose app and interactive workflow
+
+## Tests
+
+`app/src/test` includes pure JVM tests for paper dimensions, aspect-ratio behavior, overlap, labels, and custom units. Run from Android Studio or with `./gradlew test` when a JDK/Android SDK is configured.
