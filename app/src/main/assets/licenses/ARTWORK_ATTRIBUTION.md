@@ -1,19 +1,13 @@
 # Built-in calligraphy sample artwork attribution
 
-The three bundled sample designs are cropped excerpts of Arabic honorific calligraphy artwork:
+The app includes **62 ornate Arabic honorific designs**, including alternate rounded and square compositions. Each design appears in the searchable sample gallery with its Arabic text, transliteration, and collection category.
 
-- Salawat: ṣallallāhu ʿalayhi wa ʿalā ālih
-- Glorification: subḥānahu wa taʿālā
-- Blessing: raḍiyallāhu ʿanhu
+**Artwork author and copyright:** BaAlwi Heritage (ID); Waqf 2026 by Ba Alawi Masters Heritage Trust.
 
-**Artwork author and copyright:** BaAlwi Heritage (ID), © 2026.
+**Original artwork:** [Arabic honorific ligatures](https://github.com/baalwi-id/arabic-honorific-ligatures), by BaAlwi Heritage (ID). The individual ornate SVG source files are from the `arabic-honorific-ligatures` npm package, version 1.4.1 (`svg/ornate/`). Package listing: https://www.npmjs.com/package/arabic-honorific-ligatures .
 
-**Original artwork project:** [Arabic honorific ligatures](https://github.com/baalwi-id/arabic-honorific-ligatures), by BaAlwi Heritage (ID).
+**License:** Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ . The source project's notice is included as `BAALWI-ARTWORK-LICENSE.txt`, and a copy of the full license text is included as `CC-BY-4.0.txt`. Only the ornate CC BY 4.0 style is included; the package's elongated OFL style is not bundled.
 
-**Image source used for these sample excerpts:** [ArabicHonorificsComplete](https://github.com/eraduz/ArabicHonorificsComplete), which credits the above artwork and author. The excerpts were cropped from its public group specimens (see `images/group-sal-light.png`, `images/group-alh-light.png`, and `images/group-rad-light.png`).
+**Changes:** The original ornate SVG paths were rasterized to high-resolution grayscale PNG masters (maximum long edge 5000 px) for the app's image import and PDF tiling pipeline. Smaller PNG thumbnails are used in the gallery. The vector artwork was not redrawn.
 
-**License:** Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ . A copy of the license text is included as `CC-BY-4.0.txt`.
-
-**Changes:** The sample art was cropped from multi-glyph specimen images and given white padding for use as individual app samples. The artwork itself was not redrawn.
-
-Required attribution: “Artwork © 2026 BaAlwi Heritage (ID), from [Arabic honorific ligatures](https://github.com/baalwi-id/arabic-honorific-ligatures), via [ArabicHonorificsComplete](https://github.com/eraduz/ArabicHonorificsComplete), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped excerpts.”
+Required attribution: “Arabic honorific calligraphy artwork © 2026 BaAlwi Heritage (ID), from [arabic-honorific-ligatures](https://github.com/baalwi-id/arabic-honorific-ligatures), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rasterized for WallScale Calligraphy.”

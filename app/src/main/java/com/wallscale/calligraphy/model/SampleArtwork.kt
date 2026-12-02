@@ -8,6 +8,7 @@ data class SampleArtwork(
     val title: String,
     val subtitle: String,
     val arabic: String,
-    val fileName: String,
+    /** Full-resolution rasterized asset kept in app assets for tiling/PDF export. */
+    val assetPath: String,
     @DrawableRes val drawableRes: Int
 )

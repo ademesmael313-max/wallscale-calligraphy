@@ -126,7 +126,6 @@ import com.wallscale.calligraphy.model.LengthUnit
 import com.wallscale.calligraphy.model.PageOrientation
 import com.wallscale.calligraphy.model.PaperPreset
 import com.wallscale.calligraphy.model.ScaleMode
-import com.wallscale.calligraphy.model.SampleArtwork
 import com.wallscale.calligraphy.model.TilingResult
 import com.wallscale.calligraphy.ui.GridPreview
 import com.wallscale.calligraphy.ui.SampleGalleryDialog
@@ -148,33 +147,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-
-private val builtInSamples = listOf(
-    SampleArtwork(
-        id = "salawat",
-        title = "Salawat",
-        subtitle = "ṣallallāhu ʿalayhi wa ʿalā ālih",
-        arabic = "صلى الله عليه وعلى آله",
-        fileName = "sample_salawat.png",
-        drawableRes = R.drawable.sample_salat
-    ),
-    SampleArtwork(
-        id = "subhanahu",
-        title = "Glorification",
-        subtitle = "subḥānahu wa taʿālā",
-        arabic = "سبحانه وتعالى",
-        fileName = "sample_glorification.png",
-        drawableRes = R.drawable.sample_subhanahu
-    ),
-    SampleArtwork(
-        id = "radi",
-        title = "Blessing",
-        subtitle = "raḍiyallāhu ʿanhu",
-        arabic = "رضي الله عنه",
-        fileName = "sample_blessing.png",
-        drawableRes = R.drawable.sample_radi
-    )
-)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -294,7 +266,7 @@ private fun WallScaleApp(viewModel: WallScaleViewModel = viewModel()) {
 
     if (showSamples) {
         SampleGalleryDialog(
-            samples = builtInSamples,
+            samples = SampleCatalog.all,
             onDismiss = { showSamples = false },
             onSelect = { sample ->
                 showSamples = false
@@ -476,7 +448,7 @@ private fun ImageTools(
             }
         }
         OutlinedButton(onClick = onSamples, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
-            Icon(Icons.Default.GridOn, null, Modifier.size(18.dp)); Spacer(Modifier.width(7.dp)); Text("Explore calligraphy samples")
+            Icon(Icons.Default.GridOn, null, Modifier.size(18.dp)); Spacer(Modifier.width(7.dp)); Text("Explore ${SampleCatalog.all.size} calligraphy designs")
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             ToolButton("Crop / trim", Icons.Default.Crop, onCrop, enabled = state.source != null, modifier = Modifier.weight(1f))

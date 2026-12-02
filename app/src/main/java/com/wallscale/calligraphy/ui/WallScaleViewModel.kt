@@ -171,8 +171,8 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
             try {
                 val file = withContext(Dispatchers.IO) {
                     val dir = File(getApplication<Application>().filesDir, "sources").apply { mkdirs() }
-                    val target = File(dir, sample.fileName)
-                    getApplication<Application>().resources.openRawResource(sample.drawableRes).use { input ->
+                    val target = File(dir, "sample_${sample.id}.png")
+                    getApplication<Application>().assets.open(sample.assetPath).use { input ->
                         target.outputStream().use { input.copyTo(it) }
                     }
                     target
@@ -234,6 +234,8 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
 
     private suspend fun importFile(file: File) {
         val source = withContext(Dispatchers.IO) { loader.readSource(file) }
+        val oldPreview = _uiState.value.previewBitmap
+        tileCache.evictAll()
         _uiState.update {
             it.copy(
                 source = source,
@@ -246,6 +248,7 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
                 message = "Image loaded: ${source.width} x ${source.height} px"
             )
         }
+        oldPreview?.takeIf { !it.isRecycled }?.recycle()
         refreshPreview()
     }
 
