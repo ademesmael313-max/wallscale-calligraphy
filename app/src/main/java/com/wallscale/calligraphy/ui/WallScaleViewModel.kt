@@ -13,6 +13,7 @@ import com.wallscale.calligraphy.model.PageOrientation
 import com.wallscale.calligraphy.model.PaperPreset
 import com.wallscale.calligraphy.model.ScaleMode
 import com.wallscale.calligraphy.model.SourceImage
+import com.wallscale.calligraphy.model.SampleArtwork
 import com.wallscale.calligraphy.model.TilingResult
 import com.wallscale.calligraphy.util.BitmapLoader
 import com.wallscale.calligraphy.util.ExportRequest
@@ -162,6 +163,29 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
     private var pendingCapture: File? = null
 
     // ---------------------------------------------------------------- image input
+
+    /** Copies a bundled, attributed sample into private storage and loads it normally. */
+    fun onSampleSelected(sample: SampleArtwork) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, message = null) }
+            try {
+                val file = withContext(Dispatchers.IO) {
+                    val dir = File(getApplication<Application>().filesDir, "sources").apply { mkdirs() }
+                    val target = File(dir, sample.fileName)
+                    getApplication<Application>().resources.openRawResource(sample.drawableRes).use { input ->
+                        target.outputStream().use { input.copyTo(it) }
+                    }
+                    target
+                }
+                importFile(file)
+                _uiState.update { it.copy(message = "${sample.title} sample loaded") }
+            } catch (t: Throwable) {
+                _uiState.update {
+                    it.copy(isLoading = false, message = "Could not load sample: ${t.message}")
+                }
+            }
+        }
+    }
 
     fun onImagePicked(uri: Uri) {
         viewModelScope.launch {

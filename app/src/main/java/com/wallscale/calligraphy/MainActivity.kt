@@ -113,6 +113,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.IntOffset
@@ -125,8 +126,10 @@ import com.wallscale.calligraphy.model.LengthUnit
 import com.wallscale.calligraphy.model.PageOrientation
 import com.wallscale.calligraphy.model.PaperPreset
 import com.wallscale.calligraphy.model.ScaleMode
+import com.wallscale.calligraphy.model.SampleArtwork
 import com.wallscale.calligraphy.model.TilingResult
 import com.wallscale.calligraphy.ui.GridPreview
+import com.wallscale.calligraphy.ui.SampleGalleryDialog
 import com.wallscale.calligraphy.ui.UiState
 import com.wallscale.calligraphy.ui.WallScaleViewModel
 import com.wallscale.calligraphy.ui.theme.WallScaleTheme
@@ -146,10 +149,38 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+private val builtInSamples = listOf(
+    SampleArtwork(
+        id = "salawat",
+        title = "Salawat",
+        subtitle = "ṣallallāhu ʿalayhi wa ʿalā ālih",
+        arabic = "صلى الله عليه وعلى آله",
+        fileName = "sample_salawat.png",
+        drawableRes = R.drawable.sample_salat
+    ),
+    SampleArtwork(
+        id = "subhanahu",
+        title = "Glorification",
+        subtitle = "subḥānahu wa taʿālā",
+        arabic = "سبحانه وتعالى",
+        fileName = "sample_glorification.png",
+        drawableRes = R.drawable.sample_subhanahu
+    ),
+    SampleArtwork(
+        id = "radi",
+        title = "Blessing",
+        subtitle = "raḍiyallāhu ʿanhu",
+        arabic = "رضي الله عنه",
+        fileName = "sample_blessing.png",
+        drawableRes = R.drawable.sample_radi
+    )
+)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun WallScaleApp(viewModel: WallScaleViewModel = viewModel()) {
     val state by viewModel.uiState.collectAsState()
+    var showSamples by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val snackbars = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -229,6 +260,7 @@ private fun WallScaleApp(viewModel: WallScaleViewModel = viewModel()) {
             ImageTools(
                 state = state,
                 onGallery = { galleryPicker.launch("image/*") },
+                onSamples = { showSamples = true },
                 onCamera = {
                     try {
                         cameraCapture.launch(viewModel.createCaptureTarget())
@@ -260,6 +292,16 @@ private fun WallScaleApp(viewModel: WallScaleViewModel = viewModel()) {
         }
     }
 
+    if (showSamples) {
+        SampleGalleryDialog(
+            samples = builtInSamples,
+            onDismiss = { showSamples = false },
+            onSelect = { sample ->
+                showSamples = false
+                viewModel.onSampleSelected(sample)
+            }
+        )
+    }
     if (state.isCropOpen) {
         CropDialog(
             bitmap = state.cropBitmap,
@@ -417,6 +459,7 @@ private fun PreviewSection(state: UiState, onPick: () -> Unit, onCrop: () -> Uni
 private fun ImageTools(
     state: UiState,
     onGallery: () -> Unit,
+    onSamples: () -> Unit,
     onCamera: () -> Unit,
     onCrop: () -> Unit,
     onFlip: (Boolean) -> Unit,
@@ -431,6 +474,9 @@ private fun ImageTools(
             OutlinedButton(onClick = onCamera, modifier = Modifier.weight(1f), shape = RoundedCornerShape(12.dp)) {
                 Icon(Icons.Default.Image, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Camera")
             }
+        }
+        OutlinedButton(onClick = onSamples, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
+            Icon(Icons.Default.GridOn, null, Modifier.size(18.dp)); Spacer(Modifier.width(7.dp)); Text("Explore calligraphy samples")
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             ToolButton("Crop / trim", Icons.Default.Crop, onCrop, enabled = state.source != null, modifier = Modifier.weight(1f))
