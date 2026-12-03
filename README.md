@@ -20,7 +20,7 @@ A native Android app for turning calligraphy artwork into accurately scaled, lab
 
 ## Scaling and memory notes
 
-`TilingMath` is pure Kotlin and uses centimetres for physical layout. Neighboring sheet origins advance by `sheet size - overlap`; artwork is centred in the resulting paper coverage. Every tile has an alphanumeric label and a clipped design intersection. The exporter converts centimetres to PDF points at 72 points/inch, yielding true 1:1 print dimensions.
+`TilingMath` is pure Kotlin and uses centimetres for physical layout. Neighboring sheet origins advance by `sheet size - overlap`; the sheet grid covers the wall (any width or height, including values that are not a whole number of sheets) and the artwork is centred on the wall. Because the grid is quantized, the outer sheets usually finish partway across the wall; the exporter marks that boundary with a labelled orange "Wall Edge" line, and grid labels are real wall coordinates in cm measured from the wall's top-left corner. Every tile has an alphanumeric label and a clipped design intersection. The exporter converts centimetres to PDF points at 72 points/inch, yielding true 1:1 print dimensions.
 
 `BitmapLoader` reads EXIF orientation, keeps a sampled preview for Compose, and uses `BitmapRegionDecoder` to decode only the source pixels needed for each PDF sheet. This avoids holding a full-resolution working bitmap for every page. The original image is retained in app-private storage while the app runs. Low effective source DPI is surfaced before export.
 

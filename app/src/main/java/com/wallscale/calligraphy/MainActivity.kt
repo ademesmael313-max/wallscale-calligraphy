@@ -107,6 +107,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -125,6 +126,7 @@ import com.wallscale.calligraphy.model.CropRect
 import com.wallscale.calligraphy.model.LengthUnit
 import com.wallscale.calligraphy.model.PageOrientation
 import com.wallscale.calligraphy.model.PaperPreset
+import com.wallscale.calligraphy.model.RectD
 import com.wallscale.calligraphy.model.ScaleMode
 import com.wallscale.calligraphy.model.TilingResult
 import com.wallscale.calligraphy.ui.GridPreview
@@ -133,6 +135,7 @@ import com.wallscale.calligraphy.ui.UiState
 import com.wallscale.calligraphy.ui.WallScaleViewModel
 import com.wallscale.calligraphy.ui.theme.WallScaleTheme
 import com.wallscale.calligraphy.util.ImageAdjust
+import com.wallscale.calligraphy.util.TilingMath
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.min
@@ -502,6 +505,11 @@ private fun WallSizeSection(state: UiState, vm: WallScaleViewModel) {
             Text("Artwork fits inside the wall at ${fmt(tile.designWidthCm)} × ${fmt(tile.designHeightCm)} cm, preserving its aspect ratio.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        if (tile.wallRectCm.left > 0.02 || tile.wallRectCm.top > 0.02) {
+            Text("The wall is not a whole number of sheets, so the outer sheets finish partway across it. " +
+                "The PDF marks that edge with a WALL EDGE line and labels the grid in wall coordinates (cm).",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 
@@ -581,7 +589,7 @@ private fun ExportSection(state: UiState, onExport: () -> Unit, onCancel: () -> 
                 Icon(Icons.Default.PictureAsPdf, null); Spacer(Modifier.width(7.dp)); Text("Export PDF")
             }
         }
-        Text("Includes assembly map, labeled ${state.tiling.sheetCount} sheet pages, grid and registration marks.",
+        Text("Includes assembly map, labeled ${state.tiling.sheetCount} sheet pages, wall-edge lines, grid and registration marks.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
@@ -779,8 +787,7 @@ private fun TraceDialog(state: UiState, viewModel: WallScaleViewModel, onDismiss
                         sheetH = tile?.rectCm?.height ?: 1.0,
                         tileLeftCm = tile?.rectCm?.left ?: 0.0,
                         tileTopCm = tile?.rectCm?.top ?: 0.0,
-                        gridOriginX = state.tiling.offsetX,
-                        gridOriginY = state.tiling.offsetY,
+                        wallRectCm = state.tiling.wallRectCm,
                         gridEnabled = state.gridEnabled,
                         cellCm = state.gridCellCm,
                         brightness = state.brightness,
@@ -818,7 +825,7 @@ private fun TraceDialog(state: UiState, viewModel: WallScaleViewModel, onDismiss
 private fun TraceTileView(
     bitmap: Bitmap?, sheetW: Double, sheetH: Double,
     tileLeftCm: Double, tileTopCm: Double,
-    gridOriginX: Double, gridOriginY: Double,
+    wallRectCm: RectD,
     gridEnabled: Boolean, cellCm: Double, brightness: Float, contrast: Float,
     modifier: Modifier = Modifier
 ) {
@@ -841,22 +848,97 @@ private fun TraceTileView(
                 }
             )
         }
-        if (gridEnabled && cellCm > 0.0) {
-            val cellW = drawW * (cellCm / sheetW).toFloat()
-            val cellH = drawH * (cellCm / sheetH).toFloat()
-            val xOffsetCm = ((gridOriginX - tileLeftCm) % cellCm + cellCm) % cellCm
-            val yOffsetCm = ((gridOriginY - tileTopCm) % cellCm + cellCm) % cellCm
-            var x = left + drawW * (xOffsetCm / sheetW).toFloat()
-            while (x <= left + drawW) {
-                drawLine(Color(0xA000BFA5), Offset(x, top), Offset(x, top + drawH), 1.dp.toPx())
-                x += cellW.coerceAtLeast(1f)
+        // Only the part of this fixed-size sheet that is really wall is gridded.
+        val wallLeftCm = maxOf(wallRectCm.left, tileLeftCm)
+        val wallRightCm = minOf(wallRectCm.right, tileLeftCm + sheetW)
+        val wallTopCm = maxOf(wallRectCm.top, tileTopCm)
+        val wallBottomCm = minOf(wallRectCm.bottom, tileTopCm + sheetH)
+        fun gx(cm: Double) = left + drawW * ((cm - tileLeftCm) / sheetW).toFloat()
+        fun gy(cm: Double) = top + drawH * ((cm - tileTopCm) / sheetH).toFloat()
+
+        if (gridEnabled && cellCm > 0.0 && wallRightCm > wallLeftCm && wallBottomCm > wallTopCm) {
+            val labelPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                color = android.graphics.Color.argb(220, 0, 105, 92)
+                textSize = 9.dp.toPx()
             }
-            var y = top + drawH * (yOffsetCm / sheetH).toFloat()
-            while (y <= top + drawH) {
-                drawLine(Color(0xA000BFA5), Offset(left, y), Offset(left + drawW, y), 1.dp.toPx())
-                y += cellH.coerceAtLeast(1f)
+            // Labels are wall coordinates in cm, measured from the wall corner.
+            val firstCol = TilingMath.firstGridIndex(wallLeftCm, wallRectCm.left, cellCm)
+            val lastCol = TilingMath.lastGridIndex(wallRightCm, wallRectCm.left, cellCm)
+            for (n in firstCol..lastCol) {
+                val wallX = wallRectCm.left + n * cellCm
+                if (wallX < wallLeftCm - 1e-6 || wallX > wallRightCm + 1e-6) continue
+                val px = gx(wallX)
+                drawLine(
+                    color = Color(0xA000BFA5),
+                    start = Offset(px, gy(wallTopCm)),
+                    end = Offset(px, gy(wallBottomCm)),
+                    strokeWidth = 1.dp.toPx()
+                )
+                drawContext.canvas.nativeCanvas.drawText(
+                    fmt(n * cellCm), px + 2f, gy(wallTopCm) + 11.dp.toPx(), labelPaint
+                )
+            }
+            val firstRow = TilingMath.firstGridIndex(wallTopCm, wallRectCm.top, cellCm)
+            val lastRow = TilingMath.lastGridIndex(wallBottomCm, wallRectCm.top, cellCm)
+            for (n in firstRow..lastRow) {
+                val wallY = wallRectCm.top + n * cellCm
+                if (wallY < wallTopCm - 1e-6 || wallY > wallBottomCm + 1e-6) continue
+                val py = gy(wallY)
+                drawLine(
+                    color = Color(0xA000BFA5),
+                    start = Offset(gx(wallLeftCm), py),
+                    end = Offset(gx(wallRightCm), py),
+                    strokeWidth = 1.dp.toPx()
+                )
+                drawContext.canvas.nativeCanvas.drawText(
+                    fmt(n * cellCm), gx(wallLeftCm) + 2f, py - 3.dp.toPx(), labelPaint
+                )
             }
         }
+
+        // Wall edge: the sheet is a fixed paper size, so the wall can end partway
+        // across it.
+        val edgeDash = PathEffect.dashPathEffect(floatArrayOf(8.dp.toPx(), 5.dp.toPx()))
+        val edgePaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            color = android.graphics.Color.rgb(230, 81, 0)
+            textSize = 9.dp.toPx()
+            isFakeBoldText = true
+        }
+        fun edge(vertical: Boolean, cm: Double, caption: String) {
+            if (vertical) {
+                if (cm < tileLeftCm - 1e-6 || cm > tileLeftCm + sheetW + 1e-6) return
+                val px = gx(cm)
+                drawLine(
+                    color = Color(0xFFE65100),
+                    start = Offset(px, top),
+                    end = Offset(px, top + drawH),
+                    strokeWidth = 2.dp.toPx(),
+                    pathEffect = edgeDash
+                )
+                val textX = (px + 3.dp.toPx())
+                    .coerceAtMost(left + drawW - 4.dp.toPx() - edgePaint.measureText(caption))
+                    .coerceAtLeast(left + 2.dp.toPx())
+                drawContext.canvas.nativeCanvas.drawText(caption, textX, top + drawH / 2f, edgePaint)
+            } else {
+                if (cm < tileTopCm - 1e-6 || cm > tileTopCm + sheetH + 1e-6) return
+                val py = gy(cm)
+                drawLine(
+                    color = Color(0xFFE65100),
+                    start = Offset(left, py),
+                    end = Offset(left + drawW, py),
+                    strokeWidth = 2.dp.toPx(),
+                    pathEffect = edgeDash
+                )
+                drawContext.canvas.nativeCanvas.drawText(
+                    caption, left + 3.dp.toPx(), (py - 4.dp.toPx()).coerceAtLeast(top + 12.dp.toPx()), edgePaint
+                )
+            }
+        }
+        edge(true, wallRectCm.left, "WALL EDGE \u00b7 X 0 cm")
+        edge(true, wallRectCm.right, "WALL EDGE \u00b7 X ${fmt(wallRectCm.width)} cm")
+        edge(false, wallRectCm.top, "WALL EDGE \u00b7 Y 0 cm")
+        edge(false, wallRectCm.bottom, "WALL EDGE \u00b7 Y ${fmt(wallRectCm.height)} cm")
+
         drawRect(Color.White.copy(alpha = 0.5f), Offset(left, top), Size(drawW, drawH), style = Stroke(1.dp.toPx()))
     }
 }

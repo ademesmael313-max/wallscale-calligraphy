@@ -90,6 +90,12 @@ data class TilingResult(
     /** Size of the artwork after scaling, in real-world centimetres. */
     val designWidthCm: Double,
     val designHeightCm: Double,
+    /**
+     * The wall rectangle inside the tiled paper area, in cm from the paper's
+     * top-left corner. The sheet grid is quantized, so the wall usually ends
+     * partway across the outer sheets; this rectangle is where it really ends.
+     */
+    val wallRectCm: RectD,
     val sheetWidthCm: Double,
     val sheetHeightCm: Double,
     val overlapCm: Double,
@@ -106,6 +112,11 @@ data class TilingResult(
     val effectiveDpi: Int?
 ) {
     val sheetCount: Int get() = tiles.size
+    /** The artwork inside the paper area (the artwork is centred on the wall). */
     val designRectCm: RectD
         get() = RectD(offsetX, offsetY, offsetX + designWidthCm, offsetY + designHeightCm)
+
+    /** Space between the wall edge and the artwork on the left/top sides. */
+    val wallMarginXCm: Double get() = designRectCm.left - wallRectCm.left
+    val wallMarginYCm: Double get() = designRectCm.top - wallRectCm.top
 }

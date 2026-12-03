@@ -5,7 +5,6 @@ import android.graphics.BitmapFactory
 import android.graphics.BitmapRegionDecoder
 import android.graphics.Matrix
 import android.graphics.Rect
-import android.os.Build
 import androidx.exifinterface.media.ExifInterface
 import com.wallscale.calligraphy.model.CropRect
 import com.wallscale.calligraphy.model.SourceImage
@@ -116,12 +115,7 @@ class BitmapLoader {
 
         var decoder: BitmapRegionDecoder? = null
         return try {
-            decoder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                BitmapRegionDecoder.newInstance(File(source.path))
-            } else {
-                @Suppress("DEPRECATION")
-                BitmapRegionDecoder.newInstance(source.path, false)
-            }
+            decoder = BitmapRegionDecoder.newInstance(source.path)
             val options = BitmapFactory.Options().apply {
                 inSampleSize = sample
                 inPreferredConfig = Bitmap.Config.ARGB_8888

@@ -21,6 +21,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -186,6 +187,33 @@ class PdfExporter(
         }
         canvas.drawRect(designRect, designStroke)
 
+        // The quantized sheet grid overshoots the wall, so show where it ends.
+        val wallRect = RectF(
+            x(tiling.wallRectCm.left),
+            y(tiling.wallRectCm.top),
+            x(tiling.wallRectCm.right),
+            y(tiling.wallRectCm.bottom)
+        )
+        val wallStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 1.8f
+            color = Color.rgb(230, 81, 0)
+            pathEffect = DashPathEffect(floatArrayOf(7f, 4f), 0f)
+        }
+        canvas.drawRect(wallRect, wallStroke)
+        val wallTag = "WALL EDGE"
+        val wallLabel = textPaint(7f, bold = true, color = Color.rgb(230, 81, 0))
+        canvas.drawRoundRect(
+            wallRect.left + 2f,
+            wallRect.top + 2f,
+            wallRect.left + wallLabel.measureText(wallTag) + 7f,
+            wallRect.top + 13f,
+            3f,
+            3f,
+            Paint().apply { color = Color.argb(235, 255, 255, 255) }
+        )
+        canvas.drawText(wallTag, wallRect.left + 4.5f, wallRect.top + 10.5f, wallLabel)
+
         val tileStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeWidth = 0.7f
@@ -224,6 +252,14 @@ class PdfExporter(
             canvas.drawText(TilingMath.rowLabel(r), mapLeft - 12f, cy, headerPaint)
         }
 
+        canvas.drawText(
+            "Wall coordinates (cm): 0 to ${fmt(tiling.wallWidthCm)} left to right, " +
+                "0 to ${fmt(tiling.wallHeightCm)} top to bottom, measured from the " +
+                "wall's top-left corner. The dashed orange line is the WALL EDGE.",
+            margin,
+            pageH - margin - 10f,
+            smallPaint
+        )
         canvas.drawText(
             "A1 is top-left. Print every sheet at Actual size / 100%. " +
                 "Join the shaded right/bottom strips under the next sheet.",
@@ -282,27 +318,40 @@ class PdfExporter(
                 }
             }
 
-            // Mark the true design boundary so the outer blank margins are clear.
-            val boundary = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                style = Paint.Style.STROKE
-                strokeWidth = 1.1f
-                color = Color.rgb(0, 105, 92)
+            // Mark the artwork boundary, but only when it differs from the wall:
+            // in "fit whole design" mode the blank wall margin starts here.
+            val wallRect = tiling.wallRectCm
+            val designRectCm = tiling.designRectCm
+            val designMatchesWall = abs(designRectCm.left - wallRect.left) < 0.05 &&
+                abs(designRectCm.top - wallRect.top) < 0.05 &&
+                abs(designRectCm.width - wallRect.width) < 0.05 &&
+                abs(designRectCm.height - wallRect.height) < 0.05
+            if (!designMatchesWall) {
+                val boundary = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    style = Paint.Style.STROKE
+                    strokeWidth = 1.1f
+                    color = Color.rgb(0, 105, 92)
+                    pathEffect = DashPathEffect(floatArrayOf(5f, 3f), 0f)
+                }
+                canvas.drawRect(
+                    cmToPt(designRectCm.left - tile.rectCm.left),
+                    cmToPt(designRectCm.top - tile.rectCm.top),
+                    cmToPt(designRectCm.right - tile.rectCm.left),
+                    cmToPt(designRectCm.bottom - tile.rectCm.top),
+                    boundary
+                )
             }
-            canvas.drawRect(
-                cmToPt(tiling.offsetX - tile.rectCm.left),
-                cmToPt(tiling.offsetY - tile.rectCm.top),
-                cmToPt(tiling.offsetX + tiling.designWidthCm - tile.rectCm.left),
-                cmToPt(tiling.offsetY + tiling.designHeightCm - tile.rectCm.top),
-                boundary
-            )
         }
 
-        // 2. Real-world grid (5 cm/10 cm/etc.) with centimetre labels.
+        // 2. Real-world grid (5 cm/10 cm/etc.) anchored to the wall corner.
         if (request.gridEnabled && request.gridCellCm > 0.0) {
             drawGrid(canvas, pageW, pageH, request, tile)
         }
 
-        // 3. Overlap strips, registration marks, tile label, scale note.
+        // 3. Wall edge, where the quantized sheet grid overshoots the wall.
+        drawWallEdges(canvas, pageW, pageH, request, tile)
+
+        // 4. Overlap strips, registration marks, tile label, scale note.
         drawOverlapGuides(canvas, pageW, pageH, tiling.overlapCm)
         drawRegistrationMarks(canvas, pageW, pageH)
         drawTileLabels(canvas, pageW, pageH, request, tile, sheetNumber, sheetCount)
@@ -317,6 +366,7 @@ class PdfExporter(
     ) {
         val tiling = request.tiling
         val cell = request.gridCellCm.coerceAtLeast(0.5)
+        val wall = tiling.wallRectCm
         val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeWidth = 0.45f
@@ -324,27 +374,102 @@ class PdfExporter(
         }
         val labelPaint = textPaint(6f, color = Color.argb(190, 0, 77, 64))
 
-        val firstCol = TilingMath.firstGridIndex(tile.rectCm.left, tiling.offsetX, cell)
-        val lastCol = TilingMath.lastGridIndex(tile.rectCm.right, tiling.offsetX, cell)
+        // The grid is anchored to the wall's top-left corner, so the labels are
+        // real wall coordinates (0, 5, 10, ...) even on a partial edge sheet.
+        // Lines are clipped to the wall so blank paper stays uncluttered.
+        fun xOf(cm: Double): Float = cmToPt((cm - tile.rectCm.left).coerceIn(0.0, tile.rectCm.width))
+        fun yOf(cm: Double): Float = cmToPt((cm - tile.rectCm.top).coerceIn(0.0, tile.rectCm.height))
+
+        val firstCol = TilingMath.firstGridIndex(tile.rectCm.left, wall.left, cell)
+        val lastCol = TilingMath.lastGridIndex(tile.rectCm.right, wall.left, cell)
         for (n in firstCol..lastCol) {
-            val designX = tiling.offsetX + n * cell
-            val px = cmToPt(designX - tile.rectCm.left)
-            if (px in 0f..pageW) {
-                canvas.drawLine(px, 0f, px, pageH, linePaint)
-                canvas.drawText(fmt(n * cell), px + 2f, 8f, labelPaint)
-            }
+            val wallX = wall.left + n * cell
+            if (wallX < wall.left - 1e-6 || wallX > wall.right + 1e-6) continue
+            if (wallX < tile.rectCm.left - 1e-6 || wallX > tile.rectCm.right + 1e-6) continue
+            val px = cmToPt(wallX - tile.rectCm.left)
+            canvas.drawLine(px, yOf(wall.top), px, yOf(wall.bottom), linePaint)
+            val labelY = (yOf(wall.top) + 8f).coerceAtMost(pageH - 4f)
+            canvas.drawText(fmt(n * cell), px + 2f, labelY, labelPaint)
         }
 
-        val firstRow = TilingMath.firstGridIndex(tile.rectCm.top, tiling.offsetY, cell)
-        val lastRow = TilingMath.lastGridIndex(tile.rectCm.bottom, tiling.offsetY, cell)
+        val firstRow = TilingMath.firstGridIndex(tile.rectCm.top, wall.top, cell)
+        val lastRow = TilingMath.lastGridIndex(tile.rectCm.bottom, wall.top, cell)
         for (n in firstRow..lastRow) {
-            val designY = tiling.offsetY + n * cell
-            val py = cmToPt(designY - tile.rectCm.top)
-            if (py in 0f..pageH) {
-                canvas.drawLine(0f, py, pageW, py, linePaint)
-                canvas.drawText(fmt(n * cell), 2f, py - 2f, labelPaint)
-            }
+            val wallY = wall.top + n * cell
+            if (wallY < wall.top - 1e-6 || wallY > wall.bottom + 1e-6) continue
+            if (wallY < tile.rectCm.top - 1e-6 || wallY > tile.rectCm.bottom + 1e-6) continue
+            val py = cmToPt(wallY - tile.rectCm.top)
+            canvas.drawLine(xOf(wall.left), py, xOf(wall.right), py, linePaint)
+            val labelX = xOf(wall.left) + 2f
+            val labelY = if (py > 12f) py - 2f else py + 8f
+            canvas.drawText(fmt(n * cell), labelX, labelY, labelPaint)
         }
+    }
+
+    /**
+     * Marks where the real wall ends on this sheet. The sheet grid is quantized,
+     * so the outer sheets usually finish partway across the wall instead of on a
+     * sheet edge; this dashed line and its label give the exact position.
+     */
+    private fun drawWallEdges(
+        canvas: Canvas,
+        pageW: Float,
+        pageH: Float,
+        request: ExportRequest,
+        tile: Tile
+    ) {
+        val tiling = request.tiling
+        val wall = tiling.wallRectCm
+        val rect = tile.rectCm
+        val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 2f
+            color = Color.rgb(230, 81, 0)
+            pathEffect = DashPathEffect(floatArrayOf(8f, 4f), 0f)
+        }
+        val text = textPaint(7f, bold = true, color = Color.rgb(230, 81, 0))
+        val pill = Paint().apply { color = Color.argb(240, 255, 255, 255) }
+
+        fun vertical(wallX: Double, caption: String) {
+            val xCm = wallX - rect.left
+            if (xCm < -1e-6 || xCm > rect.width + 1e-6) return
+            val px = cmToPt(xCm)
+            canvas.drawLine(px, 0f, px, pageH, line)
+            drawEdgeLabel(canvas, pageW, pageH, px, pageH * 0.4f, caption, text, pill)
+        }
+
+        fun horizontal(wallY: Double, caption: String) {
+            val yCm = wallY - rect.top
+            if (yCm < -1e-6 || yCm > rect.height + 1e-6) return
+            val py = cmToPt(yCm)
+            canvas.drawLine(0f, py, pageW, py, line)
+            drawEdgeLabel(canvas, pageW, pageH, pageW / 2f, py, caption, text, pill)
+        }
+
+        vertical(wall.left, "WALL EDGE \u00b7 X 0 cm")
+        vertical(wall.right, "WALL EDGE \u00b7 X ${fmt(tiling.wallWidthCm)} cm")
+        horizontal(wall.top, "WALL EDGE \u00b7 Y 0 cm")
+        horizontal(wall.bottom, "WALL EDGE \u00b7 Y ${fmt(tiling.wallHeightCm)} cm")
+    }
+
+    private fun drawEdgeLabel(
+        canvas: Canvas,
+        pageW: Float,
+        pageH: Float,
+        anchorX: Float,
+        anchorY: Float,
+        caption: String,
+        text: Paint,
+        pill: Paint
+    ) {
+        val pad = 2.5f
+        val w = text.measureText(caption) + pad * 2
+        val h = text.textSize + pad * 2
+        var left = anchorX + 4f
+        if (left + w > pageW - 2f) left = anchorX - w - 4f
+        val top = (anchorY - h / 2f).coerceIn(2f, pageH - h - 2f)
+        canvas.drawRoundRect(RectF(left, top, left + w, top + h), 3f, 3f, pill)
+        canvas.drawText(caption, left + pad, top + h - pad - 1f, text)
     }
 
     private fun drawOverlapGuides(

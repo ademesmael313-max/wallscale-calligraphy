@@ -17,15 +17,21 @@ import kotlin.math.roundToInt
  * Pure, side-effect-free scaling/tiling math.
  *
  * Coordinate system:
- *  - The finished wall design is a rectangle of [TilingResult.designWidthCm] x
- *    [TilingResult.designHeightCm]. It is always printed at 1:1 (one cm of artwork
- *    equals one cm on paper), which is what makes screen tracing and wall transfer
- *    accurate.
- *  - Sheets are laid out from the top-left in row-major order. Adjacent sheets
- *    overlap by [TilingResult.overlapCm]; the right/bottom strip of a sheet slides
- *    under its neighbour so tape never covers the strokes.
- *  - The design is centred inside the quantized paper area, so the outer sheets
- *    have symmetric blank margins instead of one awkwardly narrow edge.
+ *  - The wall is a rectangle of [TilingResult.wallWidthCm] x
+ *    [TilingResult.wallHeightCm] and everything is printed at 1:1 (one cm of
+ *    artwork equals one cm on paper), which is what makes screen tracing and wall
+ *    transfer accurate. Any width and height is valid, including values that are
+ *    not a whole number of sheets.
+ *  - Sheets are laid out from the top-left in row-major order to cover the wall.
+ *    Adjacent sheets overlap by [TilingResult.overlapCm]; the right/bottom strip
+ *    of a sheet slides under its neighbour so tape never covers the strokes.
+ *  - Because the sheet grid is quantized, the outer sheets usually finish
+ *    partway across the wall. The renderers mark that boundary with a "wall
+ *    edge" line, and the grid is anchored to the wall's top-left corner so its
+ *    labels are real wall coordinates.
+ *  - The wall, together with the artwork centred on it, is centred inside the
+ *    quantized paper area, so the outer sheets have symmetric blank margins
+ *    instead of one awkwardly narrow edge.
  */
 object TilingMath {
 
@@ -92,18 +98,24 @@ object TilingMath {
             }
         }
 
-        // 2. Quantize the design into sheets. A sheet covers [sheetW] cm but the
+        // 2. Quantize the WALL into sheets. A sheet covers [sheetW] cm but the
         //    next sheet starts [sheetW - overlap] cm later, so N sheets cover
-        //    N*sheetW - (N-1)*overlap.
+        //    N*sheetW - (N-1)*overlap. Any wall size works: when it is not a
+        //    whole number of sheets, the outer sheets finish partway across the
+        //    wall instead of the wall being nudged to fit the paper.
         val stepX = sheetW - overlap
         val stepY = sheetH - overlap
-        val cols = max(1, ceil((designW - overlap) / stepX - 1e-9).toInt())
-        val rows = max(1, ceil((designH - overlap) / stepY - 1e-9).toInt())
+        val cols = max(1, ceil((wallW - overlap) / stepX - 1e-9).toInt())
+        val rows = max(1, ceil((wallH - overlap) / stepY - 1e-9).toInt())
 
         val totalW = cols * sheetW - (cols - 1) * overlap
         val totalH = rows * sheetH - (rows - 1) * overlap
-        val offsetX = (totalW - designW) / 2.0
-        val offsetY = (totalH - designH) / 2.0
+        val wallLeft = (totalW - wallW) / 2.0
+        val wallTop = (totalH - wallH) / 2.0
+        val wallRect = RectD(wallLeft, wallTop, wallLeft + wallW, wallTop + wallH)
+        // The artwork is centred on the wall so its position is predictable.
+        val offsetX = wallLeft + (wallW - designW) / 2.0
+        val offsetY = wallTop + (wallH - designH) / 2.0
         val designRect = RectD(offsetX, offsetY, offsetX + designW, offsetY + designH)
 
         // 3. Build the row-major tile list. Rows are letters (A, B, ...), columns
@@ -145,6 +157,7 @@ object TilingMath {
             cols = cols,
             totalTiledWidthCm = totalW,
             totalTiledHeightCm = totalH,
+            wallRectCm = wallRect,
             offsetX = offsetX,
             offsetY = offsetY,
             tiles = tiles,
@@ -166,7 +179,7 @@ object TilingMath {
 
     fun tileLabel(row: Int, col: Int): String = rowLabel(row) + (col + 1)
 
-    /** Grid lines are expressed relative to the design's top-left corner. */
+    /** Grid lines are expressed relative to the wall's top-left corner. */
     fun firstGridIndex(startCm: Double, originCm: Double, cellCm: Double): Int =
         floor((startCm - originCm) / cellCm).toInt() - 1
 

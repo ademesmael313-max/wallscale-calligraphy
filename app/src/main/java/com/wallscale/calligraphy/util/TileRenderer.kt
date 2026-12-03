@@ -68,10 +68,10 @@ class TileRenderer(private val loader: BitmapLoader) {
     private fun cropPixels(crop: CropRect?, source: SourceImage): RectD {
         val c = if (crop != null && crop.isValid()) crop else CropRect.FULL
         return RectD(
-            left = c.left * source.width,
-            top = c.top * source.height,
-            right = c.right * source.width,
-            bottom = c.bottom * source.height
+            left = c.left.toDouble() * source.width,
+            top = c.top.toDouble() * source.height,
+            right = c.right.toDouble() * source.width,
+            bottom = c.bottom.toDouble() * source.height
         )
     }
 

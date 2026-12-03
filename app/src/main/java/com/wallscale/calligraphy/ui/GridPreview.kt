@@ -13,6 +13,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -59,6 +60,23 @@ fun GridPreview(
             size = Size(totalW.toFloat() * scale, totalH.toFloat() * scale)
         )
 
+        // Wall edges: the sheet grid finishes partway across the wall, so this
+        // dashed orange rectangle is where the real wall ends.
+        val wallRect = tiling.wallRectCm
+        drawRect(
+            color = Color(0xFFE65100),
+            topLeft = Offset(x(wallRect.left), y(wallRect.top)),
+            size = Size(
+                (wallRect.width * scale).toFloat(),
+                (wallRect.height * scale).toFloat()
+            ),
+            style = Stroke(
+                width = 2f,
+                pathEffect = PathEffect.dashPathEffect(
+                    floatArrayOf(9f * density, 6f * density)
+                )
+            )
+        )
         val designRect = tiling.designRectCm
         val designTopLeft = Offset(x(designRect.left), y(designRect.top))
         val designSize = Size(
@@ -98,44 +116,64 @@ fun GridPreview(
             )
         }
 
-        // Real-world grid lines, clipped to the paper area.
-        if (gridEnabled && gridCellCm > 0.0) {
+        // Real-world grid, anchored to the wall's top-left corner so it reads as
+        // wall coordinates, and clipped to the wall itself.
+        if (gridEnabled && gridCellCm > 0.0 && wallRect.width > 0.0 && wallRect.height > 0.0) {
             val cell = gridCellCm
             val gridColor = Color(0x8000695C)
-            val firstCol = TilingMath.firstGridIndex(0.0, tiling.offsetX, cell)
-            val lastCol = TilingMath.lastGridIndex(totalW, tiling.offsetX, cell)
+            val wallTopY = y(wallRect.top)
+            val wallBottomY = y(wallRect.bottom)
+            val wallLeftX = x(wallRect.left)
+            val wallRightX = x(wallRect.right)
+            val firstCol = TilingMath.firstGridIndex(wallRect.left, wallRect.left, cell)
+            val lastCol = TilingMath.lastGridIndex(wallRect.right, wallRect.left, cell)
             for (n in firstCol..lastCol) {
-                val gx = x(tiling.offsetX + n * cell)
-                if (gx in mapLeft..(mapLeft + totalW.toFloat() * scale)) {
-                    drawLine(
-                        color = gridColor,
-                        start = Offset(gx, mapTop),
-                        end = Offset(gx, mapTop + totalH.toFloat() * scale),
-                        strokeWidth = 1f
-                    )
-                }
+                val wallX = wallRect.left + n * cell
+                if (wallX < wallRect.left - 1e-6 || wallX > wallRect.right + 1e-6) continue
+                val gx = x(wallX)
+                drawLine(
+                    color = gridColor,
+                    start = Offset(gx, wallTopY),
+                    end = Offset(gx, wallBottomY),
+                    strokeWidth = 1f
+                )
             }
-            val firstRow = TilingMath.firstGridIndex(0.0, tiling.offsetY, cell)
-            val lastRow = TilingMath.lastGridIndex(totalH, tiling.offsetY, cell)
+            val firstRow = TilingMath.firstGridIndex(wallRect.top, wallRect.top, cell)
+            val lastRow = TilingMath.lastGridIndex(wallRect.bottom, wallRect.top, cell)
             for (n in firstRow..lastRow) {
-                val gy = y(tiling.offsetY + n * cell)
-                if (gy in mapTop..(mapTop + totalH.toFloat() * scale)) {
-                    drawLine(
-                        color = gridColor,
-                        start = Offset(mapLeft, gy),
-                        end = Offset(mapLeft + totalW.toFloat() * scale, gy),
-                        strokeWidth = 1f
-                    )
-                }
+                val wallY = wallRect.top + n * cell
+                if (wallY < wallRect.top - 1e-6 || wallY > wallRect.bottom + 1e-6) continue
+                val gy = y(wallY)
+                drawLine(
+                    color = gridColor,
+                    start = Offset(wallLeftX, gy),
+                    end = Offset(wallRightX, gy),
+                    strokeWidth = 1f
+                )
             }
         }
 
-        // Design boundary.
-        drawRect(
-            color = Color(0xFF00897B),
-            topLeft = designTopLeft,
-            size = designSize,
-            style = Stroke(width = 2f)
+        // Artwork boundary, drawn only when it differs from the wall (the
+        // artwork fits inside the wall leaving blank wall margin).
+        if (designRect.width < wallRect.width - 0.05 || designRect.height < wallRect.height - 0.05) {
+            drawRect(
+                color = Color(0xFF00897B),
+                topLeft = designTopLeft,
+                size = designSize,
+                style = Stroke(width = 2f)
+            )
+        }
+
+        // "WALL EDGE" tag, drawn after the artwork so it stays readable.
+        drawContext.canvas.nativeCanvas.drawText(
+            "WALL EDGE",
+            x(wallRect.left) + 3f * density,
+            y(wallRect.top) + 10f * density,
+            AndroidPaint(AndroidPaint.ANTI_ALIAS_FLAG).apply {
+                color = android.graphics.Color.rgb(230, 81, 0)
+                textSize = 8f * density
+                isFakeBoldText = true
+            }
         )
 
         // Sheet boundaries and labels.
