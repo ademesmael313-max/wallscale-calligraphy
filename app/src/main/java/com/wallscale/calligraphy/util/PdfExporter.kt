@@ -8,6 +8,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
+import com.wallscale.calligraphy.QuranicSampleCatalog
 import com.wallscale.calligraphy.model.CropRect
 import com.wallscale.calligraphy.model.RectD
 import com.wallscale.calligraphy.model.SourceImage
@@ -41,8 +42,9 @@ data class ExportRequest(
 
 /**
  * Writes a print-ready PDF:
- *   page 1     assembly map / project summary
- *   page 2..N  one page per sheet at the exact selected paper size
+ *   page 1       assembly map / project summary
+ *   optional page 2  required Tanzil source notice for Qur'anic artwork
+ *   remaining pages  one page per sheet at the exact selected paper size
  *
  * PDF user space is points (1/72 inch), so all centimetre geometry is converted
  * with [cmToPt]. Because every sheet is drawn at its physical size, printing at
@@ -61,7 +63,10 @@ class PdfExporter(
         val tiling = request.tiling
         val pageW = cmToPt(tiling.sheetWidthCm).roundToInt().coerceAtLeast(1)
         val pageH = cmToPt(tiling.sheetHeightCm).roundToInt().coerceAtLeast(1)
-        val totalPages = tiling.tiles.size + 1
+        val hasTanzilNotice = request.source?.attribution?.contains("Tanzil Quran Text") == true
+        val noticePageCount = if (hasTanzilNotice) 1 else 0
+        val tilePageOffset = 1 + noticePageCount
+        val totalPages = tiling.tiles.size + tilePageOffset
         val document = PdfDocument()
 
         try {
@@ -72,11 +77,23 @@ class PdfExporter(
             drawOverview(page.canvas, pageW.toFloat(), pageH.toFloat(), request)
             document.finishPage(page)
 
-            // Pages 2..N: individual sheets.
+            if (hasTanzilNotice) {
+                onProgress(2, totalPages)
+                // Keep the legal page legible even when a tiny custom tracing sheet is selected.
+                val noticeW = max(pageW, cmToPt(21.0).roundToInt())
+                val noticeH = max(pageH, cmToPt(29.7).roundToInt())
+                info = PdfDocument.PageInfo.Builder(noticeW, noticeH, 2).create()
+                page = document.startPage(info)
+                drawTanzilNotice(page.canvas, noticeW.toFloat(), noticeH.toFloat())
+                document.finishPage(page)
+            }
+
+            // Individual sheets follow the overview and any required source-notice page.
             tiling.tiles.forEachIndexed { index, tile ->
                 if (!currentCoroutineContext().isActive) throw CancellationException("Export cancelled")
-                onProgress(index + 2, totalPages)
-                info = PdfDocument.PageInfo.Builder(pageW, pageH, index + 2).create()
+                val pageNumber = index + tilePageOffset + 1
+                onProgress(pageNumber, totalPages)
+                info = PdfDocument.PageInfo.Builder(pageW, pageH, pageNumber).create()
                 page = document.startPage(info)
                 drawTilePage(
                     canvas = page.canvas,
@@ -267,6 +284,42 @@ class PdfExporter(
             pageH - margin,
             smallPaint
         )
+    }
+
+    /** Tanzil requires the full verbatim-text notice in files containing the ayah text. */
+    private fun drawTanzilNotice(canvas: Canvas, pageW: Float, pageH: Float) {
+        canvas.drawColor(Color.WHITE)
+        val margin = cmToPt(1.4)
+        val title = textPaint(14f, bold = true, color = Color.rgb(0, 77, 64))
+        val body = textPaint(8f, color = Color.DKGRAY)
+        canvas.drawText("Qur'anic text source and terms", margin, margin + 18f, title)
+        canvas.drawText("Tanzil Quran Text (Uthmani, Version 1.1) · https://tanzil.net/", margin, margin + 34f, body)
+
+        val maxWidth = pageW - margin * 2f
+        var y = margin + 55f
+        val lineHeight = 11f
+        for (paragraph in QuranicSampleCatalog.copyrightNotice.lines()) {
+            if (paragraph.isBlank()) {
+                y += lineHeight * 0.6f
+                continue
+            }
+            var line = ""
+            for (word in paragraph.trim().split(Regex("\\s+"))) {
+                val candidate = if (line.isEmpty()) word else "$line $word"
+                if (line.isNotEmpty() && body.measureText(candidate) > maxWidth) {
+                    canvas.drawText(line, margin, y, body)
+                    y += lineHeight
+                    line = word
+                } else {
+                    line = candidate
+                }
+            }
+            if (line.isNotEmpty()) {
+                canvas.drawText(line, margin, y, body)
+                y += lineHeight
+            }
+        }
+        canvas.drawText("Selected ayah text reproduced verbatim; no wording or diacritics altered.", margin, pageH - margin, body)
     }
 
     // ------------------------------------------------------------------ tile page

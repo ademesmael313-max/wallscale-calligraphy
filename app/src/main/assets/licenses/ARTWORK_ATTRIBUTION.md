@@ -1,6 +1,16 @@
 # Built-in calligraphy sample artwork attribution
 
-The app includes **12 contemporary, geometric Kufi compositions** plus **62 ornate Arabic honorific designs**, including alternate rounded and square forms. Each design appears in the searchable sample gallery with its Arabic text, transliteration, and collection category.
+The app includes **12 contemporary, geometric Kufi compositions**, **11 Qur'anic ayah designs**, and **62 ornate Arabic honorific designs**, including alternate rounded and square forms. Each design appears in the searchable sample gallery with its Arabic text, transliteration, and collection category.
+
+## Qur'anic calligraphy collection
+
+The 11 selected ayat are reproduced verbatim from **Tanzil Quran Text (Uthmani, Version 1.1)**: https://tanzil.net/ . References are shown on each design. The selected strings were checked against the exact source-file rows and independently structured Quran Core Dataset v1.1.0 references; all 6,236 ayah strings in that cross-check matched their corresponding Tanzil source rows exactly and in order. The structured dataset's license applies only to that cross-check metadata; the text is attributed and distributed under Tanzil's own **Creative Commons Attribution 3.0** terms.
+
+Tanzil permits verbatim copying and distribution, prohibits changing the text, requires clear identification and a link to Tanzil, and requires its complete copyright/terms notice in copies and files containing substantial text. The full notice is included in `TANZIL-QURAN-TEXT-NOTICE.txt`, each generated SVG and PNG's metadata, the generated catalog source, and a dedicated source-notice page in PDFs made from this collection. Arabic source strings are laid out only at word boundaries; the original Uthmani characters and diacritics are retained. Do not edit or normalize these strings.
+
+The lettering is shaped and rendered from **Amiri Quran Regular** by The Amiri Project Authors (2010–2022), obtained via `@fontsource/amiri-quran` version 5.3.0 (https://www.npmjs.com/package/@fontsource/amiri-quran), and licensed under the SIL Open Font License 1.1. Its full notice is `AMIRI-QURAN-OFL.txt`; the font and reproducible renderer are in `tools/`. The font outlines shape the artwork only—the Qur'anic wording remains the verbatim Tanzil source.
+
+Selected references: 2:255, 13:28, 94:5, 39:53, 3:139, 24:35, 55:13, 59:21, 20:114, 21:87, and 2:286.
 
 ## Modern Kufi compositions
 

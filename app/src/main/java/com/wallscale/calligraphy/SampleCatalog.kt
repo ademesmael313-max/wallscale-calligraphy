@@ -503,6 +503,8 @@ internal object SampleCatalog {
         )
     )
 
-    /** New modern designs first, with the original licensed ornate gallery kept intact. */
-    val gallery: List<SampleArtwork> by lazy { ModernSampleCatalog.all + all }
+    /** Separate modern, Qur'anic and traditional collections in one searchable gallery. */
+    val gallery: List<SampleArtwork> by lazy {
+        ModernSampleCatalog.all + QuranicSampleCatalog.all + all
+    }
 }

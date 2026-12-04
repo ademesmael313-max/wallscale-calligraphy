@@ -1,5 +1,7 @@
 package com.wallscale.calligraphy.ui
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -38,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -50,17 +54,19 @@ fun SampleGalleryDialog(
     onDismiss: () -> Unit,
     onSelect: (SampleArtwork) -> Unit
 ) {
+    val context = LocalContext.current
     var query by remember { mutableStateOf("") }
     var selectedStyle by remember { mutableStateOf("All") }
     val modernCount = remember(samples) { samples.count { it.id.startsWith("modern_") } }
-    val traditionalCount = samples.size - modernCount
+    val quranicCount = remember(samples) { samples.count { it.id.startsWith("quranic_") } }
+    val traditionalCount = samples.size - modernCount - quranicCount
     val filtered = remember(query, selectedStyle, samples) {
         val q = query.trim().lowercase()
         samples.filter { sample ->
-            val isModern = sample.id.startsWith("modern_")
             val inStyle = when (selectedStyle) {
-                "Modern" -> isModern
-                "Traditional" -> !isModern
+                "Modern" -> sample.id.startsWith("modern_")
+                "Qur'anic" -> sample.id.startsWith("quranic_")
+                "Traditional" -> !sample.id.startsWith("modern_") && !sample.id.startsWith("quranic_")
                 else -> true
             }
             val matchesQuery = q.isEmpty() ||
@@ -77,7 +83,7 @@ fun SampleGalleryDialog(
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text("Calligraphy samples", fontWeight = FontWeight.Bold)
                 Text(
-                    "Choose from ${samples.size} vector-derived designs.",
+                    "Choose from ${samples.size} calligraphy designs.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -101,7 +107,7 @@ fun SampleGalleryDialog(
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    listOf("All", "Modern", "Traditional").forEach { style ->
+                    listOf("All", "Modern", "Qur'anic", "Traditional").forEach { style ->
                         FilterChip(
                             selected = selectedStyle == style,
                             onClick = { selectedStyle = style },
@@ -110,7 +116,7 @@ fun SampleGalleryDialog(
                     }
                 }
                 Text(
-                    "${filtered.size} designs · $modernCount modern + $traditionalCount traditional",
+                    "${filtered.size} shown · $modernCount modern + $quranicCount Qur'anic + $traditionalCount traditional",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -178,11 +184,23 @@ fun SampleGalleryDialog(
                         }
                     }
                     item {
-                        Text(
-                            "Modern collection: Reem Kufi Project Authors, SIL OFL 1.1. Traditional collection: BaAlwi Heritage (ID), Waqf 2026 by Ba Alawi Masters Heritage Trust, CC BY 4.0. Full credits and licenses are bundled with the app.",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                "Qur'anic collection: Tanzil Quran Text (Uthmani 1.1), reproduced verbatim under CC BY 3.0; https://tanzil.net/. Modern collection: Reem Kufi Project Authors, SIL OFL 1.1. Traditional collection: BaAlwi Heritage (ID), Waqf 2026 by Ba Alawi Masters Heritage Trust, CC BY 4.0. Full notices are bundled with the app and exported Qur'anic PDFs.",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                "Visit Tanzil source website",
+                                modifier = Modifier.clickable {
+                                    runCatching {
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://tanzil.net/")))
+                                    }
+                                }.padding(vertical = 4.dp),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
                     }
                 }
             }

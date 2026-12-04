@@ -10,5 +10,7 @@ data class SampleArtwork(
     val arabic: String,
     /** Full-resolution rasterized asset kept in app assets for tiling/PDF export. */
     val assetPath: String,
-    @DrawableRes val drawableRes: Int
+    @DrawableRes val drawableRes: Int,
+    /** Source credit included in attribution UI and exported PDF metadata. */
+    val attribution: String = ""
 )
