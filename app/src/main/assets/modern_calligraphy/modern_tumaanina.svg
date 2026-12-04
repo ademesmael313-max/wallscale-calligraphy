@@ -13,7 +13,7 @@
 <path d="M65 0Q65 0 55.0 0.5Q45 1 35.0 6.0Q25 11 25 23V769L165 800V140H245V0Z" transform="translate(707.373,1080.791) scale(0.446397,-0.446397)"/>
 <path d="M-20 0V140H180L245 0ZM245 0 310 140H510V0ZM245 0Q199 0 160.0 23.0Q121 46 97.5 84.5Q74 123 74 170Q74 226 108.5 271.5Q143 317 196 333Q213 338 223.0 350.0Q233 362 244 399Q257 361 267.5 350.0Q278 339 296 332Q348 316 381.0 271.0Q414 226 414 170Q414 123 391.0 84.5Q368 46 330.0 23.0Q292 0 245 0ZM245 140Q258 140 266.0 148.5Q274 157 274 170Q274 183 266.0 191.5Q258 200 245 200Q232 200 223.0 191.5Q214 183 214 170Q214 157 223.0 148.5Q232 140 245 140Z" transform="translate(807.812,1080.791) scale(0.446397,-0.446397)"/>
 <path d="M-60 0V140H45V0ZM115 50V769L255 800V50ZM-45 0 39 140H275V0ZM160 0V140H775Q776 167 758.5 183.5Q741 200 685 200H160V340H685Q759 340 804.0 319.0Q849 298 872.5 263.0Q896 228 905.0 186.0Q914 144 914.5 101.5Q915 59 915 23Q915 11 905.0 6.0Q895 1 885.0 0.5Q875 0 875 0Z" transform="translate(1026.547,1080.791) scale(0.446397,-0.446397)"/></g>
-<path d="M560 1545h480" stroke="#D19B75" stroke-width="5" stroke-linecap="round"/>
+<path d="M560 1545h480" stroke="#D19B75" stroke-width="5" stroke-linecap="round"/><circle cx="800" cy="1545" r="8" fill="#D19B75"/>
 <text x="800" y="1620" text-anchor="middle" fill="#633A58" font-family="sans-serif" font-size="36" letter-spacing="5">TRANQUILITY</text>
-<text x="800" y="1690" text-anchor="middle" fill="#633A58" fill-opacity=".5" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 42</text>
+<text x="800" y="1690" text-anchor="middle" fill="#633A58" fill-opacity=".72" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 42</text>
 </svg>

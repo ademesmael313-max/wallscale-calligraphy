@@ -11,7 +11,7 @@
 <path d="M-20 0V140H60V309L200 340V140H260V309L400 340V140H460V309L600 340V23Q600 11 590.0 6.0Q580 1 570.0 0.5Q560 0 560 0Z" transform="translate(925.590,1046.738) scale(0.371020,-0.371020)"/>
 <path d="M65 0Q65 0 55.0 0.5Q45 1 35.0 6.0Q25 11 25 23V769L165 800V140H245V0Z" transform="translate(1205.710,1046.738) scale(0.371020,-0.371020)"/>
 <path d="M-20 0V140H180L227 0ZM224 0Q178 0 139.0 23.0Q100 46 76.5 85.0Q53 124 53 170Q53 217 76.5 255.5Q100 294 139.0 317.0Q178 340 225 340Q271 340 309.0 317.0Q347 294 370.0 255.5Q393 217 393 170Q393 123 370.0 84.5Q347 46 309.0 23.0Q271 0 224 0ZM224 140Q237 140 245.0 148.5Q253 157 253 170Q253 183 245.0 191.5Q237 200 224 200Q211 200 202.0 191.5Q193 183 193 170Q193 157 202.0 148.5Q211 140 224 140Z" transform="translate(1289.189,1046.738) scale(0.371020,-0.371020)"/></g>
-<path d="M560 1545h480" stroke="#C77B5E" stroke-width="5" stroke-linecap="round"/>
+<path d="M560 1545h480" stroke="#C77B5E" stroke-width="5" stroke-linecap="round"/><circle cx="800" cy="1545" r="8" fill="#C77B5E"/>
 <text x="800" y="1620" text-anchor="middle" fill="#346257" font-family="sans-serif" font-size="36" letter-spacing="5">WHAT GOD HAS WILLED</text>
-<text x="800" y="1690" text-anchor="middle" fill="#346257" fill-opacity=".5" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 08</text>
+<text x="800" y="1690" text-anchor="middle" fill="#346257" fill-opacity=".72" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 08</text>
 </svg>

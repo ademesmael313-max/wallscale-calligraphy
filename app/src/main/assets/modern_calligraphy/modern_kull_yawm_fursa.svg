@@ -13,7 +13,7 @@
 <path d="M-20 0V140H60V309L200 340V23Q200 11 190.0 6.0Q180 1 170.0 0.5Q160 0 160 0Z" transform="translate(977.617,974.833) scale(0.254102,-0.254102)"/>
 <path d="M395 0V140H565V0ZM305 40V769L445 800V0ZM216 -200Q155 -200 117.0 -178.0Q79 -156 59.0 -123.0Q39 -90 32.0 -56.5Q25 -23 25 0Q25 44 43.5 84.0Q62 124 91.0 155.5Q120 187 151 207Q153 188 149.0 171.0Q145 154 131 135Q142 130 149.5 115.5Q157 101 160.0 85.0Q163 69 160 57Q144 72 128.0 72.5Q112 73 98 64Q84 54 75.0 39.5Q66 25 66 -1Q66 -40 84.0 -72.0Q102 -104 132.0 -123.5Q162 -143 198 -143Q237 -143 260.5 -120.5Q284 -98 294.5 -56.5Q305 -15 305 40V309L445 340V0Q445 -56 419.0 -101.5Q393 -147 342.5 -173.5Q292 -200 216 -200Z" transform="translate(1067.823,974.833) scale(0.254102,-0.254102)"/>
 <path d="M-60 0 24 140H760Q761 167 743.5 183.5Q726 200 670 200H79L221 340H670Q744 340 789.0 319.0Q834 298 857.5 263.0Q881 228 890.0 186.0Q899 144 899.5 101.5Q900 59 900 23Q900 11 890.0 6.0Q880 1 870.0 0.5Q860 0 860 0ZM263 209 192 311 556 671V462Q549 473 542.0 473.0Q535 473 529 467Z" transform="translate(1206.309,974.833) scale(0.254102,-0.254102)"/></g>
-<path d="M560 1545h480" stroke="#C79455" stroke-width="5" stroke-linecap="round"/>
+<path d="M560 1545h480" stroke="#C79455" stroke-width="5" stroke-linecap="round"/><circle cx="800" cy="1545" r="8" fill="#C79455"/>
 <text x="800" y="1620" text-anchor="middle" fill="#48523D" font-family="sans-serif" font-size="36" letter-spacing="5">EVERY DAY IS AN OPPORTUNITY</text>
-<text x="800" y="1690" text-anchor="middle" fill="#48523D" fill-opacity=".5" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 41</text>
+<text x="800" y="1690" text-anchor="middle" fill="#48523D" fill-opacity=".72" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 41</text>
 </svg>

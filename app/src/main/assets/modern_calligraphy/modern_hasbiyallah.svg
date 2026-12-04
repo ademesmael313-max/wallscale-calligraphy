@@ -11,7 +11,7 @@
 <path d="M100 0V140H320V0ZM60 210V379L200 410V210ZM-20 0V140H60V309L200 340V23Q200 11 190.0 6.0Q180 1 170.0 0.5Q160 0 160 0Z" transform="translate(856.619,977.001) scale(0.348422,-0.348422)"/>
 <path d="M-20 0V140H60V309L200 340V140H260V359L400 390V140H460V409L600 440V140H720V0Z" transform="translate(961.145,977.001) scale(0.348422,-0.348422)"/>
 <path d="M-20 0V140H128Q115 153 102.5 171.5Q90 190 76 214L142 342Q179 286 224.0 240.0Q269 194 312.0 167.0Q355 140 386 140H660L600 0Z" transform="translate(1205.041,977.001) scale(0.348422,-0.348422)"/></g>
-<path d="M560 1545h480" stroke="#D19B75" stroke-width="5" stroke-linecap="round"/>
+<path d="M560 1545h480" stroke="#D19B75" stroke-width="5" stroke-linecap="round"/><circle cx="800" cy="1545" r="8" fill="#D19B75"/>
 <text x="800" y="1620" text-anchor="middle" fill="#633A58" font-family="sans-serif" font-size="36" letter-spacing="5">GOD IS SUFFICIENT FOR ME</text>
-<text x="800" y="1690" text-anchor="middle" fill="#633A58" fill-opacity=".5" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 18</text>
+<text x="800" y="1690" text-anchor="middle" fill="#633A58" fill-opacity=".72" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 18</text>
 </svg>

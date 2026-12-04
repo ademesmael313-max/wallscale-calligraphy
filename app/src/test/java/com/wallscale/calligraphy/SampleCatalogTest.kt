@@ -7,18 +7,27 @@ import org.junit.Test
 class SampleCatalogTest {
     @Test fun modernCollectionIsAvailableBeforeTraditionalCollection() {
         val modern = ModernSampleCatalog.all
-        assertEquals(48, modern.size)
+        assertEquals(72, modern.size)
         assertTrue(modern.all { it.id.startsWith("modern_") })
         assertTrue(modern.first().id == "modern_bismillah")
     }
 
     @Test fun allThreeCollectionsHaveUniqueSampleIds() {
         val samples = SampleCatalog.gallery
-        assertEquals(121, samples.size)
+        assertEquals(145, samples.size)
         assertEquals(samples.size, samples.map { it.id }.distinct().size)
-        assertEquals(48, samples.count { it.id.startsWith("modern_") })
+        assertEquals(72, samples.count { it.id.startsWith("modern_") })
+        assertEquals(24, samples.count { it.id.startsWith("modern_color_") })
         assertEquals(11, samples.count { it.id.startsWith("quranic_") })
         assertEquals(62, samples.count { !it.id.startsWith("modern_") && !it.id.startsWith("quranic_") })
+    }
+
+    @Test fun colorfulCollectionIsDistinctAndLabeled() {
+        val colorful = ModernSampleCatalog.all.filter { it.id.startsWith("modern_color_") }
+        assertEquals(24, colorful.size)
+        assertEquals(colorful.size, colorful.map { it.id }.distinct().size)
+        assertTrue(colorful.all { it.subtitle.startsWith("Colorful · ") })
+        assertTrue(colorful.all { it.arabic.isNotBlank() })
     }
 
     @Test fun quranicCollectionHasVerbatimReferencesAndTanzilAttribution() {

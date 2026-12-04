@@ -9,7 +9,7 @@
 <path d="M-20 0V140H128Q115 153 102.5 171.5Q90 190 76 214L142 342Q179 286 224.0 240.0Q269 194 312.0 167.0Q355 140 386 140H660L600 0Z" transform="translate(1082.015,1047.731) scale(0.373529,-0.373529)"/>
 <path d="M-435 165Q-402 170 -387.0 185.0Q-372 200 -368.5 223.5Q-365 247 -365 276V769L-225 800V300Q-225 240 -244.0 208.0Q-263 176 -292.5 164.0Q-322 152 -353 152Q-377 152 -400.5 156.5Q-424 161 -435 165Z" transform="translate(1337.882,1047.731) scale(0.373529,-0.373529)"/>
 <path d="M260 58Q254 36 228.5 19.5Q203 3 168.5 -3.0Q134 -9 101.5 -1.5Q69 6 47.0 30.5Q25 55 25 100V769L165 800V100Q165 75 176.0 63.5Q187 52 203.0 49.5Q219 47 235.0 50.5Q251 54 260 58Z" transform="translate(1337.882,1047.731) scale(0.373529,-0.373529)"/></g>
-<path d="M560 1545h480" stroke="#D6A85F" stroke-width="5" stroke-linecap="round"/>
+<path d="M560 1545h480" stroke="#D6A85F" stroke-width="5" stroke-linecap="round"/><circle cx="800" cy="1545" r="8" fill="#D6A85F"/>
 <text x="800" y="1620" text-anchor="middle" fill="#243E6B" font-family="sans-serif" font-size="36" letter-spacing="5">ALL PRAISE IS FOR GOD</text>
-<text x="800" y="1690" text-anchor="middle" fill="#243E6B" fill-opacity=".5" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 02</text>
+<text x="800" y="1690" text-anchor="middle" fill="#243E6B" fill-opacity=".72" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 02</text>
 </svg>

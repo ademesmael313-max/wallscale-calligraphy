@@ -11,7 +11,7 @@
 <path d="M364 0V140H510V0ZM223 -204Q186 -204 150.5 -191.5Q115 -179 86.5 -153.5Q58 -128 41.5 -90.0Q25 -52 25 0Q25 44 43.5 84.0Q62 124 91.0 155.5Q120 187 151 207Q153 188 148.0 169.5Q143 151 131 135Q142 130 149.5 115.0Q157 100 160.0 84.0Q163 68 160 58Q150 66 140.0 70.0Q130 74 120 74Q98 74 82.0 52.5Q66 31 66 0Q66 -44 83.0 -73.5Q100 -103 127.0 -117.0Q154 -131 184 -131Q216 -131 245.0 -115.5Q274 -100 292.5 -69.5Q311 -39 311 6Q311 28 304.5 49.5Q298 71 288.5 91.0Q279 111 269 126L337 262Q375 216 405.0 154.5Q435 93 435 5Q435 -63 404.0 -110.0Q373 -157 324.5 -180.5Q276 -204 223 -204Z" transform="translate(839.436,995.934) scale(0.321926,-0.321926)"/>
 <path d="M-20 0V140H60V309L200 340V140H260V359L400 390V140H460V409L600 440V140H720V0Z" transform="translate(997.180,995.934) scale(0.321926,-0.321926)"/>
 <path d="M-20 0V140H128Q115 153 102.5 171.5Q90 190 76 214L142 342Q179 286 224.0 240.0Q269 194 312.0 167.0Q355 140 386 140H660L600 0Z" transform="translate(1222.529,995.934) scale(0.321926,-0.321926)"/></g>
-<path d="M560 1545h480" stroke="#CEA45D" stroke-width="5" stroke-linecap="round"/>
+<path d="M560 1545h480" stroke="#CEA45D" stroke-width="5" stroke-linecap="round"/><circle cx="800" cy="1545" r="8" fill="#CEA45D"/>
 <text x="800" y="1620" text-anchor="middle" fill="#355669" font-family="sans-serif" font-size="36" letter-spacing="5">GOOD EXPECTATION</text>
-<text x="800" y="1690" text-anchor="middle" fill="#355669" fill-opacity=".5" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 47</text>
+<text x="800" y="1690" text-anchor="middle" fill="#355669" fill-opacity=".72" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 47</text>
 </svg>

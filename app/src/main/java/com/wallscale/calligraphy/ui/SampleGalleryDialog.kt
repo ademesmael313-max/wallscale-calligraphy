@@ -58,6 +58,7 @@ fun SampleGalleryDialog(
     var query by remember { mutableStateOf("") }
     var selectedStyle by remember { mutableStateOf("All") }
     val modernCount = remember(samples) { samples.count { it.id.startsWith("modern_") } }
+    val colorfulCount = remember(samples) { samples.count { it.id.startsWith("modern_color_") } }
     val quranicCount = remember(samples) { samples.count { it.id.startsWith("quranic_") } }
     val traditionalCount = samples.size - modernCount - quranicCount
     val filtered = remember(query, selectedStyle, samples) {
@@ -65,6 +66,7 @@ fun SampleGalleryDialog(
         samples.filter { sample ->
             val inStyle = when (selectedStyle) {
                 "Modern" -> sample.id.startsWith("modern_")
+                "Colorful" -> sample.id.startsWith("modern_color_")
                 "Qur'anic" -> sample.id.startsWith("quranic_")
                 "Traditional" -> !sample.id.startsWith("modern_") && !sample.id.startsWith("quranic_")
                 else -> true
@@ -107,7 +109,7 @@ fun SampleGalleryDialog(
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    listOf("All", "Modern", "Qur'anic", "Traditional").forEach { style ->
+                    listOf("All", "Modern", "Colorful", "Qur'anic", "Traditional").forEach { style ->
                         FilterChip(
                             selected = selectedStyle == style,
                             onClick = { selectedStyle = style },
@@ -116,7 +118,7 @@ fun SampleGalleryDialog(
                     }
                 }
                 Text(
-                    "${filtered.size} shown · $modernCount modern + $quranicCount Qur'anic + $traditionalCount traditional",
+                    "${filtered.size} shown · $modernCount modern (including $colorfulCount colorful) + $quranicCount Qur'anic + $traditionalCount traditional",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
