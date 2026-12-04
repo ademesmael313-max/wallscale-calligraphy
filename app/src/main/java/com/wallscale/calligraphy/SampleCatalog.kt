@@ -502,4 +502,7 @@ internal object SampleCatalog {
             drawableRes = R.drawable.sample_mix_dama_zhilluhu
         )
     )
+
+    /** New modern designs first, with the original licensed ornate gallery kept intact. */
+    val gallery: List<SampleArtwork> by lazy { ModernSampleCatalog.all + all }
 }
