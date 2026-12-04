@@ -10,7 +10,7 @@ A native Android app for turning calligraphy artwork into accurately scaled, lab
 
 ## Workflow
 
-- Pick an image from the system photo picker or take a camera photo, or open **Explore calligraphy samples** to browse all 62 bundled Arabic designs with search by category, transliteration, or Arabic text. The samples are high-resolution rasterizations of openly licensed vector artwork and credit BaAlwi Heritage (ID) under CC BY 4.0; see `app/src/main/assets/licenses/ARTWORK_ATTRIBUTION.md` and the included license text. The selected image is copied into app-private storage so PDF rendering can region-decode it later.
+- Pick an image from the system photo picker or take a camera photo, or open **Explore calligraphy samples** to browse 74 bundled Arabic designs with search by category, transliteration, or Arabic text. The picker separates 12 contemporary geometric Kufi compositions from 62 ornate traditional ligatures. Modern artwork is rendered from Reem Kufi glyph outlines and packaged at high resolution; traditional artwork credits BaAlwi Heritage (ID) under CC BY 4.0. See `app/src/main/assets/licenses/ARTWORK_ATTRIBUTION.md` and the bundled CC BY 4.0 / SIL OFL 1.1 notices. The selected image is copied into app-private storage so PDF rendering can region-decode it later.
 - Crop/trim, optionally lock the crop to the wall aspect ratio, mirror horizontally, and tune brightness/contrast.
 - Enter wall dimensions. **Fit whole design** preserves the source aspect ratio inside that wall; **Exact dimensions** maps the design to the exact width and height.
 - Choose A4/A3/A2 in portrait or landscape, or enter a custom sheet size in cm/mm.
@@ -32,6 +32,12 @@ A native Android app for turning calligraphy artwork into accurately scaled, lab
 - `util/PdfExporter.kt` — assembly map and exact-size page rendering
 - `ui/WallScaleViewModel.kt` — configuration state, image import, and export lifecycle
 - `MainActivity.kt`, `ui/GridPreview.kt` — Compose app and interactive workflow
+
+## Modern sample artwork source
+
+The 12 modern samples include editable SVG masters, full-resolution PNGs, and small picker thumbnails under `app/src/main/assets/modern_calligraphy` and `app/src/main/res/drawable-nodpi`. They use Reem Kufi Bold glyph outlines with custom geometric poster layouts. The font license, original font file, and renderer are included in `app/src/main/assets/licenses` and `tools/`.
+
+To regenerate those assets, install Python packages from `tools/requirements-modern.txt` and JavaScript packages with `npm ci --prefix tools`, then run `python tools/generate_modern_samples.py`. The app does not need Python, Node, network access, or the font at runtime; it ships all artwork locally.
 
 ## Tests
 

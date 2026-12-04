@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -21,6 +22,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -49,12 +51,23 @@ fun SampleGalleryDialog(
     onSelect: (SampleArtwork) -> Unit
 ) {
     var query by remember { mutableStateOf("") }
-    val filtered = remember(query, samples) {
+    var selectedStyle by remember { mutableStateOf("All") }
+    val modernCount = remember(samples) { samples.count { it.id.startsWith("modern_") } }
+    val traditionalCount = samples.size - modernCount
+    val filtered = remember(query, selectedStyle, samples) {
         val q = query.trim().lowercase()
-        if (q.isEmpty()) samples else samples.filter {
-            it.title.lowercase().contains(q) ||
-                it.subtitle.lowercase().contains(q) ||
-                it.arabic.contains(query.trim())
+        samples.filter { sample ->
+            val isModern = sample.id.startsWith("modern_")
+            val inStyle = when (selectedStyle) {
+                "Modern" -> isModern
+                "Traditional" -> !isModern
+                else -> true
+            }
+            val matchesQuery = q.isEmpty() ||
+                sample.title.lowercase().contains(q) ||
+                sample.subtitle.lowercase().contains(q) ||
+                sample.arabic.contains(query.trim())
+            inStyle && matchesQuery
         }
     }
 
@@ -84,8 +97,20 @@ fun SampleGalleryDialog(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(13.dp)
                 )
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    listOf("All", "Modern", "Traditional").forEach { style ->
+                        FilterChip(
+                            selected = selectedStyle == style,
+                            onClick = { selectedStyle = style },
+                            label = { Text(style) }
+                        )
+                    }
+                }
                 Text(
-                    "${filtered.size} of ${samples.size} designs",
+                    "${filtered.size} designs · $modernCount modern + $traditionalCount traditional",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -154,7 +179,7 @@ fun SampleGalleryDialog(
                     }
                     item {
                         Text(
-                            "BaAlwi Heritage (ID) artwork; Waqf 2026 by Ba Alawi Masters Heritage Trust. Original ornate vectors: github.com/baalwi-id/arabic-honorific-ligatures v1.4.1. CC BY 4.0: creativecommons.org/licenses/by/4.0.",
+                            "Modern collection: Reem Kufi Project Authors, SIL OFL 1.1. Traditional collection: BaAlwi Heritage (ID), Waqf 2026 by Ba Alawi Masters Heritage Trust, CC BY 4.0. Full credits and licenses are bundled with the app.",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
