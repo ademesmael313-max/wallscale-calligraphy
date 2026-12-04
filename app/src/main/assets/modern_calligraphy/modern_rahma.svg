@@ -6,7 +6,7 @@
 <path d="M-20 0V140H180L245 0ZM245 0 310 140H510V0ZM245 0Q199 0 160.0 23.0Q121 46 97.5 84.5Q74 123 74 170Q74 226 108.5 271.5Q143 317 196 333Q213 338 223.0 350.0Q233 362 244 399Q257 361 267.5 350.0Q278 339 296 332Q348 316 381.0 271.0Q414 226 414 170Q414 123 391.0 84.5Q368 46 330.0 23.0Q292 0 245 0ZM245 140Q258 140 266.0 148.5Q274 157 274 170Q274 183 266.0 191.5Q258 200 245 200Q232 200 223.0 191.5Q214 183 214 170Q214 157 223.0 148.5Q232 140 245 140Z" transform="translate(483.358,1089.342) scale(0.642928,-0.642928)"/>
 <path d="M-20 0V140H128Q115 153 102.5 171.5Q90 190 76 214L142 342Q179 286 224.0 240.0Q269 194 312.0 167.0Q355 140 386 140H660L600 0Z" transform="translate(798.393,1089.342) scale(0.642928,-0.642928)"/>
 <path d="M-85 -150Q-41 -162 -12.5 -159.0Q16 -156 32.0 -142.0Q48 -128 54.0 -106.5Q60 -85 60 -60V309L200 340V-60Q200 -113 177.5 -146.5Q155 -180 119.0 -195.5Q83 -211 43.5 -210.0Q4 -209 -30.5 -193.5Q-65 -178 -85 -150Z" transform="translate(1238.798,1089.342) scale(0.642928,-0.642928)"/></g>
-<path d="M560 1545h480" stroke="#D0A15B" stroke-width="5" stroke-linecap="round"/>
+<path d="M560 1545h480" stroke="#D0A15B" stroke-width="5" stroke-linecap="round"/><circle cx="800" cy="1545" r="8" fill="#D0A15B"/>
 <text x="800" y="1620" text-anchor="middle" fill="#344B73" font-family="sans-serif" font-size="36" letter-spacing="5">MERCY</text>
-<text x="800" y="1690" text-anchor="middle" fill="#344B73" fill-opacity=".5" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 19</text>
+<text x="800" y="1690" text-anchor="middle" fill="#344B73" fill-opacity=".72" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 19</text>
 </svg>

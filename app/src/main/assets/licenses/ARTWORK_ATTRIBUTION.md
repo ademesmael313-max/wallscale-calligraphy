@@ -1,6 +1,6 @@
 # Built-in calligraphy sample artwork attribution
 
-The app includes **48 contemporary, geometric Kufi compositions**, **11 Qur'anic ayah designs**, and **62 ornate Arabic honorific designs**, including alternate rounded and square forms. Each design appears in the searchable sample gallery with its Arabic text, transliteration, and collection category.
+The app includes **72 contemporary, geometric Kufi compositions** (including **24 colorful layered designs**), **11 Qur'anic ayah designs**, and **62 ornate Arabic honorific designs**, including alternate rounded and square forms. Each design appears in the searchable sample gallery with its Arabic text, transliteration, and collection category.
 
 ## Qur'anic calligraphy collection
 
@@ -14,7 +14,7 @@ Selected references: 2:255, 13:28, 94:5, 39:53, 3:139, 24:35, 55:13, 59:21, 20:1
 
 ## Modern Kufi compositions
 
-The 48 modern designs were composed for WallScale Calligraphy with a contemporary palette and varied geometric layouts, including arches, orbit rings, halos, ripples, rosettes, corner frames, diamonds, waves, and botanical accents. Their Arabic glyph outlines were shaped with the **Reem Kufi Bold** font by The Reem Kufi Project Authors (© 2015–2022) and rendered into original SVG and high-resolution PNG artwork in `modern_calligraphy/`. The Reem Kufi font is licensed under the SIL Open Font License 1.1; its notice is included as `REEM-KUFI-OFL.txt`, and the font file and source generator are in `tools/`.
+The 72 modern designs were composed for WallScale Calligraphy with a contemporary palette and varied geometric layouts, including arches, orbit rings, halos, ripples, rosettes, corner frames, diamonds, waves, and botanical accents. Twenty-four of the newer designs form a vivid color study series, with subtle gradients, layered multicolor lettering, arabesque flourishes, and denser mosaic and floral detailing. Their Arabic glyph outlines were shaped with the **Reem Kufi Bold** font by The Reem Kufi Project Authors (© 2015–2022) and rendered into original SVG and high-resolution PNG artwork in `modern_calligraphy/`. The Reem Kufi font is licensed under the SIL Open Font License 1.1; its notice is included as `REEM-KUFI-OFL.txt`, and the font file and source generator are in `tools/`.
 
 The modern layouts are original compositions made for the app. Reem Kufi-derived glyph outlines are used in these artwork documents; the font's SIL OFL 1.1 notice is preserved in `REEM-KUFI-OFL.txt`. The sample imagery is attributed to The Reem Kufi Project Authors and links to the source font project: https://github.com/aliftype/reem-kufi.
 

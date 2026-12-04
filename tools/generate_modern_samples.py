@@ -100,6 +100,60 @@ for extra_index, (slug, title, arabic, latin) in enumerate(EXTRA_PHRASES):
         motif=motif_name, weight=700,
     ))
 
+# A new vivid subcollection pairs layered, multi-ink lettering with denser
+# arabesque, rosette, and mosaic detailing while keeping the phrase unobstructed.
+COLORFUL_PHRASES = [
+    ('ya_noor','Ya Noor','يا نور','O Light'),
+    ('ya_salam','Ya Salam','يا سلام','O Peace'),
+    ('aljamal','Al-Jamal','الجمال','Beauty'),
+    ('alataa','Al-Ataa','العطاء','Generosity'),
+    ('ibdaa','Ibdaa','إبداع','Creativity'),
+    ('shaghaf','Shaghaf','شغف','Passion'),
+    ('amal_jadid','Amal Jadid','أمل جديد','New hope'),
+    ('noor_salam','Noor wa Salam','نور وسلام','Light and peace'),
+    ('hub_salam','Hubb wa Salam','حب وسلام','Love and peace'),
+    ('qalb_dhahab','Qalb min Dhahab','قلب من ذهب','A heart of gold'),
+    ('hayat_jamila','Al-Hayat Jamila','الحياة جميلة','Life is beautiful'),
+    ('rooh_jamila','Rooh Jamila','روح جميلة','A beautiful soul'),
+    ('naseem_sabah','Naseem al-Sabah','نسيم الصباح','Morning breeze'),
+    ('shams_alamal','Shams al-Amal','شمس الأمل','Sun of hope'),
+    ('fann_hayat','Fann wa Hayat','فن وحياة','Art and life'),
+    ('horouf_arabiya','Horouf Arabiya','حروف عربية','Arabic letters'),
+    ('ishq_al_khatt','Ishq al-Khatt','عشق الخط','Love of calligraphy'),
+    ('reesha_qalam','Reesha wa Qalam','ريشة وقلم','Brush and pen'),
+    ('alwan_alhayat','Alwan al-Hayat','ألوان الحياة','Colors of life'),
+    ('hulm_kabir','Hulm Kabir','حلم كبير','A big dream'),
+    ('nahw_alqimma','Nahw al-Qimma','نحو القمة','Toward the summit'),
+    ('salam_mawadda','Salam wa Mawadda','سلام ومودة','Peace and affection'),
+    ('zahra_alamal','Zahra al-Amal','زهرة الأمل','Flower of hope'),
+    ('farah_alqalb','Farah al-Qalb','فرح القلب','Joy of the heart'),
+]
+COLOR_PALETTES = [
+    ('#FCF4E8','#243A74','#D64E62','#ECAF3E'),
+    ('#EDF7F6','#175C67','#E7795D','#7652A3'),
+    ('#FBF0F5','#69436D','#E0536B','#E8B94D'),
+    ('#EFF4E8','#426243','#D47C45','#5577C6'),
+    ('#F6F1FF','#4B3F83','#D483B6','#E5AA45'),
+    ('#FFF3E9','#723E3A','#E28248','#2D7C89'),
+    ('#EEF6FF','#334A8C','#E65764','#F0BE4F'),
+    ('#F5F6E9','#454C44','#D57E49','#548C93'),
+    ('#FFF4E6','#713D53','#E2A23E','#4D83A5'),
+    ('#EFF5FA','#3C536D','#D76C62','#58A18B'),
+    ('#F8EFF4','#593A61','#E18B68','#D1B148'),
+    ('#F1F5E9','#3F6148','#C35B57','#D7A640'),
+]
+COLOR_MOTIFS = ['chromatic_mandala','chromatic_arch','chromatic_mosaic','chromatic_flora',
+                'chromatic_sun','chromatic_tiles','chromatic_corners','chromatic_pearls',
+                'chromatic_swirls','chromatic_rosette','chromatic_kufic','chromatic_ribbon']
+for color_index, (slug, title, arabic, latin) in enumerate(COLORFUL_PHRASES):
+    ornament = COLOR_MOTIFS[color_index % len(COLOR_MOTIFS)]
+    DESIGNS.append(dict(
+        id='modern_color_' + slug, title=title, arabic=arabic, latin=latin,
+        style='Colorful · ' + ornament.removeprefix('chromatic_').replace('_',' ').title(),
+        palette=COLOR_PALETTES[color_index % len(COLOR_PALETTES)],
+        motif=ornament, weight=700, colorful=True,
+    ))
+
 font_bytes = FONT.read_bytes()
 face = hb.Face(font_bytes)
 hb_font = hb.Font(face)
@@ -159,8 +213,9 @@ def shape_path(text: str, max_w: float, max_h: float) -> tuple[str, float, float
     return '\n'.join(paths), bounds_w * scale, bounds_h * scale
 
 
-def motif(name: str, bg: str, ink: str, accent: str) -> str:
+def motif(name: str, bg: str, ink: str, accent: str, secondary=None) -> str:
     # Thin, restrained geometric detail frames the phrase without competing with it.
+    secondary = secondary or accent
     if name == 'arch':
         return f'''<path d="M230 1430V800a570 570 0 0 1 1140 0v630" fill="none" stroke="{accent}" stroke-width="9"/><path d="M290 1430V810a510 510 0 0 1 1020 0v620" fill="none" stroke="{ink}" stroke-opacity=".16" stroke-width="3"/><circle cx="800" cy="245" r="12" fill="{accent}"/>'''
     if name == 'orbit':
@@ -215,6 +270,55 @@ def motif(name: str, bg: str, ink: str, accent: str) -> str:
         return f'''<path d="M800 1490v-130m0 80c-70-5-100-50-105-105 70 4 105 40 105 105zm0-20c70-5 100-50 105-105-70 4-105 40-105 105z" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round"/>'''
     if name == 'badge':
         return f'''<circle cx="800" cy="1440" r="78" fill="none" stroke="{accent}" stroke-width="5"/><circle cx="800" cy="1440" r="57" fill="none" stroke="{ink}" stroke-opacity=".24" stroke-width="3"/><path d="M800 1338v25M698 1440h25M877 1440h25M800 1517v25" stroke="{accent}" stroke-width="4"/>'''
+    if name == 'chromatic_mandala':
+        petals=[]
+        for angle in range(0,360,30):
+            color=accent if angle % 60 == 0 else secondary
+            petals.append(f'<ellipse cx="800" cy="285" rx="24" ry="90" fill="none" stroke="{color}" stroke-width="6" transform="rotate({angle} 800 285)"/>')
+        return ''.join(petals)+f'<circle cx="800" cy="285" r="42" fill="{bg}" stroke="{ink}" stroke-width="4"/><circle cx="800" cy="285" r="20" fill="{accent}"/><path d="M650 430h300M680 1460h240" stroke="{secondary}" stroke-width="4"/>'
+    if name == 'chromatic_arch':
+        return f'''<path d="M70 1500V720a730 730 0 0 1 1460 0v780" fill="none" stroke="{accent}" stroke-width="10"/><path d="M105 1500V735a695 695 0 0 1 1390 0v765" fill="none" stroke="{secondary}" stroke-width="5"/><path d="M145 1500V750a655 655 0 0 1 1310 0v750" fill="none" stroke="{ink}" stroke-opacity=".22" stroke-width="3"/><circle cx="800" cy="235" r="18" fill="{accent}" stroke="{secondary}" stroke-width="7"/>'''
+    if name == 'chromatic_mosaic':
+        shapes=[]
+        for x in (145,260,1340,1455):
+            for y in (280,395,1390,1505):
+                c=accent if (x+y)%2 else secondary
+                shapes.append(f'<path d="M{x} {y-30}l30 30-30 30-30-30z" fill="none" stroke="{c}" stroke-width="5"/><circle cx="{x}" cy="{y}" r="7" fill="{ink}"/>')
+        return ''.join(shapes)+f'<path d="M360 260h880M360 1540h880" stroke="{secondary}" stroke-width="3" opacity=".7"/>'
+    if name == 'chromatic_flora':
+        return f'''<path d="M95 1480C220 1280 35 1130 125 930S55 570 145 370M1505 1480c-125-200 60-350-30-550s70-360-20-560" fill="none" stroke="{accent}" stroke-width="8"/><path d="M115 1290c-55-20-80-70-72-125 65 8 92 50 72 125zm20-290c55-20 80-70 72-125-65 8-92 50-72 125zm-15-335c-55-20-80-70-72-125 65 8 92 50 72 125zm1360 625c55-20 80-70 72-125-65 8-92 50-72 125zm-20-290c-55-20-80-70-72-125 65 8 92 50 72 125zm15-335c55-20 80-70 72-125-65 8-92 50-72 125z" fill="none" stroke="{secondary}" stroke-width="6"/><circle cx="125" cy="370" r="13" fill="{ink}"/><circle cx="1475" cy="370" r="13" fill="{ink}"/>'''
+    if name == 'chromatic_sun':
+        return f'''<circle cx="800" cy="290" r="88" fill="none" stroke="{accent}" stroke-width="10"/><circle cx="800" cy="290" r="64" fill="none" stroke="{secondary}" stroke-width="5"/><circle cx="800" cy="290" r="38" fill="{accent}" opacity=".7"/><path d="M800 125v55M800 400v55M635 290h55M910 290h55M683 173l40 40M877 367l40 40M917 173l-40 40M723 367l-40 40" stroke="{ink}" stroke-width="7" stroke-linecap="round"/><path d="M570 460h460" stroke="{secondary}" stroke-width="5"/>'''
+    if name == 'chromatic_tiles':
+        tiles=[]
+        for x,y in ((150,350),(1450,350),(150,1430),(1450,1430)):
+            tiles.append(f'<path d="M{x} {y-60}l52 30v60l-52 30-52-30v-60z" fill="none" stroke="{accent}" stroke-width="6"/><path d="M{x} {y-34}l29 17v34l-29 17-29-17v-34z" fill="none" stroke="{secondary}" stroke-width="4"/><circle cx="{x}" cy="{y}" r="8" fill="{ink}"/>')
+        return ''.join(tiles)+f'<path d="M350 245h900M350 1555h900" stroke="{secondary}" stroke-width="3"/>'
+    if name == 'chromatic_corners':
+        return f'''<path d="M82 500V230h285M1518 500V230h-285M82 1300v270h285M1518 1300v270h-285" fill="none" stroke="{accent}" stroke-width="10"/><path d="M112 500V260h255M1488 500V260h-255M112 1300v240h255M1488 1300v240h-255" fill="none" stroke="{secondary}" stroke-width="5"/><circle cx="367" cy="230" r="12" fill="{ink}"/><circle cx="1233" cy="230" r="12" fill="{ink}"/><circle cx="367" cy="1570" r="12" fill="{ink}"/><circle cx="1233" cy="1570" r="12" fill="{ink}"/>'''
+    if name == 'chromatic_pearls':
+        beads=[]
+        for i,x in enumerate(range(350,1251,100)):
+            c=accent if i%2==0 else secondary
+            beads.append(f'<circle cx="{x}" cy="255" r="{7+(i%3)*3}" fill="{c}"/><circle cx="{x}" cy="1545" r="{7+(i%3)*3}" fill="{c}"/>')
+        return ''.join(beads)+f'<path d="M300 255h-95M1300 255h95M300 1545h-95M1300 1545h95" stroke="{ink}" stroke-width="3" opacity=".55"/>'
+    if name == 'chromatic_swirls':
+        return f'''<path d="M80 515c130-220 335-220 425-90s-25 215-125 145-25-160 48-98M1520 515c-130-220-335-220-425-90s25 215 125 145 25-160-48-98M80 1285c130 220 335 220 425 90s-25-215-125-145-25 160 48 98M1520 1285c-130 220-335 220-425 90s25-215 125-145 25 160 48 98" fill="none" stroke="{accent}" stroke-width="8"/><path d="M100 520c120-170 285-170 350-70M1500 520c-120-170-285-170-350-70M100 1280c120 170 285 170 350 70M1500 1280c-120 170-285 170-350 70" fill="none" stroke="{secondary}" stroke-width="5"/>'''
+    if name == 'chromatic_rosette':
+        petals=[]
+        for angle in range(0,360,24):
+            c=accent if angle%48==0 else secondary
+            petals.append(f'<ellipse cx="800" cy="285" rx="22" ry="95" fill="none" stroke="{c}" stroke-width="5" transform="rotate({angle} 800 285)"/>')
+        return ''.join(petals)+f'<circle cx="800" cy="285" r="26" fill="{bg}" stroke="{ink}" stroke-width="4"/><path d="M720 440h160M720 1460h160" stroke="{secondary}" stroke-width="5"/>'
+    if name == 'chromatic_kufic':
+        motifs=[]
+        for base_y in (250,1450):
+            for i,x in enumerate(range(250,1351,100)):
+                c=accent if i%2==0 else secondary
+                motifs.append(f'<path d="M{x} {base_y}h55v-36h36v72h-36v-36h-55z" fill="none" stroke="{c}" stroke-width="4"/>')
+        return ''.join(motifs)+f'<circle cx="800" cy="250" r="9" fill="{ink}"/><circle cx="800" cy="1450" r="9" fill="{ink}"/>'
+    if name == 'chromatic_ribbon':
+        return f'''<path d="M95 420c150 150 150 280 0 430s-150 280 0 430M1505 420c-150 150-150 280 0 430s150 280 0 430" fill="none" stroke="{accent}" stroke-width="12"/><path d="M125 420c120 150 120 280 0 430s-120 280 0 430M1475 420c-120 150-120 280 0 430s120 280 0 430" fill="none" stroke="{secondary}" stroke-width="5"/><circle cx="95" cy="420" r="15" fill="{ink}"/><circle cx="1505" cy="420" r="15" fill="{ink}"/>'''
     return ''
 
 
@@ -227,22 +331,33 @@ def q(s: str) -> str:
 
 lines=['package com.wallscale.calligraphy','', 'import com.wallscale.calligraphy.model.SampleArtwork','', '/** Contemporary typography-led Arabic compositions built with Reem Kufi. */', 'internal object ModernSampleCatalog {', '    val all: List<SampleArtwork> = listOf(']
 for index,item in enumerate(DESIGNS):
-    bg,ink,accent=item['palette']
-    path,tw,th=shape_path(item['arabic'],max_w=1270,max_h=650)
-    motif_svg=motif(item['motif'],bg,ink,accent)
+    bg,ink,accent=item['palette'][:3]
+    colorful=item.get('colorful',False)
+    secondary=item['palette'][3] if colorful else accent
+    path,tw,th=shape_path(item['arabic'],max_w=1150 if colorful else 1270,max_h=650)
+    motif_svg=motif(item['motif'],bg,ink,accent,secondary)
+    if colorful:
+        background=f'''<defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{bg}"/><stop offset="1" stop-color="{secondary}" stop-opacity=".18"/></linearGradient></defs><rect width="1600" height="1800" fill="url(#paper)"/>'''
+        text_art=f'''<g fill="{secondary}" opacity=".42" transform="translate(13 16)">{path}</g><g fill="{accent}" stroke="{accent}" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">{path}</g><g fill="{ink}" stroke="{ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">{path}</g>'''
+        detail_label=f'COLOR STUDY · {index-len(DESIGNS)+len(COLORFUL_PHRASES)+1:02d}'
+    else:
+        background=f'<rect width="1600" height="1800" fill="{bg}"/>'
+        text_art=f'<g fill="{ink}" stroke="{ink}" stroke-linejoin="round" stroke-linecap="round">{path}</g>'
+        detail_label=f'MODERN ARABIC · {index+1:02d}'
     # Label and small design index establish a contemporary poster/art-print finish.
     svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-<rect width="1600" height="1800" fill="{bg}"/>
+{background}
 {motif_svg}
-<g fill="{ink}" stroke="{ink}" stroke-linejoin="round" stroke-linecap="round">{path}</g>
-<path d="M560 1545h480" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>
+{text_art}
+<path d="M560 1545h480" stroke="{accent}" stroke-width="5" stroke-linecap="round"/><circle cx="800" cy="1545" r="8" fill="{secondary}"/>
 <text x="800" y="1620" text-anchor="middle" fill="{ink}" font-family="sans-serif" font-size="36" letter-spacing="5">{xml_escape(item['latin'].upper())}</text>
-<text x="800" y="1690" text-anchor="middle" fill="{ink}" fill-opacity=".5" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · {index+1:02d}</text>
+<text x="800" y="1690" text-anchor="middle" fill="{secondary if colorful else ink}" fill-opacity=".72" font-family="sans-serif" font-size="20" letter-spacing="7">{detail_label}</text>
 </svg>'''
     svg_path=OUT/(item['id']+'.svg')
     svg_path.write_text(svg)
-    # The app uses a print-ready 3200 px master (small, sharp, lossless).
-    png=subprocess.check_output(['node','-e', '''const fs=require("fs");const {Resvg}=require("@resvg/resvg-js");const src=fs.readFileSync(process.argv[1],"utf8");const out=new Resvg(src,{fitTo:{mode:"width",value:3200}}).render().asPng();process.stdout.write(out);''', str(svg_path)], env=NODE_ENV)
+    # Keep original masters at 3200 px; vivid gradient designs use 2600 px to keep the app download lean while retaining wall-art detail.
+    master_width=2600 if colorful else 3200
+    png=subprocess.check_output(['node','-e', '''const fs=require("fs");const {Resvg}=require("@resvg/resvg-js");const src=fs.readFileSync(process.argv[1],"utf8");const out=new Resvg(src,{fitTo:{mode:"width",value:Number(process.argv[2])}}).render().asPng();process.stdout.write(out);''', str(svg_path), str(master_width)], env=NODE_ENV)
     (OUT/(item['id']+'.png')).write_bytes(png)
     # Gallery preview at a fraction of the master resolution.
     thumb=subprocess.check_output(['node','-e', '''const fs=require("fs");const {Resvg}=require("@resvg/resvg-js");const src=fs.readFileSync(process.argv[1],"utf8");const out=new Resvg(src,{fitTo:{mode:"width",value:480}}).render().asPng();process.stdout.write(out);''', str(svg_path)], env=NODE_ENV)

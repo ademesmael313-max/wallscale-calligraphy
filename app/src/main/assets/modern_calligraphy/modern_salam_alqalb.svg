@@ -12,7 +12,7 @@
 <path d="M165 80 25 150V769L165 800Z" transform="translate(1105.693,993.170) scale(0.321275,-0.321275)"/>
 <path d="M175 0 225 140H445V0ZM196 -20Q150 -20 111.0 3.0Q72 26 48.5 65.0Q25 104 25 150H165Q165 137 174.0 128.5Q183 120 196 120Q209 120 217.0 128.5Q225 137 225 150H365Q365 103 342.0 64.5Q319 26 281.0 3.0Q243 -20 196 -20ZM225 100V800L365 769V150ZM196 -220Q150 -220 111.0 -197.0Q72 -174 48.5 -135.0Q25 -96 25 -50Q25 -3 48.5 35.5Q72 74 111.0 97.0Q150 120 197 120Q243 120 281.0 97.0Q319 74 342.0 35.5Q365 -3 365 -50Q365 -97 342.0 -135.5Q319 -174 281.0 -197.0Q243 -220 196 -220ZM196 -80Q209 -80 217.0 -71.5Q225 -63 225 -50Q225 -37 217.0 -28.5Q209 -20 196 -20Q183 -20 174.0 -28.5Q165 -37 165 -50Q165 -63 174.0 -71.5Q183 -80 196 -80Z" transform="translate(1105.693,993.170) scale(0.321275,-0.321275)"/>
 <path d="M-20 0V140H60V309L200 340V140H260V309L400 340V140H460V309L600 340V23Q600 11 590.0 6.0Q580 1 570.0 0.5Q560 0 560 0Z" transform="translate(1242.235,993.170) scale(0.321275,-0.321275)"/></g>
-<path d="M560 1545h480" stroke="#D19B75" stroke-width="5" stroke-linecap="round"/>
+<path d="M560 1545h480" stroke="#D19B75" stroke-width="5" stroke-linecap="round"/><circle cx="800" cy="1545" r="8" fill="#D19B75"/>
 <text x="800" y="1620" text-anchor="middle" fill="#633A58" font-family="sans-serif" font-size="36" letter-spacing="5">PEACE OF THE HEART</text>
-<text x="800" y="1690" text-anchor="middle" fill="#633A58" fill-opacity=".5" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 30</text>
+<text x="800" y="1690" text-anchor="middle" fill="#633A58" fill-opacity=".72" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 30</text>
 </svg>

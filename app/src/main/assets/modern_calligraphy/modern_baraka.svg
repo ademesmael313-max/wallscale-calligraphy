@@ -7,7 +7,7 @@
 <path d="M174 0V140H320V0ZM-85 -150Q-41 -162 -12.5 -159.0Q16 -156 32.0 -142.0Q48 -128 54.0 -106.5Q60 -85 60 -60V309L200 340V-60Q200 -113 177.5 -146.5Q155 -180 119.0 -195.5Q83 -211 43.5 -210.0Q4 -209 -30.5 -193.5Q-65 -178 -85 -150Z" transform="translate(1061.993,1089.342) scale(0.642928,-0.642928)"/>
 <path d="M58 -58Q34 -58 17.0 -41.0Q0 -24 0 0Q0 24 17.0 41.0Q34 58 58 58Q82 58 99.0 41.0Q116 24 116 0Q116 -24 99.0 -41.0Q82 -58 58 -58Z" transform="translate(1270.945,1185.781) scale(0.642928,-0.642928)"/>
 <path d="M-20 0V140H60V309L200 340V23Q200 11 190.0 6.0Q180 1 170.0 0.5Q160 0 160 0Z" transform="translate(1254.871,1089.342) scale(0.642928,-0.642928)"/></g>
-<path d="M560 1545h480" stroke="#BC8650" stroke-width="5" stroke-linecap="round"/>
+<path d="M560 1545h480" stroke="#BC8650" stroke-width="5" stroke-linecap="round"/><circle cx="800" cy="1545" r="8" fill="#BC8650"/>
 <text x="800" y="1620" text-anchor="middle" fill="#3E5149" font-family="sans-serif" font-size="36" letter-spacing="5">BLESSING</text>
-<text x="800" y="1690" text-anchor="middle" fill="#3E5149" fill-opacity=".5" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 20</text>
+<text x="800" y="1690" text-anchor="middle" fill="#3E5149" fill-opacity=".72" font-family="sans-serif" font-size="20" letter-spacing="7">MODERN ARABIC · 20</text>
 </svg>

@@ -388,6 +388,198 @@ internal object ModernSampleCatalog {
             arabic = "الخير قادم",
             assetPath = "modern_calligraphy/modern_alkhayr_qadim.png",
             drawableRes = R.drawable.modern_alkhayr_qadim
+        ),
+        SampleArtwork(
+            id = "modern_color_ya_noor",
+            title = "Ya Noor",
+            subtitle = "Colorful · Mandala",
+            arabic = "يا نور",
+            assetPath = "modern_calligraphy/modern_color_ya_noor.png",
+            drawableRes = R.drawable.modern_color_ya_noor
+        ),
+        SampleArtwork(
+            id = "modern_color_ya_salam",
+            title = "Ya Salam",
+            subtitle = "Colorful · Arch",
+            arabic = "يا سلام",
+            assetPath = "modern_calligraphy/modern_color_ya_salam.png",
+            drawableRes = R.drawable.modern_color_ya_salam
+        ),
+        SampleArtwork(
+            id = "modern_color_aljamal",
+            title = "Al-Jamal",
+            subtitle = "Colorful · Mosaic",
+            arabic = "الجمال",
+            assetPath = "modern_calligraphy/modern_color_aljamal.png",
+            drawableRes = R.drawable.modern_color_aljamal
+        ),
+        SampleArtwork(
+            id = "modern_color_alataa",
+            title = "Al-Ataa",
+            subtitle = "Colorful · Flora",
+            arabic = "العطاء",
+            assetPath = "modern_calligraphy/modern_color_alataa.png",
+            drawableRes = R.drawable.modern_color_alataa
+        ),
+        SampleArtwork(
+            id = "modern_color_ibdaa",
+            title = "Ibdaa",
+            subtitle = "Colorful · Sun",
+            arabic = "إبداع",
+            assetPath = "modern_calligraphy/modern_color_ibdaa.png",
+            drawableRes = R.drawable.modern_color_ibdaa
+        ),
+        SampleArtwork(
+            id = "modern_color_shaghaf",
+            title = "Shaghaf",
+            subtitle = "Colorful · Tiles",
+            arabic = "شغف",
+            assetPath = "modern_calligraphy/modern_color_shaghaf.png",
+            drawableRes = R.drawable.modern_color_shaghaf
+        ),
+        SampleArtwork(
+            id = "modern_color_amal_jadid",
+            title = "Amal Jadid",
+            subtitle = "Colorful · Corners",
+            arabic = "أمل جديد",
+            assetPath = "modern_calligraphy/modern_color_amal_jadid.png",
+            drawableRes = R.drawable.modern_color_amal_jadid
+        ),
+        SampleArtwork(
+            id = "modern_color_noor_salam",
+            title = "Noor wa Salam",
+            subtitle = "Colorful · Pearls",
+            arabic = "نور وسلام",
+            assetPath = "modern_calligraphy/modern_color_noor_salam.png",
+            drawableRes = R.drawable.modern_color_noor_salam
+        ),
+        SampleArtwork(
+            id = "modern_color_hub_salam",
+            title = "Hubb wa Salam",
+            subtitle = "Colorful · Swirls",
+            arabic = "حب وسلام",
+            assetPath = "modern_calligraphy/modern_color_hub_salam.png",
+            drawableRes = R.drawable.modern_color_hub_salam
+        ),
+        SampleArtwork(
+            id = "modern_color_qalb_dhahab",
+            title = "Qalb min Dhahab",
+            subtitle = "Colorful · Rosette",
+            arabic = "قلب من ذهب",
+            assetPath = "modern_calligraphy/modern_color_qalb_dhahab.png",
+            drawableRes = R.drawable.modern_color_qalb_dhahab
+        ),
+        SampleArtwork(
+            id = "modern_color_hayat_jamila",
+            title = "Al-Hayat Jamila",
+            subtitle = "Colorful · Kufic",
+            arabic = "الحياة جميلة",
+            assetPath = "modern_calligraphy/modern_color_hayat_jamila.png",
+            drawableRes = R.drawable.modern_color_hayat_jamila
+        ),
+        SampleArtwork(
+            id = "modern_color_rooh_jamila",
+            title = "Rooh Jamila",
+            subtitle = "Colorful · Ribbon",
+            arabic = "روح جميلة",
+            assetPath = "modern_calligraphy/modern_color_rooh_jamila.png",
+            drawableRes = R.drawable.modern_color_rooh_jamila
+        ),
+        SampleArtwork(
+            id = "modern_color_naseem_sabah",
+            title = "Naseem al-Sabah",
+            subtitle = "Colorful · Mandala",
+            arabic = "نسيم الصباح",
+            assetPath = "modern_calligraphy/modern_color_naseem_sabah.png",
+            drawableRes = R.drawable.modern_color_naseem_sabah
+        ),
+        SampleArtwork(
+            id = "modern_color_shams_alamal",
+            title = "Shams al-Amal",
+            subtitle = "Colorful · Arch",
+            arabic = "شمس الأمل",
+            assetPath = "modern_calligraphy/modern_color_shams_alamal.png",
+            drawableRes = R.drawable.modern_color_shams_alamal
+        ),
+        SampleArtwork(
+            id = "modern_color_fann_hayat",
+            title = "Fann wa Hayat",
+            subtitle = "Colorful · Mosaic",
+            arabic = "فن وحياة",
+            assetPath = "modern_calligraphy/modern_color_fann_hayat.png",
+            drawableRes = R.drawable.modern_color_fann_hayat
+        ),
+        SampleArtwork(
+            id = "modern_color_horouf_arabiya",
+            title = "Horouf Arabiya",
+            subtitle = "Colorful · Flora",
+            arabic = "حروف عربية",
+            assetPath = "modern_calligraphy/modern_color_horouf_arabiya.png",
+            drawableRes = R.drawable.modern_color_horouf_arabiya
+        ),
+        SampleArtwork(
+            id = "modern_color_ishq_al_khatt",
+            title = "Ishq al-Khatt",
+            subtitle = "Colorful · Sun",
+            arabic = "عشق الخط",
+            assetPath = "modern_calligraphy/modern_color_ishq_al_khatt.png",
+            drawableRes = R.drawable.modern_color_ishq_al_khatt
+        ),
+        SampleArtwork(
+            id = "modern_color_reesha_qalam",
+            title = "Reesha wa Qalam",
+            subtitle = "Colorful · Tiles",
+            arabic = "ريشة وقلم",
+            assetPath = "modern_calligraphy/modern_color_reesha_qalam.png",
+            drawableRes = R.drawable.modern_color_reesha_qalam
+        ),
+        SampleArtwork(
+            id = "modern_color_alwan_alhayat",
+            title = "Alwan al-Hayat",
+            subtitle = "Colorful · Corners",
+            arabic = "ألوان الحياة",
+            assetPath = "modern_calligraphy/modern_color_alwan_alhayat.png",
+            drawableRes = R.drawable.modern_color_alwan_alhayat
+        ),
+        SampleArtwork(
+            id = "modern_color_hulm_kabir",
+            title = "Hulm Kabir",
+            subtitle = "Colorful · Pearls",
+            arabic = "حلم كبير",
+            assetPath = "modern_calligraphy/modern_color_hulm_kabir.png",
+            drawableRes = R.drawable.modern_color_hulm_kabir
+        ),
+        SampleArtwork(
+            id = "modern_color_nahw_alqimma",
+            title = "Nahw al-Qimma",
+            subtitle = "Colorful · Swirls",
+            arabic = "نحو القمة",
+            assetPath = "modern_calligraphy/modern_color_nahw_alqimma.png",
+            drawableRes = R.drawable.modern_color_nahw_alqimma
+        ),
+        SampleArtwork(
+            id = "modern_color_salam_mawadda",
+            title = "Salam wa Mawadda",
+            subtitle = "Colorful · Rosette",
+            arabic = "سلام ومودة",
+            assetPath = "modern_calligraphy/modern_color_salam_mawadda.png",
+            drawableRes = R.drawable.modern_color_salam_mawadda
+        ),
+        SampleArtwork(
+            id = "modern_color_zahra_alamal",
+            title = "Zahra al-Amal",
+            subtitle = "Colorful · Kufic",
+            arabic = "زهرة الأمل",
+            assetPath = "modern_calligraphy/modern_color_zahra_alamal.png",
+            drawableRes = R.drawable.modern_color_zahra_alamal
+        ),
+        SampleArtwork(
+            id = "modern_color_farah_alqalb",
+            title = "Farah al-Qalb",
+            subtitle = "Colorful · Ribbon",
+            arabic = "فرح القلب",
+            assetPath = "modern_calligraphy/modern_color_farah_alqalb.png",
+            drawableRes = R.drawable.modern_color_farah_alqalb
         )
     )
 }
