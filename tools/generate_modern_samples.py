@@ -41,6 +41,65 @@ DESIGNS = [
     dict(id='modern_kun_jamila', title='Kun Jameelan', arabic='كن جميلاً', latin='Be beautiful', style='Kufi · Lines', palette=('#F6F1E9','#4C465F','#D07A58'), motif='lines', weight=700),
 ]
 
+# A substantial second wave of original poster compositions; the wordings are
+# common Arabic devotional, welcoming, and inspirational phrases.
+EXTRA_PHRASES = [
+    ('inshallah', 'Insha Allah', 'إن شاء الله', 'If God wills'),
+    ('subhanallah', 'Subhan Allah', 'سبحان الله', 'Glory to God'),
+    ('allahu_akbar', 'Allahu Akbar', 'الله أكبر', 'God is greatest'),
+    ('la_ilaha_illallah', 'La ilaha illa Allah', 'لا إله إلا الله', 'There is no god but God'),
+    ('astaghfirullah', 'Astaghfirullah', 'أستغفر الله', 'I seek God’s forgiveness'),
+    ('hasbiyallah', 'Hasbi Allah', 'حسبي الله', 'God is sufficient for me'),
+    ('rahma', 'Rahma', 'رحمة', 'Mercy'),
+    ('baraka', 'Baraka', 'بركة', 'Blessing'),
+    ('sakina', 'Sakina', 'سكينة', 'Serenity'),
+    ('yaqin', 'Yaqin', 'يقين', 'Certainty'),
+    ('amal', 'Amal', 'أمل', 'Hope'),
+    ('rida', 'Rida', 'رضا', 'Contentment'),
+    ('hayat', 'Hayat', 'حياة', 'Life'),
+    ('ilm_nur', 'Al-ilm Nur', 'العلم نور', 'Knowledge is light'),
+    ('ikhlas', 'Ikhlas', 'إخلاص', 'Sincerity'),
+    ('tawbah', 'Tawbah', 'توبة', 'Repentance'),
+    ('wafa', 'Wafa', 'وفاء', 'Loyalty'),
+    ('salam_alqalb', 'Salam al-Qalb', 'سلام القلب', 'Peace of the heart'),
+    ('najah', 'Najah', 'نجاح', 'Success'),
+    ('farah', 'Farah', 'فرح', 'Joy'),
+    ('khayr', 'Khayr', 'خير', 'Goodness'),
+    ('shukran', 'Shukran', 'شكراً', 'Thank you'),
+    ('marhaba', 'Marhaba', 'مرحبا', 'Welcome'),
+    ('ahlan_wasahlan', 'Ahlan wa Sahlan', 'أهلاً وسهلاً', 'A warm welcome'),
+    ('sabah_alkhayr', 'Sabah al-Khayr', 'صباح الخير', 'Good morning'),
+    ('masa_alkhayr', 'Masa al-Khayr', 'مساء الخير', 'Good evening'),
+    ('kun_lateefan', 'Kun Lateefan', 'كن لطيفاً', 'Be gentle'),
+    ('bidaya_jadida', 'Bidaya Jadida', 'بداية جديدة', 'A new beginning'),
+    ('kull_yawm_fursa', 'Kull Yawm Fursa', 'كل يوم فرصة', 'Every day is an opportunity'),
+    ('tumaanina', 'Tumaanina', 'طمأنينة', 'Tranquility'),
+    ('mawadda', 'Mawadda', 'مودة', 'Affection'),
+    ('ya_karim', 'Ya Karim', 'يا كريم', 'O Most Generous'),
+    ('ya_lateef', 'Ya Lateef', 'يا لطيف', 'O Most Gentle'),
+    ('ya_rab', 'Ya Rabb', 'يا رب', 'My Lord'),
+    ('husn_alzann', 'Husn al-Zann', 'حسن الظن', 'Good expectation'),
+    ('alkhayr_qadim', 'Al-Khayr Qadim', 'الخير قادم', 'Good is coming'),
+]
+EXTRA_PALETTES = [
+    ('#F4F0E7','#244A45','#C49A59'), ('#F1F4F2','#304A6B','#D4A76A'),
+    ('#F7F1E9','#5D3D50','#D59478'), ('#EEF3F0','#285359','#C5A25C'),
+    ('#F4F2E8','#48523D','#C79455'), ('#F5EFF0','#633A58','#D19B75'),
+    ('#F2F4F7','#344B73','#D0A15B'), ('#F8F2E8','#3E5149','#BC8650'),
+    ('#F1F3ED','#45604B','#D2A968'), ('#F6F0E9','#63494A','#C78E66'),
+    ('#EEF3F5','#355669','#CEA45D'), ('#F7F0E7','#574B68','#C39459'),
+]
+EXTRA_MOTIFS = ['seal','bottom_wave','corners','topdiamond','sidepillars','ribbon',
+                'rosette','stars','lower_halo','top_arch','bottom_leaf','badge']
+for extra_index, (slug, title, arabic, latin) in enumerate(EXTRA_PHRASES):
+    motif_name = EXTRA_MOTIFS[extra_index % len(EXTRA_MOTIFS)]
+    DESIGNS.append(dict(
+        id='modern_' + slug, title=title, arabic=arabic, latin=latin,
+        style='Kufi · ' + motif_name.replace('_', ' ').title(),
+        palette=EXTRA_PALETTES[extra_index % len(EXTRA_PALETTES)],
+        motif=motif_name, weight=700,
+    ))
+
 font_bytes = FONT.read_bytes()
 face = hb.Face(font_bytes)
 hb_font = hb.Font(face)
@@ -59,6 +118,8 @@ def shape_path(text: str, max_w: float, max_h: float) -> tuple[str, float, float
     buf.language = 'ar'
     hb.shape(hb_font, buf)
     infos, positions = buf.glyph_infos, buf.glyph_positions
+    if any(info.codepoint == 0 for info in infos):
+        raise ValueError(f'Reem Kufi Bold lacks a glyph in phrase: {text!r}')
     # HarfBuzz returns an RTL run in visual order (rightmost glyph first).
     # Our SVG canvas is laid out left-to-right, so that first visual glyph belongs
     # at the left edge and subsequent glyph positions advance across the canvas.
@@ -127,6 +188,33 @@ def motif(name: str, bg: str, ink: str, accent: str) -> str:
         return f'''<circle cx="800" cy="500" r="190" fill="none" stroke="{accent}" stroke-width="7"/><circle cx="890" cy="450" r="160" fill="{bg}"/><path d="M280 1370h1040" stroke="{ink}" stroke-opacity=".18" stroke-width="4"/><path d="M390 1420h820" stroke="{accent}" stroke-width="4"/>'''
     if name == 'lines':
         return f'''<path d="M260 620h1080M340 660h920M260 1180h1080M340 1220h920" stroke="{accent}" stroke-width="4"/><circle cx="800" cy="390" r="8" fill="{ink}"/><circle cx="800" cy="1410" r="8" fill="{ink}"/>'''
+    if name == 'seal':
+        return f'''<circle cx="800" cy="285" r="82" fill="none" stroke="{accent}" stroke-width="5"/><circle cx="800" cy="285" r="58" fill="none" stroke="{ink}" stroke-opacity=".22" stroke-width="3"/><path d="M800 170v35M685 285h35M880 285h35M800 365v35" stroke="{accent}" stroke-width="4"/>'''
+    if name == 'bottom_wave':
+        return f'''<path d="M150 1370c220-100 390-100 650 0s430 100 650 0M200 1430c200-80 370-80 600 0s400 80 600 0" fill="none" stroke="{accent}" stroke-width="5"/><circle cx="800" cy="1490" r="9" fill="{ink}"/>'''
+    if name == 'corners':
+        return f'''<path d="M100 470V250h220M1500 470V250h-220M100 1330v220h220M1500 1330v220h-220" fill="none" stroke="{accent}" stroke-width="6"/><path d="M125 470V275h195M1475 470V275h-195M125 1330v195h195M1475 1330v195h-195" fill="none" stroke="{ink}" stroke-opacity=".18" stroke-width="2"/>'''
+    if name == 'topdiamond':
+        return f'''<path d="M800 195l105 95-105 95-105-95zM800 235l60 55-60 55-60-55z" fill="none" stroke="{accent}" stroke-width="4"/><circle cx="800" cy="290" r="7" fill="{ink}"/>'''
+    if name == 'sidepillars':
+        return f'''<path d="M75 500c45 180-45 390 0 610M1525 500c-45 180 45 390 0 610" fill="none" stroke="{accent}" stroke-width="5"/><circle cx="75" cy="450" r="11" fill="{ink}"/><circle cx="1525" cy="450" r="11" fill="{ink}"/><circle cx="75" cy="1160" r="11" fill="{ink}"/><circle cx="1525" cy="1160" r="11" fill="{ink}"/>'''
+    if name == 'ribbon':
+        return f'''<path d="M300 300h1000M400 340h800M300 1420h1000M400 1460h800" stroke="{accent}" stroke-width="4"/><path d="M760 280l40-28 40 28-40 28zM760 1440l40-28 40 28-40 28z" fill="{ink}"/>'''
+    if name == 'rosette':
+        petals=[]
+        for angle in range(0,360,45):
+            petals.append(f'<ellipse cx="800" cy="285" rx="20" ry="66" fill="none" stroke="{accent}" stroke-width="3" transform="rotate({angle} 800 285)"/>')
+        return ''.join(petals)+f'<circle cx="800" cy="285" r="9" fill="{ink}"/>'
+    if name == 'stars':
+        return f'''<path d="M190 300l15 38 40 2-31 25 10 39-34-22-34 22 10-39-31-25 40-2zM1410 300l15 38 40 2-31 25 10 39-34-22-34 22 10-39-31-25 40-2zM190 1390l15 38 40 2-31 25 10 39-34-22-34 22 10-39-31-25 40-2zM1410 1390l15 38 40 2-31 25 10 39-34-22-34 22 10-39-31-25 40-2z" fill="none" stroke="{accent}" stroke-width="4"/>'''
+    if name == 'lower_halo':
+        return f'''<ellipse cx="800" cy="1440" rx="185" ry="58" fill="none" stroke="{accent}" stroke-width="5"/><ellipse cx="800" cy="1440" rx="140" ry="35" fill="none" stroke="{ink}" stroke-opacity=".22" stroke-width="3"/><circle cx="800" cy="1440" r="8" fill="{accent}"/>'''
+    if name == 'top_arch':
+        return f'''<path d="M650 375v-65a150 150 0 0 1 300 0v65M690 375v-65a110 110 0 0 1 220 0v65" fill="none" stroke="{accent}" stroke-width="5"/><circle cx="800" cy="225" r="8" fill="{ink}"/>'''
+    if name == 'bottom_leaf':
+        return f'''<path d="M800 1490v-130m0 80c-70-5-100-50-105-105 70 4 105 40 105 105zm0-20c70-5 100-50 105-105-70 4-105 40-105 105z" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round"/>'''
+    if name == 'badge':
+        return f'''<circle cx="800" cy="1440" r="78" fill="none" stroke="{accent}" stroke-width="5"/><circle cx="800" cy="1440" r="57" fill="none" stroke="{ink}" stroke-opacity=".24" stroke-width="3"/><path d="M800 1338v25M698 1440h25M877 1440h25M800 1517v25" stroke="{accent}" stroke-width="4"/>'''
     return ''
 
 

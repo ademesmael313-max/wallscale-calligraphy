@@ -7,16 +7,16 @@ import org.junit.Test
 class SampleCatalogTest {
     @Test fun modernCollectionIsAvailableBeforeTraditionalCollection() {
         val modern = ModernSampleCatalog.all
-        assertEquals(12, modern.size)
+        assertEquals(48, modern.size)
         assertTrue(modern.all { it.id.startsWith("modern_") })
         assertTrue(modern.first().id == "modern_bismillah")
     }
 
     @Test fun allThreeCollectionsHaveUniqueSampleIds() {
         val samples = SampleCatalog.gallery
-        assertEquals(85, samples.size)
+        assertEquals(121, samples.size)
         assertEquals(samples.size, samples.map { it.id }.distinct().size)
-        assertEquals(12, samples.count { it.id.startsWith("modern_") })
+        assertEquals(48, samples.count { it.id.startsWith("modern_") })
         assertEquals(11, samples.count { it.id.startsWith("quranic_") })
         assertEquals(62, samples.count { !it.id.startsWith("modern_") && !it.id.startsWith("quranic_") })
     }

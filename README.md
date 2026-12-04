@@ -10,7 +10,7 @@ A native Android app for turning calligraphy artwork into accurately scaled, lab
 
 ## Workflow
 
-- Pick an image from the system photo picker or take a camera photo, or open **Explore calligraphy samples** to browse 85 bundled Arabic designs with search by category, transliteration, or Arabic text. Separate filters show 12 contemporary geometric Kufi compositions, 11 Qur'anic ayat, and 62 ornate traditional ligatures. Qur'anic text is reproduced verbatim from Tanzil Quran Text (Uthmani 1.1), with references, source credit and license notices; the PDF exporter adds Tanzil's complete required notice page when a Qur'anic design is selected. Modern artwork is rendered from Reem Kufi glyph outlines; traditional artwork credits BaAlwi Heritage (ID) under CC BY 4.0. See `app/src/main/assets/licenses/ARTWORK_ATTRIBUTION.md` and bundled license notices. The selected image is copied into app-private storage so PDF rendering can region-decode it later.
+- Pick an image from the system photo picker or take a camera photo, or open **Explore calligraphy samples** to browse 121 bundled Arabic designs with search by category, transliteration, or Arabic text. Separate filters show 48 contemporary geometric Kufi compositions, 11 Qur'anic ayat, and 62 ornate traditional ligatures. Qur'anic text is reproduced verbatim from Tanzil Quran Text (Uthmani 1.1), with references, source credit and license notices; the PDF exporter adds Tanzil's complete required notice page when a Qur'anic design is selected. Modern artwork is rendered from Reem Kufi glyph outlines; traditional artwork credits BaAlwi Heritage (ID) under CC BY 4.0. See `app/src/main/assets/licenses/ARTWORK_ATTRIBUTION.md` and bundled license notices. The selected image is copied into app-private storage so PDF rendering can region-decode it later.
 - Crop/trim, optionally lock the crop to the wall aspect ratio, mirror horizontally, and tune brightness/contrast.
 - Enter wall dimensions. **Fit whole design** preserves the source aspect ratio inside that wall; **Exact dimensions** maps the design to the exact width and height.
 - Choose A4/A3/A2 in portrait or landscape, or enter a custom sheet size in cm/mm.
@@ -41,7 +41,7 @@ To regenerate the Qur'anic assets, install Python packages from `tools/requireme
 
 ## Modern sample artwork source
 
-The 12 modern samples include editable SVG masters, full-resolution PNGs, and small picker thumbnails under `app/src/main/assets/modern_calligraphy` and `app/src/main/res/drawable-nodpi`. They use Reem Kufi Bold glyph outlines with custom geometric poster layouts. The font license, original font file, and renderer are included in `app/src/main/assets/licenses` and `tools/`.
+The 48 modern samples include editable SVG masters, full-resolution PNGs, and small picker thumbnails under `app/src/main/assets/modern_calligraphy` and `app/src/main/res/drawable-nodpi`. They use Reem Kufi Bold glyph outlines with custom geometric poster layouts. The font license, original font file, and renderer are included in `app/src/main/assets/licenses` and `tools/`.
 
 To regenerate those assets, install Python packages from `tools/requirements-modern.txt` and JavaScript packages with `npm ci --prefix tools`, then run `python tools/generate_modern_samples.py`. The app does not need Python, Node, network access, or the font at runtime; it ships all artwork locally.
 
