@@ -53,7 +53,9 @@ data class SourceImage(
     val path: String,
     val width: Int,
     val height: Int,
-    val exifOrientation: Int
+    val exifOrientation: Int,
+    /** Source credit propagated to UI/PDF when the image is bundled artwork. */
+    val attribution: String? = null
 )
 
 /** Normalized crop in oriented-image coordinates (0..1). Null means the full image. */

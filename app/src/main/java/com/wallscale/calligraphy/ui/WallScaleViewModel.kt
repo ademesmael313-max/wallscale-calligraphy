@@ -177,7 +177,7 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
                     }
                     target
                 }
-                importFile(file)
+                importFile(file, sample.attribution.ifBlank { null })
                 _uiState.update { it.copy(message = "${sample.title} sample loaded") }
             } catch (t: Throwable) {
                 _uiState.update {
@@ -232,8 +232,9 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    private suspend fun importFile(file: File) {
+    private suspend fun importFile(file: File, attribution: String? = null) {
         val source = withContext(Dispatchers.IO) { loader.readSource(file) }
+            .copy(attribution = attribution)
         val oldPreview = _uiState.value.previewBitmap
         tileCache.evictAll()
         _uiState.update {
