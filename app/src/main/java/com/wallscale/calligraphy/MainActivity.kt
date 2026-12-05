@@ -58,6 +58,7 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.AlertDialog
@@ -129,6 +130,7 @@ import com.wallscale.calligraphy.model.PaperPreset
 import com.wallscale.calligraphy.model.RectD
 import com.wallscale.calligraphy.model.ScaleMode
 import com.wallscale.calligraphy.model.TilingResult
+import com.wallscale.calligraphy.ui.CalligraphyComposerDialog
 import com.wallscale.calligraphy.ui.GridPreview
 import com.wallscale.calligraphy.ui.SampleGalleryDialog
 import com.wallscale.calligraphy.ui.UiState
@@ -156,6 +158,7 @@ class MainActivity : ComponentActivity() {
 private fun WallScaleApp(viewModel: WallScaleViewModel = viewModel()) {
     val state by viewModel.uiState.collectAsState()
     var showSamples by remember { mutableStateOf(false) }
+    var showCalligraphy by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val snackbars = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -236,6 +239,7 @@ private fun WallScaleApp(viewModel: WallScaleViewModel = viewModel()) {
                 state = state,
                 onGallery = { galleryPicker.launch("image/*") },
                 onSamples = { showSamples = true },
+                onCalligraphy = { showCalligraphy = true },
                 onCamera = {
                     try {
                         cameraCapture.launch(viewModel.createCaptureTarget())
@@ -274,6 +278,15 @@ private fun WallScaleApp(viewModel: WallScaleViewModel = viewModel()) {
             onSelect = { sample ->
                 showSamples = false
                 viewModel.onSampleSelected(sample)
+            }
+        )
+    }
+    if (showCalligraphy) {
+        CalligraphyComposerDialog(
+            onDismiss = { showCalligraphy = false },
+            onApply = { text, style ->
+                showCalligraphy = false
+                viewModel.onCalligraphyCreated(text, style)
             }
         )
     }
@@ -435,6 +448,7 @@ private fun ImageTools(
     state: UiState,
     onGallery: () -> Unit,
     onSamples: () -> Unit,
+    onCalligraphy: () -> Unit,
     onCamera: () -> Unit,
     onCrop: () -> Unit,
     onFlip: (Boolean) -> Unit,
@@ -452,6 +466,9 @@ private fun ImageTools(
         }
         OutlinedButton(onClick = onSamples, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
             Icon(Icons.Default.GridOn, null, Modifier.size(18.dp)); Spacer(Modifier.width(7.dp)); Text("Explore ${SampleCatalog.all.size} calligraphy designs")
+        }
+        OutlinedButton(onClick = onCalligraphy, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
+            Icon(Icons.Default.TextFields, null, Modifier.size(18.dp)); Spacer(Modifier.width(7.dp)); Text("Write Arabic calligraphy")
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             ToolButton("Crop / trim", Icons.Default.Crop, onCrop, enabled = state.source != null, modifier = Modifier.weight(1f))

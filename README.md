@@ -11,6 +11,7 @@ A native Android app for turning calligraphy artwork into accurately scaled, lab
 ## Workflow
 
 - Pick an image from the system photo picker or take a camera photo, or open **Explore calligraphy samples** to browse all 62 bundled Arabic designs with search by category, transliteration, or Arabic text. The samples are high-resolution rasterizations of openly licensed vector artwork and credit BaAlwi Heritage (ID) under CC BY 4.0; see `app/src/main/assets/licenses/ARTWORK_ATTRIBUTION.md` and the included license text. The selected image is copied into app-private storage so PDF rendering can region-decode it later.
+- Or choose **Write Arabic calligraphy** to type a phrase and render it with one of the bundled Amiri (Naskh), Aref Ruqaa, or Reem Kufi faces. The renderer produces a high-resolution black-on-white source image that uses the same crop, tiling and PDF workflow. The fonts are SIL Open Font License; see `app/src/main/assets/licenses/ARABIC-FONTS-OFL.txt`.
 - Crop/trim, optionally lock the crop to the wall aspect ratio, mirror horizontally, and tune brightness/contrast.
 - Enter wall dimensions. **Fit whole design** preserves the source aspect ratio inside that wall; **Exact dimensions** maps the design to the exact width and height.
 - Choose A4/A3/A2 in portrait or landscape, or enter a custom sheet size in cm/mm.

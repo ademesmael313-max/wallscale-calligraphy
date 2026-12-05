@@ -7,6 +7,7 @@ import android.util.LruCache
 import androidx.core.content.FileProvider
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.wallscale.calligraphy.model.CalligraphyStyle
 import com.wallscale.calligraphy.model.CropRect
 import com.wallscale.calligraphy.model.LengthUnit
 import com.wallscale.calligraphy.model.PageOrientation
@@ -16,6 +17,7 @@ import com.wallscale.calligraphy.model.SourceImage
 import com.wallscale.calligraphy.model.SampleArtwork
 import com.wallscale.calligraphy.model.TilingResult
 import com.wallscale.calligraphy.util.BitmapLoader
+import com.wallscale.calligraphy.util.CalligraphyRenderer
 import com.wallscale.calligraphy.util.ExportRequest
 import com.wallscale.calligraphy.util.FileSaver
 import com.wallscale.calligraphy.util.PdfExporter
@@ -182,6 +184,37 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
             } catch (t: Throwable) {
                 _uiState.update {
                     it.copy(isLoading = false, message = "Could not load sample: ${t.message}")
+                }
+            }
+        }
+    }
+
+    /**
+     * Renders [text] with a bundled Arabic calligraphy face, stores it as a
+     * private source image, and loads it like any imported artwork.
+     */
+    fun onCalligraphyCreated(text: String, style: CalligraphyStyle) {
+        if (text.isBlank()) return
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, message = null) }
+            try {
+                val file = withContext(Dispatchers.IO) {
+                    val dir = File(getApplication<Application>().filesDir, "sources").apply { mkdirs() }
+                    val target = File(dir, "calligraphy_${System.currentTimeMillis()}.png")
+                    CalligraphyRenderer.renderToFile(
+                        context = getApplication(),
+                        text = text,
+                        style = style,
+                        target = target
+                    )
+                }
+                importFile(file)
+                _uiState.update {
+                    it.copy(message = "Calligraphy artwork created · ${style.label}")
+                }
+            } catch (t: Throwable) {
+                _uiState.update {
+                    it.copy(isLoading = false, message = "Could not render calligraphy: ${t.message}")
                 }
             }
         }
