@@ -1,0 +1,8 @@
+{
+  "name": "wallscale-modern-sample-renderer",
+  "private": true,
+  "description": "Development-only renderer for the bundled modern Arabic sample artwork.",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

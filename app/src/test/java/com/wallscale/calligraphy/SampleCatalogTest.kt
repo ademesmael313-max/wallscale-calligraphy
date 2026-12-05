@@ -1,0 +1,53 @@
+package com.wallscale.calligraphy
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class SampleCatalogTest {
+    @Test fun modernCollectionIsAvailableBeforeTraditionalCollection() {
+        val modern = ModernSampleCatalog.all
+        assertEquals(72, modern.size)
+        assertTrue(modern.all { it.id.startsWith("modern_") })
+        assertTrue(modern.first().id == "modern_bismillah")
+    }
+
+    @Test fun allThreeCollectionsHaveUniqueSampleIds() {
+        val samples = SampleCatalog.gallery
+        assertEquals(145, samples.size)
+        assertEquals(samples.size, samples.map { it.id }.distinct().size)
+        assertEquals(72, samples.count { it.id.startsWith("modern_") })
+        assertEquals(24, samples.count { it.id.startsWith("modern_color_") })
+        assertEquals(11, samples.count { it.id.startsWith("quranic_") })
+        assertEquals(62, samples.count { !it.id.startsWith("modern_") && !it.id.startsWith("quranic_") })
+    }
+
+    @Test fun colorfulCollectionIsDistinctAndLabeled() {
+        val colorful = ModernSampleCatalog.all.filter { it.id.startsWith("modern_color_") }
+        assertEquals(24, colorful.size)
+        assertEquals(colorful.size, colorful.map { it.id }.distinct().size)
+        assertTrue(colorful.all { it.subtitle.startsWith("Colorful · ") })
+        assertTrue(colorful.all { it.arabic.isNotBlank() })
+    }
+
+    @Test fun quranicCollectionHasVerbatimReferencesAndTanzilAttribution() {
+        val verses = QuranicSampleCatalog.all
+        assertEquals(11, verses.size)
+        assertEquals(verses.size, verses.map { it.id }.distinct().size)
+        assertEquals(verses.size, verses.map { it.subtitle }.distinct().size)
+        assertTrue(verses.all { it.id.startsWith("quranic_") })
+        assertTrue(verses.all { it.arabic.isNotBlank() })
+        assertTrue(verses.all { it.attribution.contains("Tanzil Quran Text") })
+        assertTrue(QuranicSampleCatalog.copyrightNotice.contains("CHANGING IT IS NOT ALLOWED"))
+        assertTrue(QuranicSampleCatalog.copyrightNotice.contains("tanzil.net"))
+        assertEquals(verses, SampleCatalog.gallery.filter { it.id.startsWith("quranic_") })
+    }
+
+    @Test fun everySampleHasAnAssetAndThumbnailPath() {
+        SampleCatalog.gallery.forEach { sample ->
+            assertTrue(sample.id.isNotBlank())
+            assertTrue(sample.assetPath.endsWith(".png"))
+            assertTrue(sample.drawableRes != 0)
+        }
+    }
+}

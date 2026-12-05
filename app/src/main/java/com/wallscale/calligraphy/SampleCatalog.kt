@@ -502,4 +502,9 @@ internal object SampleCatalog {
             drawableRes = R.drawable.sample_mix_dama_zhilluhu
         )
     )
+
+    /** Separate modern, Qur'anic and traditional collections in one searchable gallery. */
+    val gallery: List<SampleArtwork> by lazy {
+        ModernSampleCatalog.all + QuranicSampleCatalog.all + all
+    }
 }

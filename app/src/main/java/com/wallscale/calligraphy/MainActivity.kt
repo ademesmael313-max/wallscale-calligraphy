@@ -273,7 +273,7 @@ private fun WallScaleApp(viewModel: WallScaleViewModel = viewModel()) {
 
     if (showSamples) {
         SampleGalleryDialog(
-            samples = SampleCatalog.all,
+            samples = SampleCatalog.gallery,
             onDismiss = { showSamples = false },
             onSelect = { sample ->
                 showSamples = false
@@ -465,7 +465,7 @@ private fun ImageTools(
             }
         }
         OutlinedButton(onClick = onSamples, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
-            Icon(Icons.Default.GridOn, null, Modifier.size(18.dp)); Spacer(Modifier.width(7.dp)); Text("Explore ${SampleCatalog.all.size} calligraphy designs")
+            Icon(Icons.Default.GridOn, null, Modifier.size(18.dp)); Spacer(Modifier.width(7.dp)); Text("Explore ${SampleCatalog.gallery.size} calligraphy designs")
         }
         OutlinedButton(onClick = onCalligraphy, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
             Icon(Icons.Default.TextFields, null, Modifier.size(18.dp)); Spacer(Modifier.width(7.dp)); Text("Write Arabic calligraphy")

@@ -1,6 +1,22 @@
 # Built-in calligraphy sample artwork attribution
 
-The app includes **62 ornate Arabic honorific designs**, including alternate rounded and square compositions. Each design appears in the searchable sample gallery with its Arabic text, transliteration, and collection category.
+The app includes **72 contemporary, geometric Kufi compositions** (including **24 colorful layered designs**), **11 Qur'anic ayah designs**, and **62 ornate Arabic honorific designs**, including alternate rounded and square forms. Each design appears in the searchable sample gallery with its Arabic text, transliteration, and collection category.
+
+## Qur'anic calligraphy collection
+
+The 11 selected ayat are reproduced verbatim from **Tanzil Quran Text (Uthmani, Version 1.1)**: https://tanzil.net/ . References are shown on each design. The selected strings were checked against the exact source-file rows and independently structured Quran Core Dataset v1.1.0 references; all 6,236 ayah strings in that cross-check matched their corresponding Tanzil source rows exactly and in order. The structured dataset's license applies only to that cross-check metadata; the text is attributed and distributed under Tanzil's own **Creative Commons Attribution 3.0** terms.
+
+Tanzil permits verbatim copying and distribution, prohibits changing the text, requires clear identification and a link to Tanzil, and requires its complete copyright/terms notice in copies and files containing substantial text. The full notice is included in `TANZIL-QURAN-TEXT-NOTICE.txt`, each generated SVG and PNG's metadata, the generated catalog source, and a dedicated source-notice page in PDFs made from this collection. Arabic source strings are laid out only at word boundaries; the original Uthmani characters and diacritics are retained. Do not edit or normalize these strings.
+
+The lettering is shaped and rendered from **Amiri Quran Regular** by The Amiri Project Authors (2010–2022), obtained via `@fontsource/amiri-quran` version 5.3.0 (https://www.npmjs.com/package/@fontsource/amiri-quran), and licensed under the SIL Open Font License 1.1. Its full notice is `AMIRI-QURAN-OFL.txt`; the font and reproducible renderer are in `tools/`. The font outlines shape the artwork only—the Qur'anic wording remains the verbatim Tanzil source.
+
+Selected references: 2:255, 13:28, 94:5, 39:53, 3:139, 24:35, 55:13, 59:21, 20:114, 21:87, and 2:286.
+
+## Modern Kufi compositions
+
+The 72 modern designs were composed for WallScale Calligraphy with a contemporary palette and varied geometric layouts, including arches, orbit rings, halos, ripples, rosettes, corner frames, diamonds, waves, and botanical accents. Twenty-four of the newer designs form a vivid color study series, with subtle gradients, layered multicolor lettering, arabesque flourishes, and denser mosaic and floral detailing. Their Arabic glyph outlines were shaped with the **Reem Kufi Bold** font by The Reem Kufi Project Authors (© 2015–2022) and rendered into original SVG and high-resolution PNG artwork in `modern_calligraphy/`. The Reem Kufi font is licensed under the SIL Open Font License 1.1; its notice is included as `REEM-KUFI-OFL.txt`, and the font file and source generator are in `tools/`.
+
+The modern layouts are original compositions made for the app. Reem Kufi-derived glyph outlines are used in these artwork documents; the font's SIL OFL 1.1 notice is preserved in `REEM-KUFI-OFL.txt`. The sample imagery is attributed to The Reem Kufi Project Authors and links to the source font project: https://github.com/aliftype/reem-kufi.
 
 **Artwork author and copyright:** BaAlwi Heritage (ID); Waqf 2026 by Ba Alawi Masters Heritage Trust.
 

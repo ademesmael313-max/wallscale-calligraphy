@@ -1,5 +1,7 @@
 package com.wallscale.calligraphy.ui
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -13,6 +15,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -21,6 +25,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -36,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -48,13 +54,28 @@ fun SampleGalleryDialog(
     onDismiss: () -> Unit,
     onSelect: (SampleArtwork) -> Unit
 ) {
+    val context = LocalContext.current
     var query by remember { mutableStateOf("") }
-    val filtered = remember(query, samples) {
+    var selectedStyle by remember { mutableStateOf("All") }
+    val modernCount = remember(samples) { samples.count { it.id.startsWith("modern_") } }
+    val colorfulCount = remember(samples) { samples.count { it.id.startsWith("modern_color_") } }
+    val quranicCount = remember(samples) { samples.count { it.id.startsWith("quranic_") } }
+    val traditionalCount = samples.size - modernCount - quranicCount
+    val filtered = remember(query, selectedStyle, samples) {
         val q = query.trim().lowercase()
-        if (q.isEmpty()) samples else samples.filter {
-            it.title.lowercase().contains(q) ||
-                it.subtitle.lowercase().contains(q) ||
-                it.arabic.contains(query.trim())
+        samples.filter { sample ->
+            val inStyle = when (selectedStyle) {
+                "Modern" -> sample.id.startsWith("modern_")
+                "Colorful" -> sample.id.startsWith("modern_color_")
+                "Qur'anic" -> sample.id.startsWith("quranic_")
+                "Traditional" -> !sample.id.startsWith("modern_") && !sample.id.startsWith("quranic_")
+                else -> true
+            }
+            val matchesQuery = q.isEmpty() ||
+                sample.title.lowercase().contains(q) ||
+                sample.subtitle.lowercase().contains(q) ||
+                sample.arabic.contains(query.trim())
+            inStyle && matchesQuery
         }
     }
 
@@ -64,7 +85,7 @@ fun SampleGalleryDialog(
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text("Calligraphy samples", fontWeight = FontWeight.Bold)
                 Text(
-                    "Choose from ${samples.size} vector-derived designs.",
+                    "Choose from ${samples.size} calligraphy designs.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -84,8 +105,20 @@ fun SampleGalleryDialog(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(13.dp)
                 )
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    listOf("All", "Modern", "Colorful", "Qur'anic", "Traditional").forEach { style ->
+                        FilterChip(
+                            selected = selectedStyle == style,
+                            onClick = { selectedStyle = style },
+                            label = { Text(style) }
+                        )
+                    }
+                }
                 Text(
-                    "${filtered.size} of ${samples.size} designs",
+                    "${filtered.size} shown · $modernCount modern (including $colorfulCount colorful) + $quranicCount Qur'anic + $traditionalCount traditional",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -153,11 +186,23 @@ fun SampleGalleryDialog(
                         }
                     }
                     item {
-                        Text(
-                            "BaAlwi Heritage (ID) artwork; Waqf 2026 by Ba Alawi Masters Heritage Trust. Original ornate vectors: github.com/baalwi-id/arabic-honorific-ligatures v1.4.1. CC BY 4.0: creativecommons.org/licenses/by/4.0.",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                "Qur'anic collection: Tanzil Quran Text (Uthmani 1.1), reproduced verbatim under CC BY 3.0; https://tanzil.net/. Modern collection: Reem Kufi Project Authors, SIL OFL 1.1. Traditional collection: BaAlwi Heritage (ID), Waqf 2026 by Ba Alawi Masters Heritage Trust, CC BY 4.0. Full notices are bundled with the app and exported Qur'anic PDFs.",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                "Visit Tanzil source website",
+                                modifier = Modifier.clickable {
+                                    runCatching {
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://tanzil.net/")))
+                                    }
+                                }.padding(vertical = 4.dp),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
                     }
                 }
             }

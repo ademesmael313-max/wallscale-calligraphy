@@ -10,13 +10,13 @@ A native Android app for turning calligraphy artwork into accurately scaled, lab
 
 ## Workflow
 
-- Pick an image from the system photo picker or take a camera photo, or open **Explore calligraphy samples** to browse all 62 bundled Arabic designs with search by category, transliteration, or Arabic text. The samples are high-resolution rasterizations of openly licensed vector artwork and credit BaAlwi Heritage (ID) under CC BY 4.0; see `app/src/main/assets/licenses/ARTWORK_ATTRIBUTION.md` and the included license text. The selected image is copied into app-private storage so PDF rendering can region-decode it later.
+- Pick an image from the system photo picker or take a camera photo, or open **Explore calligraphy samples** to browse 145 bundled Arabic designs with search by category, transliteration, or Arabic text. Gallery filters separate 72 contemporary geometric Kufi compositions, a dedicated Colorful view of 24 layered designs, 11 Qur'anic ayat, and 62 ornate traditional ligatures. Qur'anic text is reproduced verbatim from Tanzil Quran Text (Uthmani 1.1), with references, source credit and license notices; the PDF exporter adds Tanzil's complete required notice page when a Qur'anic design is selected. Modern artwork is rendered from Reem Kufi glyph outlines; traditional artwork credits BaAlwi Heritage (ID) under CC BY 4.0. See `app/src/main/assets/licenses/ARTWORK_ATTRIBUTION.md` and bundled license notices. The selected image is copied into app-private storage so PDF rendering can region-decode it later.
 - Or choose **Write Arabic calligraphy** to type a phrase and render it with one of the bundled Amiri (Naskh), Aref Ruqaa, or Reem Kufi faces. The renderer produces a high-resolution black-on-white source image that uses the same crop, tiling and PDF workflow. The fonts are SIL Open Font License; see `app/src/main/assets/licenses/ARABIC-FONTS-OFL.txt`.
 - Crop/trim, optionally lock the crop to the wall aspect ratio, mirror horizontally, and tune brightness/contrast.
 - Enter wall dimensions. **Fit whole design** preserves the source aspect ratio inside that wall; **Exact dimensions** maps the design to the exact width and height.
 - Choose A4/A3/A2 in portrait or landscape, or enter a custom sheet size in cm/mm.
 - Set overlap and an optional real-world grid cell. The live preview shows row/column labels and updates as settings change.
-- Export a PDF. Page 1 is the assembly map; the remaining pages are one physical sheet each. Print at **Actual size / 100%**, not “fit to page”. The PDF is saved in `Downloads/WallScaleCalligraphy` and can be shared from the completion prompt.
+- Export a PDF. Page 1 is the assembly map; Qur'anic designs add a dedicated Tanzil source-notice page, followed by one physical sheet per page. Print the tracing sheets at **Actual size / 100%**, not “fit to page”. The PDF is saved in `Downloads/WallScaleCalligraphy` and can be shared from the completion prompt.
 - Use Screen trace for a single tile view with optional grid, brightness/contrast, dim control, and keep-screen-on behavior.
 
 ## Scaling and memory notes
@@ -33,6 +33,18 @@ A native Android app for turning calligraphy artwork into accurately scaled, lab
 - `util/PdfExporter.kt` — assembly map and exact-size page rendering
 - `ui/WallScaleViewModel.kt` — configuration state, image import, and export lifecycle
 - `MainActivity.kt`, `ui/GridPreview.kt` — Compose app and interactive workflow
+
+## Qur'anic sample collection and artwork
+
+The selected Arabic strings in `tools/quranic-verses.json` are the source-of-truth text for the 11 designs. They retain their Tanzil Uthmani 1.1 spelling and diacritics; the renderer only wraps between existing words and shapes glyphs. The source notice appears in the JSON, generated catalog, each SVG and PNG metadata, and a separate PDF page. Do not edit, normalize, remove diacritics from, or otherwise alter those strings. Attribution and terms are documented in `app/src/main/assets/licenses/ARTWORK_ATTRIBUTION.md` and `TANZIL-QURAN-TEXT-NOTICE.txt`.
+
+To regenerate the Qur'anic assets, install Python packages from `tools/requirements-quranic.txt` and JavaScript packages with `npm ci --prefix tools`, then run `python tools/generate_quranic_samples.py`. The Amiri Quran font and its OFL notice are included in `tools/fonts/` and `app/src/main/assets/licenses/`. The app ships the resulting designs locally and does not need the font or network access at runtime.
+
+## Modern sample artwork source
+
+The 72 modern samples include editable SVG masters, full-resolution PNGs, and small picker thumbnails under `app/src/main/assets/modern_calligraphy` and `app/src/main/res/drawable-nodpi`. They use Reem Kufi Bold glyph outlines with custom geometric poster layouts. The colorful subcollection layers contrasting inks over subtle gradients and adds denser arabesque, mosaic, rosette, and floral ornament. The font license, original font file, and renderer are included in `app/src/main/assets/licenses` and `tools/`.
+
+To regenerate those assets, install Python packages from `tools/requirements-modern.txt` and JavaScript packages with `npm ci --prefix tools`, then run `python tools/generate_modern_samples.py`. The app does not need Python, Node, network access, or the font at runtime; it ships all artwork locally.
 
 ## Tests
 
