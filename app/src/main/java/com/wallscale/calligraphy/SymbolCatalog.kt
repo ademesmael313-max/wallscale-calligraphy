@@ -529,6 +529,177 @@ internal object SymbolCatalog {
             assetPath = "symbol_references/four_leaf_clover.png",
             drawableRes = R.drawable.symbol_four_leaf_clover,
             attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_five_point_star",
+            title = "Five-Point Star",
+            subtitle = "Icons & Symbols · geometric mark",
+            arabic = "",
+            assetPath = "symbol_references/five_point_star.png",
+            drawableRes = R.drawable.symbol_five_point_star,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_billiards_eight_ball",
+            title = "Billiards 8 Ball",
+            subtitle = "Icons & Symbols · game emblem",
+            arabic = "",
+            assetPath = "symbol_references/billiards_eight_ball.png",
+            drawableRes = R.drawable.symbol_billiards_eight_ball,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_vertical_card_suits",
+            title = "Playing Card Suits",
+            subtitle = "Icons & Symbols · card emblems",
+            arabic = "",
+            assetPath = "symbol_references/vertical_card_suits.png",
+            drawableRes = R.drawable.symbol_vertical_card_suits,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_club_suit",
+            title = "Club Suit",
+            subtitle = "Icons & Symbols · card emblem",
+            arabic = "",
+            assetPath = "symbol_references/club_suit.png",
+            drawableRes = R.drawable.symbol_club_suit,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_spade_suit",
+            title = "Spade Suit",
+            subtitle = "Icons & Symbols · card emblem",
+            arabic = "",
+            assetPath = "symbol_references/spade_suit.png",
+            drawableRes = R.drawable.symbol_spade_suit,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_flame_droplet",
+            title = "Flame Droplet",
+            subtitle = "Icons & Symbols · abstract mark",
+            arabic = "",
+            assetPath = "symbol_references/flame_droplet.png",
+            drawableRes = R.drawable.symbol_flame_droplet,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_yin_yang",
+            title = "Yin–Yang",
+            subtitle = "Icons & Symbols · balance symbol",
+            arabic = "",
+            assetPath = "symbol_references/yin_yang.png",
+            drawableRes = R.drawable.symbol_yin_yang,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_arachnid_mark",
+            title = "Spider Emblem",
+            subtitle = "Icons & Symbols · comic-style mark",
+            arabic = "",
+            assetPath = "symbol_references/arachnid_mark.png",
+            drawableRes = R.drawable.symbol_arachnid_mark,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_hero_hammer",
+            title = "Hero Hammer Outline",
+            subtitle = "Icons & Symbols · tool emblem",
+            arabic = "",
+            assetPath = "symbol_references/hero_hammer.png",
+            drawableRes = R.drawable.symbol_hero_hammer,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_star_shield",
+            title = "Star Shield",
+            subtitle = "Icons & Symbols · hero-style emblem",
+            arabic = "",
+            assetPath = "symbol_references/star_shield.png",
+            drawableRes = R.drawable.symbol_star_shield,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_mg_badge",
+            title = "MG Badge",
+            subtitle = "Icons & Symbols · automotive mark",
+            arabic = "",
+            assetPath = "symbol_references/mg_badge.png",
+            drawableRes = R.drawable.symbol_mg_badge,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_kia_wordmark",
+            title = "Kia Wordmark",
+            subtitle = "Icons & Symbols · automotive mark",
+            arabic = "",
+            assetPath = "symbol_references/kia_wordmark.png",
+            drawableRes = R.drawable.symbol_kia_wordmark,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_endless_knot",
+            title = "Endless Knot",
+            subtitle = "Icons & Symbols · interlaced motif",
+            arabic = "",
+            assetPath = "symbol_references/endless_knot.png",
+            drawableRes = R.drawable.symbol_endless_knot,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_portrait_tribute",
+            title = "Monochrome Portrait",
+            subtitle = "Icons & Symbols · portrait study",
+            arabic = "",
+            assetPath = "symbol_references/portrait_tribute.png",
+            drawableRes = R.drawable.symbol_portrait_tribute,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_three_diamond_mark",
+            title = "Three-Diamond Emblem",
+            subtitle = "Icons & Symbols · automotive mark",
+            arabic = "",
+            assetPath = "symbol_references/three_diamond_mark.png",
+            drawableRes = R.drawable.symbol_three_diamond_mark,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_four_ring_mark",
+            title = "Four-Ring Emblem",
+            subtitle = "Icons & Symbols · automotive mark",
+            arabic = "",
+            assetPath = "symbol_references/four_ring_mark.png",
+            drawableRes = R.drawable.symbol_four_ring_mark,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_honda_outline",
+            title = "Honda Outline",
+            subtitle = "Icons & Symbols · automotive mark",
+            arabic = "",
+            assetPath = "symbol_references/honda_outline.png",
+            drawableRes = R.drawable.symbol_honda_outline,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_winged_automotive_badge",
+            title = "Winged Automotive Badge",
+            subtitle = "Icons & Symbols · automotive mark",
+            arabic = "",
+            assetPath = "symbol_references/winged_automotive_badge.png",
+            drawableRes = R.drawable.symbol_winged_automotive_badge,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_bitten_apple",
+            title = "Bitten Apple Silhouette",
+            subtitle = "Icons & Symbols · technology mark",
+            arabic = "",
+            assetPath = "symbol_references/bitten_apple.png",
+            drawableRes = R.drawable.symbol_bitten_apple,
+            attribution = referenceCredit
         )
     )
 }
