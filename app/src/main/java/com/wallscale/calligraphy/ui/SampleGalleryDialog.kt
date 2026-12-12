@@ -22,11 +22,14 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -51,6 +54,8 @@ import com.wallscale.calligraphy.model.SampleArtwork
 @Composable
 fun SampleGalleryDialog(
     samples: List<SampleArtwork>,
+    favoriteIds: Set<String>,
+    onToggleFavorite: (String) -> Unit,
     onDismiss: () -> Unit,
     onSelect: (SampleArtwork) -> Unit
 ) {
@@ -63,7 +68,7 @@ fun SampleGalleryDialog(
     val wallSketchCount = remember(samples) { samples.count { it.id.startsWith("wall_") } }
     val comicCount = remember(samples) { samples.count { it.id.startsWith("comic_") } }
     val traditionalCount = samples.size - modernCount - quranicCount - wallSketchCount - comicCount
-    val filtered = remember(query, selectedStyle, samples) {
+    val filtered = remember(query, selectedStyle, samples, favoriteIds) {
         val q = query.trim().lowercase()
         samples.filter { sample ->
             val inStyle = when (selectedStyle) {
@@ -72,6 +77,7 @@ fun SampleGalleryDialog(
                 "Qur'anic" -> sample.id.startsWith("quranic_")
                 "Wall Sketches" -> sample.id.startsWith("wall_")
                 "Comics & Pop" -> sample.id.startsWith("comic_")
+                "Favorites" -> sample.id in favoriteIds
                 "Traditional" -> !sample.id.startsWith("modern_") && !sample.id.startsWith("quranic_") && !sample.id.startsWith("wall_") && !sample.id.startsWith("comic_")
                 else -> true
             }
@@ -113,7 +119,7 @@ fun SampleGalleryDialog(
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    listOf("All", "Modern", "Colorful", "Qur'anic", "Wall Sketches", "Comics & Pop", "Traditional").forEach { style ->
+                    listOf("All", "Favorites", "Modern", "Colorful", "Qur'anic", "Wall Sketches", "Comics & Pop", "Traditional").forEach { style ->
                         FilterChip(
                             selected = selectedStyle == style,
                             onClick = { selectedStyle = style },
@@ -122,7 +128,7 @@ fun SampleGalleryDialog(
                     }
                 }
                 Text(
-                    "${filtered.size} shown · $modernCount modern ($colorfulCount colorful) + $quranicCount Qur'anic + $wallSketchCount wall sketches + $comicCount comics/pop + $traditionalCount traditional",
+                    "${filtered.size} shown · ${favoriteIds.size} favorites · $modernCount modern ($colorfulCount colorful) + $quranicCount Qur'anic + $wallSketchCount wall sketches + $comicCount comics/pop + $traditionalCount traditional",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -187,6 +193,14 @@ fun SampleGalleryDialog(
                                             color = MaterialTheme.colorScheme.primary
                                         )
                                     }
+                                }
+                                IconButton(onClick = { onToggleFavorite(sample.id) }) {
+                                    val isFavorite = sample.id in favoriteIds
+                                    Icon(
+                                        imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                                        contentDescription = if (isFavorite) "Remove favorite" else "Add favorite",
+                                        tint = if (isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
                                 }
                             }
                         }

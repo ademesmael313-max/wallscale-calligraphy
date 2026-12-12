@@ -44,6 +44,7 @@ data class ExportRequest(
  * Writes a print-ready PDF:
  *   page 1       assembly map / project summary
  *   optional page 2  required Tanzil source notice for Qur'anic artwork
+ *   next page    physical print-scale calibration check
  *   remaining pages  one page per sheet at the exact selected paper size
  *
  * PDF user space is points (1/72 inch), so all centimetre geometry is converted
@@ -65,7 +66,8 @@ class PdfExporter(
         val pageH = cmToPt(tiling.sheetHeightCm).roundToInt().coerceAtLeast(1)
         val hasTanzilNotice = request.source?.attribution?.contains("Tanzil Quran Text") == true
         val noticePageCount = if (hasTanzilNotice) 1 else 0
-        val tilePageOffset = 1 + noticePageCount
+        val calibrationPageNumber = 2 + noticePageCount
+        val tilePageOffset = 2 + noticePageCount
         val totalPages = tiling.tiles.size + tilePageOffset
         val document = PdfDocument()
 
@@ -88,7 +90,13 @@ class PdfExporter(
                 document.finishPage(page)
             }
 
-            // Individual sheets follow the overview and any required source-notice page.
+            onProgress(calibrationPageNumber, totalPages)
+            info = PdfDocument.PageInfo.Builder(pageW, pageH, calibrationPageNumber).create()
+            page = document.startPage(info)
+            drawCalibrationPage(page.canvas, pageW.toFloat(), pageH.toFloat())
+            document.finishPage(page)
+
+            // Individual sheets follow the overview, legal notice (if any), and calibration page.
             tiling.tiles.forEachIndexed { index, tile ->
                 if (!currentCoroutineContext().isActive) throw CancellationException("Export cancelled")
                 val pageNumber = index + tilePageOffset + 1
@@ -284,6 +292,45 @@ class PdfExporter(
             pageH - margin,
             smallPaint
         )
+    }
+
+    /** A physical square verifies the print dialog has not silently scaled the PDF. */
+    private fun drawCalibrationPage(canvas: Canvas, pageW: Float, pageH: Float) {
+        canvas.drawColor(Color.WHITE)
+        val margin = cmToPt(1.2)
+        val title = textPaint(17f, bold = true, color = Color.rgb(0, 77, 64))
+        val body = textPaint(10f, color = Color.DKGRAY)
+        val small = textPaint(8.5f, color = Color.GRAY)
+        canvas.drawText("Print scale check", margin, margin + 20f, title)
+        canvas.drawText("Print at Actual size / 100% — do not use Fit to page.", margin, margin + 40f, body)
+
+        val oneCm = cmToPt(1.0)
+        val side = min(cmToPt(10.0), min(pageW, pageH) - cmToPt(3.2)).coerceAtLeast(cmToPt(2.0))
+        val sideCm = side / oneCm
+        val left = (pageW - side) / 2f
+        val top = pageH * .34f
+        val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.BLACK
+            style = Paint.Style.STROKE
+            strokeWidth = 2f
+        }
+        canvas.drawRect(left, top, left + side, top + side, stroke)
+        val label = "Measure this square: ${fmt(sideCm.toDouble())} × ${fmt(sideCm.toDouble())} cm"
+        canvas.drawText(label, (pageW - body.measureText(label)) / 2f, top - cmToPt(.45), body)
+
+        val rulerY = top + side + cmToPt(1.3)
+        val rulerLeft = (pageW - side) / 2f
+        canvas.drawLine(rulerLeft, rulerY, rulerLeft + side, rulerY, stroke)
+        val ticks = 10
+        for (i in 0..ticks) {
+            val x = rulerLeft + side * i / ticks
+            val tick = if (i % 5 == 0) cmToPt(.35) else cmToPt(.18)
+            canvas.drawLine(x, rulerY - tick, x, rulerY + tick, stroke)
+        }
+        val rulerText = "Ruler length: ${fmt(sideCm.toDouble())} cm"
+        canvas.drawText(rulerText, (pageW - body.measureText(rulerText)) / 2f, rulerY + cmToPt(.9), body)
+        canvas.drawText("If the measurement is wrong, check printer scaling before printing all tiles.", margin, pageH - margin - 12f, small)
+        canvas.drawText("This calibration page is a guide; the tile pages follow at the same 1:1 scale.", margin, pageH - margin, small)
     }
 
     /** Tanzil requires the full verbatim-text notice in files containing the ayah text. */
