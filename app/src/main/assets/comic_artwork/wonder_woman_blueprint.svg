@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500"><rect width="1200" height="1500" fill="#102638"/>
+<path d="M70 90H1130V1410H70Z" fill="none" stroke="#7de3eb" stroke-width="8"/>
+<path d="M140 180H1060M140 1320H1060M160 220V1280M1040 220V1280M300 100V165M900 1335V1400" stroke="#377b99" stroke-width="5" stroke-dasharray="18 14"/>
+<g transform="translate(205 150) scale(.66)" style="filter:drop-shadow(0 0 14px #48d8eb)">
+<path d="M360 360L480 275L600 380L720 275L840 360L790 580L600 720L410 580Z" fill="#d7b244" stroke="#171717" stroke-width="24"/>
+<path d="M600 360L630 450L725 450L650 510L680 600L600 545L520 600L550 510L475 450L570 450Z" fill="#c52b31" stroke="#171717" stroke-width="14"/>
+<path d="M400 690L600 615L800 690L750 1130L600 1270L450 1130Z" fill="#c52b31" stroke="#171717" stroke-width="26"/>
+<path d="M600 650L540 790L600 900L660 790Z" fill="#d9b340" stroke="#171717" stroke-width="16"/>
+<ellipse cx="600" cy="1000" rx="360" ry="135" fill="none" stroke="#d9b340" stroke-width="22"/>
+</g>
+<path d="M80 750H200M1000 750H1120M600 100V230M600 1270V1400" stroke="#e7be57" stroke-width="12"/>
+<circle cx="600" cy="750" r="530" fill="none" stroke="#7de3eb" stroke-width="5" stroke-dasharray="12 18"/></svg>

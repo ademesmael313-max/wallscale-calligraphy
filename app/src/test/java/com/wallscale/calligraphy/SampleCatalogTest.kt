@@ -14,13 +14,13 @@ class SampleCatalogTest {
 
     @Test fun allCollectionsHaveUniqueSampleIds() {
         val samples = SampleCatalog.gallery
-        assertEquals(395, samples.size)
+        assertEquals(594, samples.size)
         assertEquals(samples.size, samples.map { it.id }.distinct().size)
         assertEquals(72, samples.count { it.id.startsWith("modern_") })
         assertEquals(24, samples.count { it.id.startsWith("modern_color_") })
         assertEquals(11, samples.count { it.id.startsWith("quranic_") })
         assertEquals(224, samples.count { it.id.startsWith("wall_") })
-        assertEquals(26, samples.count { it.id.startsWith("comic_") })
+        assertEquals(225, samples.count { it.id.startsWith("comic_") })
         assertEquals(62, samples.count {
             !it.id.startsWith("modern_") && !it.id.startsWith("quranic_") &&
                 !it.id.startsWith("wall_") && !it.id.startsWith("comic_")
@@ -40,12 +40,20 @@ class SampleCatalogTest {
 
     @Test fun comicAndPopCollectionIsSeparateAndHasClearSourceNotes() {
         val comics = ComicCatalog.all
-        assertEquals(26, comics.size)
+        assertEquals(225, comics.size)
         assertEquals(comics.size, comics.map { it.id }.distinct().size)
         assertTrue(comics.all { it.id.startsWith("comic_") })
         assertTrue(comics.all { it.subtitle.startsWith("Comic art · ") })
         assertEquals(comics, SampleCatalog.gallery.filter { it.id.startsWith("comic_") })
         assertTrue(comics.any { it.title == "Marvel Wordmark" })
+        assertTrue(comics.any { it.title == "DC Comics Wordmark" })
+        listOf(
+            "Spider-Man", "Iron Man", "Captain America", "Thor", "Hulk", "Black Panther", "Wolverine",
+            "Doctor Strange", "Captain Marvel", "Black Widow", "Batman", "Superman", "Wonder Woman",
+            "The Flash", "Aquaman", "Green Lantern", "Cyborg", "Harley Quinn", "Green Arrow", "The Joker"
+        ).forEach { character ->
+            assertEquals(10, comics.count { it.title.startsWith(character) && !it.title.contains("Emblem") })
+        }
         assertTrue(comics.filter { it.id.startsWith("comic_reference_") }
             .all { it.attribution.contains("permissions not independently verified") })
     }

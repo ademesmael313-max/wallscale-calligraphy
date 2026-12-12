@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500"><defs><radialGradient id="spot"><stop offset="0" stop-color="#fffdf5"/><stop offset=".56" stop-color="#d5d0c4"/><stop offset="1" stop-color="#292b30"/></radialGradient><filter id="mono"><feColorMatrix type="saturate" values="0"/></filter></defs>
+<rect width="1200" height="1500" fill="#17191e"/>
+<ellipse cx="600" cy="710" rx="490" ry="580" fill="url(#spot)" stroke="#050506" stroke-width="28"/>
+<g transform="translate(215 150) scale(.65)" filter="url(#mono)">
+<path d="M600 230 C420 230 310 390 330 650 Q355 1030 600 1250 Q845 1030 870 650 C890 390 780 230 600 230Z" fill="#c9252b" stroke="#171717" stroke-width="25"/>
+<path d="M390 600 Q455 490 545 555 Q510 660 390 695 Q365 665 390 600Z M810 600 Q745 490 655 555 Q690 660 810 695 Q835 665 810 600Z" fill="#fffdf8" stroke="#171717" stroke-width="22"/>
+<g fill="none" stroke="#171717" stroke-width="12" stroke-linecap="round"><path d="M600 245V1260M480 270Q525 430 600 520Q675 430 720 270M375 410Q495 515 600 520Q705 515 825 410M340 610Q485 625 600 600Q715 625 860 610M365 820Q500 745 600 600Q700 745 835 820M425 1010Q525 800 600 600Q675 800 775 1010M430 320Q475 465 390 600M770 320Q725 465 810 600"/></g>
+<path d="M350 675Q385 700 420 716M850 675Q815 700 780 716" fill="none" stroke="#fff0dc" stroke-width="10"/>
+</g>
+<path d="M80 1190L1120 1190M150 1260L1050 1260" stroke="#e8e3d7" stroke-width="12" opacity=".68"/>
+<path d="M150 270L300 190M900 1310L1050 1220" stroke="#fffdf5" stroke-width="8"/></svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+<rect width="1200" height="1500" fill="#fffdf8"/>
+<g fill="none" stroke="#171717" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".22" transform="translate(4 5)">
+<circle cx="600" cy="750" r="430" fill="#c7272d" stroke="#171717" stroke-width="28"/>
+<circle cx="600" cy="750" r="335" fill="#f7f1df" stroke="#171717" stroke-width="20"/>
+<path d="M650 355L420 790L590 760L520 1140L800 620L625 655Z" fill="#e0b63b" stroke="#171717" stroke-width="22"/>
+</g>
+<g stroke-linecap="round" stroke-linejoin="round">
+<circle cx="600" cy="750" r="430" fill="#c7272d" stroke="#171717" stroke-width="28"/>
+<circle cx="600" cy="750" r="335" fill="#f7f1df" stroke="#171717" stroke-width="20"/>
+<path d="M650 355L420 790L590 760L520 1140L800 620L625 655Z" fill="#e0b63b" stroke="#171717" stroke-width="22"/>
+</g>
+</svg>

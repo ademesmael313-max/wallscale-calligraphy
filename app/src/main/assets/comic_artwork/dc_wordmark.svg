@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+<rect width="1200" height="1500" fill="#fffdf8"/>
+<g fill="none" stroke="#171717" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".22" transform="translate(4 5)">
+<circle cx="600" cy="750" r="400" fill="#168dc6" stroke="#171717" stroke-width="26"/>
+<circle cx="600" cy="750" r="315" fill="#f9f6ec" stroke="#171717" stroke-width="16"/>
+<text x="600" y="870" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="330" font-weight="900" fill="#168dc6" stroke="#171717" stroke-width="10">DC</text>
+<path d="M340 1010H860" stroke="#171717" stroke-width="16"/>
+</g>
+<g stroke-linecap="round" stroke-linejoin="round">
+<circle cx="600" cy="750" r="400" fill="#168dc6" stroke="#171717" stroke-width="26"/>
+<circle cx="600" cy="750" r="315" fill="#f9f6ec" stroke="#171717" stroke-width="16"/>
+<text x="600" y="870" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="330" font-weight="900" fill="#168dc6" stroke="#171717" stroke-width="10">DC</text>
+<path d="M340 1010H860" stroke="#171717" stroke-width="16"/>
+</g>
+</svg>

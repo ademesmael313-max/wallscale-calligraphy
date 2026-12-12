@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500"><rect width="1200" height="1500" fill="#f0c849"/>
+<path d="M600 70L1120 350V1150L600 1430L80 1150V350Z" fill="#fffdf3" stroke="#171717" stroke-width="24"/>
+<path d="M100 360L340 505M1100 360L860 505M100 1140L340 995M1100 1140L860 995" stroke="#cc3038" stroke-width="22"/>
+<g transform="translate(195 140) scale(.68)">
+<path d="M300 405L210 165L480 315Q600 270 720 315L990 165L900 405L875 835Q830 1080 600 1230Q370 1080 325 835Z" fill="#20252b" stroke="#111" stroke-width="30"/>
+<path d="M350 650Q470 530 565 635L520 740Q430 700 350 730ZM850 650Q730 530 635 635L680 740Q770 700 850 730Z" fill="#f5eee1" stroke="#111" stroke-width="20"/>
+<path d="M600 540L540 810L600 880L660 810Z" fill="#454c52" stroke="#111" stroke-width="18"/>
+<path d="M390 850Q480 930 565 910M810 850Q720 930 635 910M415 470L530 520M785 470L670 520" fill="none" stroke="#c6a54c" stroke-width="12"/>
+<path d="M425 900L510 1090M775 900L690 1090" stroke="#a4a8a6" stroke-width="9" opacity=".7"/>
+</g>
+<path d="M100 740L250 680L215 780L350 755M1100 740L950 680L985 780L850 755" fill="none" stroke="#171717" stroke-width="14"/>
+<circle cx="600" cy="750" r="545" fill="none" stroke="#171717" stroke-width="8" stroke-dasharray="8 20"/></svg>
