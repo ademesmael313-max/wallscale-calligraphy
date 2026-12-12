@@ -262,7 +262,9 @@ private fun WallScaleApp(viewModel: WallScaleViewModel = viewModel()) {
                 onContrast = { viewModel.setContrast(it) },
                 onWallPreview = { viewModel.openWallPreview() },
                 onSaveProject = { showProjects = true },
-                onProjects = { showProjects = true }
+                onProjects = { showProjects = true },
+                onUndo = viewModel::undo,
+                onRedo = viewModel::redo
             )
             WallSizeSection(state, viewModel)
             PaperSection(state, viewModel)
@@ -542,7 +544,9 @@ private fun ImageTools(
     onContrast: (Float) -> Unit,
     onWallPreview: () -> Unit,
     onSaveProject: () -> Unit,
-    onProjects: () -> Unit
+    onProjects: () -> Unit,
+    onUndo: () -> Unit,
+    onRedo: () -> Unit
 ) {
     SectionCard(title = "Artwork", subtitle = "Import and refine your source") {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
@@ -568,6 +572,14 @@ private fun ImageTools(
             }
             OutlinedButton(onClick = onProjects, modifier = Modifier.weight(1f), shape = RoundedCornerShape(12.dp)) {
                 Text("Projects", style = MaterialTheme.typography.labelMedium)
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(onClick = onUndo, enabled = state.canUndo, modifier = Modifier.weight(1f), shape = RoundedCornerShape(12.dp)) {
+                Text("Undo", style = MaterialTheme.typography.labelMedium)
+            }
+            OutlinedButton(onClick = onRedo, enabled = state.canRedo, modifier = Modifier.weight(1f), shape = RoundedCornerShape(12.dp)) {
+                Text("Redo", style = MaterialTheme.typography.labelMedium)
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {

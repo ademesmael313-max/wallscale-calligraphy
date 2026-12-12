@@ -49,6 +49,68 @@ data class SavedProject(
     val snapshot: String
 )
 
+private data class EditorSnapshot(
+    val source: SourceImage?,
+    val cropRect: CropRect?,
+    val flipHorizontal: Boolean,
+    val brightness: Float,
+    val contrast: Float,
+    val wallWidthText: String,
+    val wallHeightText: String,
+    val scaleMode: ScaleMode,
+    val paperPreset: PaperPreset,
+    val orientation: PageOrientation,
+    val customSheetWidthText: String,
+    val customSheetHeightText: String,
+    val customUnit: LengthUnit,
+    val overlapMmText: String,
+    val gridEnabled: Boolean,
+    val gridCellCmText: String
+) {
+    companion object {
+        fun from(state: UiState) = EditorSnapshot(
+            source = state.source,
+            cropRect = state.cropRect,
+            flipHorizontal = state.flipHorizontal,
+            brightness = state.brightness,
+            contrast = state.contrast,
+            wallWidthText = state.wallWidthText,
+            wallHeightText = state.wallHeightText,
+            scaleMode = state.scaleMode,
+            paperPreset = state.paperPreset,
+            orientation = state.orientation,
+            customSheetWidthText = state.customSheetWidthText,
+            customSheetHeightText = state.customSheetHeightText,
+            customUnit = state.customUnit,
+            overlapMmText = state.overlapMmText,
+            gridEnabled = state.gridEnabled,
+            gridCellCmText = state.gridCellCmText
+        )
+    }
+
+    fun applyTo(state: UiState): UiState = state.copy(
+        source = source,
+        cropRect = cropRect,
+        flipHorizontal = flipHorizontal,
+        brightness = brightness,
+        contrast = contrast,
+        wallWidthText = wallWidthText,
+        wallHeightText = wallHeightText,
+        scaleMode = scaleMode,
+        paperPreset = paperPreset,
+        orientation = orientation,
+        customSheetWidthText = customSheetWidthText,
+        customSheetHeightText = customSheetHeightText,
+        customUnit = customUnit,
+        overlapMmText = overlapMmText,
+        gridEnabled = gridEnabled,
+        gridCellCmText = gridCellCmText,
+        isCropOpen = false,
+        cropBitmap = null,
+        cropLockToWall = false
+    )
+}
+
 /**
  * All UI state. Numeric fields are kept as text so the user can type freely
  * (including a trailing decimal separator); the computed properties below
@@ -89,7 +151,9 @@ data class UiState(
     val wallPreviewPhotoPath: String? = null,
     val isWallPreviewOpen: Boolean = false,
     val favoriteIds: Set<String> = emptySet(),
-    val savedProjects: List<SavedProject> = emptyList()
+    val savedProjects: List<SavedProject> = emptyList(),
+    val canUndo: Boolean = false,
+    val canRedo: Boolean = false
 ) {
     val wallWidthCm: Double
         get() = wallWidthText.replace(',', '.').toDoubleOrNull()?.takeIf { it > 0 } ?: 100.0
@@ -184,6 +248,64 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
     private var exportJob: Job? = null
     private var pendingCapture: File? = null
     private var pendingWallPhotoCapture: File? = null
+    private val undoHistory = mutableListOf<EditorSnapshot>()
+    private val redoHistory = mutableListOf<EditorSnapshot>()
+    private var lastEditKey: String? = null
+    private var lastEditAtMs = 0L
+    private val maxHistorySize = 50
+
+    private fun editState(key: String, transform: (UiState) -> UiState) {
+        val current = _uiState.value
+        val updated = transform(current)
+        val before = EditorSnapshot.from(current)
+        val after = EditorSnapshot.from(updated)
+        if (before == after) {
+            _uiState.value = updated.copy(canUndo = undoHistory.isNotEmpty(), canRedo = redoHistory.isNotEmpty())
+            return
+        }
+
+        val now = System.currentTimeMillis()
+        val coalesce = lastEditKey == key && now - lastEditAtMs <= 650L
+        if (!coalesce) {
+            undoHistory.add(before)
+            if (undoHistory.size > maxHistorySize) undoHistory.removeAt(0)
+        }
+        redoHistory.clear()
+        lastEditKey = key
+        lastEditAtMs = now
+        _uiState.value = updated.copy(canUndo = undoHistory.isNotEmpty(), canRedo = false)
+    }
+
+    fun undo() {
+        if (undoHistory.isEmpty()) return
+        val current = _uiState.value
+        redoHistory.add(EditorSnapshot.from(current))
+        val previous = undoHistory.removeAt(undoHistory.lastIndex)
+        lastEditKey = null
+        _uiState.value = previous.applyTo(current).copy(
+            canUndo = undoHistory.isNotEmpty(),
+            canRedo = redoHistory.isNotEmpty(),
+            message = "Undid last change"
+        )
+        tileCache.evictAll()
+        refreshPreview()
+    }
+
+    fun redo() {
+        if (redoHistory.isEmpty()) return
+        val current = _uiState.value
+        undoHistory.add(EditorSnapshot.from(current))
+        if (undoHistory.size > maxHistorySize) undoHistory.removeAt(0)
+        val next = redoHistory.removeAt(redoHistory.lastIndex)
+        lastEditKey = null
+        _uiState.value = next.applyTo(current).copy(
+            canUndo = undoHistory.isNotEmpty(),
+            canRedo = redoHistory.isNotEmpty(),
+            message = "Redid last change"
+        )
+        tileCache.evictAll()
+        refreshPreview()
+    }
 
     // ---------------------------------------------------------------- image input
 
@@ -339,21 +461,18 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
     private suspend fun importFile(file: File, attribution: String? = null) {
         val source = withContext(Dispatchers.IO) { loader.readSource(file) }
             .copy(attribution = attribution)
-        val oldPreview = _uiState.value.previewBitmap
         tileCache.evictAll()
-        _uiState.update {
+        editState("artwork") {
             it.copy(
                 source = source,
                 cropRect = null,
                 flipHorizontal = false,
                 brightness = 0f,
                 contrast = 0f,
-                previewBitmap = null,
                 isLoading = false,
                 message = "Image loaded: ${source.width} x ${source.height} px"
             )
         }
-        oldPreview?.takeIf { !it.isRecycled }?.recycle()
         refreshPreview()
     }
 
@@ -393,8 +512,8 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
                 it.right >= 0.999f && it.bottom >= 0.999f
             ) null else it
         }
-        _uiState.update {
-            it.cropBitmap?.takeIf { bitmap -> !bitmap.isRecycled }?.recycle()
+        _uiState.value.cropBitmap?.takeIf { !it.isRecycled }?.recycle()
+        editState("crop") {
             it.copy(
                 cropRect = normalized,
                 isCropOpen = false,
@@ -406,28 +525,28 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun setFlipHorizontal(flip: Boolean) {
-        _uiState.update { it.copy(flipHorizontal = flip) }
+        editState("flip") { it.copy(flipHorizontal = flip) }
         refreshPreview()
     }
 
-    fun setBrightness(value: Float) = _uiState.update { it.copy(brightness = value) }
-    fun setContrast(value: Float) = _uiState.update { it.copy(contrast = value) }
+    fun setBrightness(value: Float) = editState("brightness") { it.copy(brightness = value) }
+    fun setContrast(value: Float) = editState("contrast") { it.copy(contrast = value) }
 
     // ------------------------------------------------------------- wall / paper
 
-    fun setWallWidth(value: String) = _uiState.update { it.copy(wallWidthText = value.filterDecimal()) }
-    fun setWallHeight(value: String) = _uiState.update { it.copy(wallHeightText = value.filterDecimal()) }
-    fun setScaleMode(mode: ScaleMode) = _uiState.update { it.copy(scaleMode = mode) }
-    fun setPaperPreset(preset: PaperPreset) = _uiState.update { it.copy(paperPreset = preset) }
-    fun setOrientation(orientation: PageOrientation) = _uiState.update { it.copy(orientation = orientation) }
+    fun setWallWidth(value: String) = editState("wall-width") { it.copy(wallWidthText = value.filterDecimal()) }
+    fun setWallHeight(value: String) = editState("wall-height") { it.copy(wallHeightText = value.filterDecimal()) }
+    fun setScaleMode(mode: ScaleMode) = editState("scale-mode") { it.copy(scaleMode = mode) }
+    fun setPaperPreset(preset: PaperPreset) = editState("paper-preset") { it.copy(paperPreset = preset) }
+    fun setOrientation(orientation: PageOrientation) = editState("orientation") { it.copy(orientation = orientation) }
     fun setCustomSheetWidth(value: String) =
-        _uiState.update { it.copy(customSheetWidthText = value.filterDecimal()) }
+        editState("custom-width") { it.copy(customSheetWidthText = value.filterDecimal()) }
     fun setCustomSheetHeight(value: String) =
-        _uiState.update { it.copy(customSheetHeightText = value.filterDecimal()) }
-    fun setCustomUnit(unit: LengthUnit) = _uiState.update { it.copy(customUnit = unit) }
-    fun setOverlapMm(value: String) = _uiState.update { it.copy(overlapMmText = value.filterDecimal()) }
-    fun setGridEnabled(enabled: Boolean) = _uiState.update { it.copy(gridEnabled = enabled) }
-    fun setGridCellCm(value: String) = _uiState.update { it.copy(gridCellCmText = value.filterDecimal()) }
+        editState("custom-height") { it.copy(customSheetHeightText = value.filterDecimal()) }
+    fun setCustomUnit(unit: LengthUnit) = editState("custom-unit") { it.copy(customUnit = unit) }
+    fun setOverlapMm(value: String) = editState("overlap") { it.copy(overlapMmText = value.filterDecimal()) }
+    fun setGridEnabled(enabled: Boolean) = editState("grid-enabled") { it.copy(gridEnabled = enabled) }
+    fun setGridCellCm(value: String) = editState("grid-cell") { it.copy(gridCellCmText = value.filterDecimal()) }
 
     fun toggleFavorite(id: String) {
         val next = _uiState.value.favoriteIds.toMutableSet().apply {
@@ -498,7 +617,7 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
                 }
                 val oldPreview = _uiState.value.previewBitmap
                 tileCache.evictAll()
-                _uiState.update { current ->
+                editState("load-project") { current ->
                     current.copy(
                         source = source,
                         cropRect = crop,
@@ -681,7 +800,9 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
         val state = _uiState.value
         val source = state.source
         if (source == null) {
-            _uiState.update { it.copy(previewBitmap = null) }
+            val oldPreview = _uiState.value.previewBitmap
+            _uiState.update { it.copy(previewBitmap = null, isLoading = false) }
+            oldPreview?.takeIf { !it.isRecycled }?.recycle()
             return
         }
         previewJob?.cancel()
