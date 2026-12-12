@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1800" viewBox="0 0 1600 1800">
+<!-- Original WallScale Calligraphy pen-and-ink sketch template. Copyright (C) 2026. -->
+<metadata>Kites in the Breeze · Wild Arrangement. Original monochrome hand-inked wall sketch for pen tracing in WallScale Calligraphy. Separate from devotional calligraphy. No third-party artwork used.</metadata>
+<defs>
+  <filter id="inkWobble" x="-2%" y="-2%" width="104%" height="104%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="2" seed="225" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<rect width="1600" height="1800" fill="#FFFEFB"/>
+<g fill="none" stroke="#6F6961" stroke-opacity=".28" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-112 -126) scale(1.14) translate(7 -5)"><circle cx="315" cy="850" r="60" fill="none" stroke="#252321" stroke-width="7"/>
+<circle cx="380" cy="810" r="80" fill="none" stroke="#252321" stroke-width="7"/>
+<circle cx="455" cy="850" r="58" fill="none" stroke="#252321" stroke-width="7"/>
+<path d="M260 885q120 45 510 885" fill="none" stroke="#252321" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="725.25" cy="650" r="69.0" fill="none" stroke="#252321" stroke-width="7"/>
+<circle cx="800" cy="604.0" r="92.0" fill="none" stroke="#252321" stroke-width="7"/>
+<circle cx="886.25" cy="650" r="66.69999999999999" fill="none" stroke="#252321" stroke-width="7"/>
+<path d="M662.0 690.25q120 45 949.5 690.25" fill="none" stroke="#252321" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1114.75" cy="930" r="51.0" fill="none" stroke="#252321" stroke-width="7"/>
+<circle cx="1170" cy="896.0" r="68.0" fill="none" stroke="#252321" stroke-width="7"/>
+<circle cx="1233.75" cy="930" r="49.3" fill="none" stroke="#252321" stroke-width="7"/>
+<path d="M1068.0 959.75q120 45 1280.5 959.75" fill="none" stroke="#252321" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 1130q240-75 470 0t470 0t260 0" fill="none" stroke="#252321" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 1240q240-75 470 0t470 0t260 0" fill="none" stroke="#252321" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 1350q240-75 470 0t470 0t260 0" fill="none" stroke="#252321" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M310 410l7 16 18 3-13 11 4 18-16-9-16 9 4-18-13-11 18-3z" fill="none" stroke="#252321" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1290 480l7 16 18 3-13 11 4 18-16-9-16 9 4-18-13-11 18-3z" fill="none" stroke="#252321" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380 1130l7 16 18 3-13 11 4 18-16-9-16 9 4-18-13-11 18-3z" fill="none" stroke="#252321" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1220 1230l7 16 18 3-13 11 4 18-16-9-16 9 4-18-13-11 18-3z" fill="none" stroke="#252321" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M205 1460l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 1478l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M225 1496l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235 1514l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 1532l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1365 1460l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1375 1478l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1385 1496l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1395 1514l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1405 1532l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(-112 -126) scale(1.14)" filter="url(#inkWobble)"><circle cx="315" cy="850" r="60" fill="none" stroke="#252321" stroke-width="7"/>
+<circle cx="380" cy="810" r="80" fill="none" stroke="#252321" stroke-width="7"/>
+<circle cx="455" cy="850" r="58" fill="none" stroke="#252321" stroke-width="7"/>
+<path d="M260 885q120 45 510 885" fill="none" stroke="#252321" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="725.25" cy="650" r="69.0" fill="none" stroke="#252321" stroke-width="7"/>
+<circle cx="800" cy="604.0" r="92.0" fill="none" stroke="#252321" stroke-width="7"/>
+<circle cx="886.25" cy="650" r="66.69999999999999" fill="none" stroke="#252321" stroke-width="7"/>
+<path d="M662.0 690.25q120 45 949.5 690.25" fill="none" stroke="#252321" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1114.75" cy="930" r="51.0" fill="none" stroke="#252321" stroke-width="7"/>
+<circle cx="1170" cy="896.0" r="68.0" fill="none" stroke="#252321" stroke-width="7"/>
+<circle cx="1233.75" cy="930" r="49.3" fill="none" stroke="#252321" stroke-width="7"/>
+<path d="M1068.0 959.75q120 45 1280.5 959.75" fill="none" stroke="#252321" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 1130q240-75 470 0t470 0t260 0" fill="none" stroke="#252321" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 1240q240-75 470 0t470 0t260 0" fill="none" stroke="#252321" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 1350q240-75 470 0t470 0t260 0" fill="none" stroke="#252321" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M310 410l7 16 18 3-13 11 4 18-16-9-16 9 4-18-13-11 18-3z" fill="none" stroke="#252321" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1290 480l7 16 18 3-13 11 4 18-16-9-16 9 4-18-13-11 18-3z" fill="none" stroke="#252321" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380 1130l7 16 18 3-13 11 4 18-16-9-16 9 4-18-13-11 18-3z" fill="none" stroke="#252321" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1220 1230l7 16 18 3-13 11 4 18-16-9-16 9 4-18-13-11 18-3z" fill="none" stroke="#252321" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M205 1460l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 1478l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M225 1496l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235 1514l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 1532l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1365 1460l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1375 1478l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1385 1496l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1395 1514l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1405 1532l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

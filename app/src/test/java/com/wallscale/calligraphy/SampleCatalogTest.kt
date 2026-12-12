@@ -14,12 +14,12 @@ class SampleCatalogTest {
 
     @Test fun allCollectionsHaveUniqueSampleIds() {
         val samples = SampleCatalog.gallery
-        assertEquals(169, samples.size)
+        assertEquals(369, samples.size)
         assertEquals(samples.size, samples.map { it.id }.distinct().size)
         assertEquals(72, samples.count { it.id.startsWith("modern_") })
         assertEquals(24, samples.count { it.id.startsWith("modern_color_") })
         assertEquals(11, samples.count { it.id.startsWith("quranic_") })
-        assertEquals(24, samples.count { it.id.startsWith("wall_") })
+        assertEquals(224, samples.count { it.id.startsWith("wall_") })
         assertEquals(62, samples.count {
             !it.id.startsWith("modern_") && !it.id.startsWith("quranic_") && !it.id.startsWith("wall_")
         })
@@ -27,7 +27,7 @@ class SampleCatalogTest {
 
     @Test fun wallSketchesAreASeparateNonDevotionalCollection() {
         val drawings = WallDrawingCatalog.all
-        assertEquals(24, drawings.size)
+        assertEquals(224, drawings.size)
         assertEquals(drawings.size, drawings.map { it.id }.distinct().size)
         assertTrue(drawings.all { it.id.startsWith("wall_") })
         assertTrue(drawings.all { it.arabic.isBlank() })
