@@ -60,7 +60,8 @@ fun SampleGalleryDialog(
     val modernCount = remember(samples) { samples.count { it.id.startsWith("modern_") } }
     val colorfulCount = remember(samples) { samples.count { it.id.startsWith("modern_color_") } }
     val quranicCount = remember(samples) { samples.count { it.id.startsWith("quranic_") } }
-    val traditionalCount = samples.size - modernCount - quranicCount
+    val wallSketchCount = remember(samples) { samples.count { it.id.startsWith("wall_") } }
+    val traditionalCount = samples.size - modernCount - quranicCount - wallDrawingCount
     val filtered = remember(query, selectedStyle, samples) {
         val q = query.trim().lowercase()
         samples.filter { sample ->
@@ -68,7 +69,8 @@ fun SampleGalleryDialog(
                 "Modern" -> sample.id.startsWith("modern_")
                 "Colorful" -> sample.id.startsWith("modern_color_")
                 "Qur'anic" -> sample.id.startsWith("quranic_")
-                "Traditional" -> !sample.id.startsWith("modern_") && !sample.id.startsWith("quranic_")
+                "Wall Sketches" -> sample.id.startsWith("wall_")
+                "Traditional" -> !sample.id.startsWith("modern_") && !sample.id.startsWith("quranic_") && !sample.id.startsWith("wall_")
                 else -> true
             }
             val matchesQuery = q.isEmpty() ||
@@ -83,7 +85,7 @@ fun SampleGalleryDialog(
         onDismissRequest = onDismiss,
         title = {
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text("Calligraphy samples", fontWeight = FontWeight.Bold)
+                Text("Design gallery", fontWeight = FontWeight.Bold)
                 Text(
                     "Choose from ${samples.size} calligraphy designs.",
                     style = MaterialTheme.typography.bodySmall,
@@ -99,7 +101,7 @@ fun SampleGalleryDialog(
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
-                    label = { Text("Search by phrase, category, or Arabic") },
+                    label = { Text("Search by phrase, category, or text") },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
@@ -109,7 +111,7 @@ fun SampleGalleryDialog(
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    listOf("All", "Modern", "Colorful", "Qur'anic", "Traditional").forEach { style ->
+                    listOf("All", "Modern", "Colorful", "Qur'anic", "Wall Sketches", "Traditional").forEach { style ->
                         FilterChip(
                             selected = selectedStyle == style,
                             onClick = { selectedStyle = style },
@@ -118,7 +120,7 @@ fun SampleGalleryDialog(
                     }
                 }
                 Text(
-                    "${filtered.size} shown · $modernCount modern (including $colorfulCount colorful) + $quranicCount Qur'anic + $traditionalCount traditional",
+                    "${filtered.size} shown · $modernCount modern ($colorfulCount colorful) + $quranicCount Qur'anic + $wallSketchCount wall sketches + $traditionalCount traditional",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -175,12 +177,14 @@ fun SampleGalleryDialog(
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
-                                    Text(
-                                        sample.arabic,
-                                        style = MaterialTheme.typography.titleMedium,
-                                        textAlign = TextAlign.Start,
-                                        color = MaterialTheme.colorScheme.primary
-                                    )
+                                    if (sample.arabic.isNotBlank()) {
+                                        Text(
+                                            sample.arabic,
+                                            style = MaterialTheme.typography.titleMedium,
+                                            textAlign = TextAlign.Start,
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -188,7 +192,7 @@ fun SampleGalleryDialog(
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
-                                "Qur'anic collection: Tanzil Quran Text (Uthmani 1.1), reproduced verbatim under CC BY 3.0; https://tanzil.net/. Modern collection: Reem Kufi Project Authors, SIL OFL 1.1. Traditional collection: BaAlwi Heritage (ID), Waqf 2026 by Ba Alawi Masters Heritage Trust, CC BY 4.0. Full notices are bundled with the app and exported Qur'anic PDFs.",
+                                "Wall Sketches are original hand-inked pen-tracing designs created for this app, separate from devotional calligraphy. Qur'anic collection: Tanzil Quran Text (Uthmani 1.1), reproduced verbatim under CC BY 3.0; https://tanzil.net/. Modern collection: Reem Kufi Project Authors, SIL OFL 1.1. Traditional collection: BaAlwi Heritage (ID), Waqf 2026 by Ba Alawi Masters Heritage Trust, CC BY 4.0. Full notices are bundled with the app and exported Qur'anic PDFs.",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
