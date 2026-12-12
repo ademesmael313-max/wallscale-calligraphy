@@ -451,7 +451,7 @@ private fun ImageTools(
             }
         }
         OutlinedButton(onClick = onSamples, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
-            Icon(Icons.Default.GridOn, null, Modifier.size(18.dp)); Spacer(Modifier.width(7.dp)); Text("Explore ${SampleCatalog.gallery.size} calligraphy designs")
+            Icon(Icons.Default.GridOn, null, Modifier.size(18.dp)); Spacer(Modifier.width(7.dp)); Text("Explore ${SampleCatalog.gallery.size} designs")
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             ToolButton("Crop / trim", Icons.Default.Crop, onCrop, enabled = state.source != null, modifier = Modifier.weight(1f))

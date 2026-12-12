@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1800" viewBox="0 0 1600 1800">
+<!-- Original WallScale Calligraphy pen-and-ink sketch template. Copyright (C) 2026. -->
+<metadata>Original monochrome hand-inked wall sketch for pen tracing in WallScale Calligraphy. Separate from devotional calligraphy. No third-party artwork used.</metadata>
+<defs>
+  <filter id="inkWobble" x="-2%" y="-2%" width="104%" height="104%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="2" seed="27" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<rect width="1600" height="1800" fill="#FFFEFB"/>
+<g fill="none" stroke="#6F6961" stroke-opacity=".28" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-112 -126) scale(1.14) translate(7 -5)"><path d="M270 830 C420 560 820 570 980 790 C1130 1010 900 1210 650 1080 C470 990 510 800 680 770 C850 740 930 900 820 980 C720 1050 650 960 720 900" fill="none" stroke="#252321" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270 830l-110-85v170z" fill="none" stroke="#252321" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="400" cy="760" r="9" fill="none" stroke="#252321" stroke-width="5"/>
+<path d="M1300 1080 C1150 810 750 820 590 1040 C430 1260 660 1460 910 1330 C1090 1240 1050 1050 880 1020 C710 990 630 1150 740 1230 C840 1300 910 1210 840 1150" fill="none" stroke="#252321" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1300 1080l110-85v170z" fill="none" stroke="#252321" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1170" cy="1010" r="9" fill="none" stroke="#252321" stroke-width="5"/>
+<path d="M320 530q75-75 150 0t150 0M950 1390q75-75 150 0t150 0" fill="none" stroke="#252321" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M185 1480l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M207 1500l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229 1480l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M251 1500l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M273 1480l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1415 1480l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1393 1500l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1371 1480l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1349 1500l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1327 1480l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(-112 -126) scale(1.14)" filter="url(#inkWobble)"><path d="M270 830 C420 560 820 570 980 790 C1130 1010 900 1210 650 1080 C470 990 510 800 680 770 C850 740 930 900 820 980 C720 1050 650 960 720 900" fill="none" stroke="#252321" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270 830l-110-85v170z" fill="none" stroke="#252321" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="400" cy="760" r="9" fill="none" stroke="#252321" stroke-width="5"/>
+<path d="M1300 1080 C1150 810 750 820 590 1040 C430 1260 660 1460 910 1330 C1090 1240 1050 1050 880 1020 C710 990 630 1150 740 1230 C840 1300 910 1210 840 1150" fill="none" stroke="#252321" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1300 1080l110-85v170z" fill="none" stroke="#252321" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1170" cy="1010" r="9" fill="none" stroke="#252321" stroke-width="5"/>
+<path d="M320 530q75-75 150 0t150 0M950 1390q75-75 150 0t150 0" fill="none" stroke="#252321" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M185 1480l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M207 1500l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229 1480l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M251 1500l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M273 1480l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1415 1480l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1393 1500l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1371 1480l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1349 1500l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1327 1480l28 -34m-18 44l28 -34" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

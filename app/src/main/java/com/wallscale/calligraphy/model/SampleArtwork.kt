@@ -2,7 +2,7 @@ package com.wallscale.calligraphy.model
 
 import androidx.annotation.DrawableRes
 
-/** Built-in, openly licensed sample calligraphy shown in the artwork picker. */
+/** Bundled sample artwork shown in the searchable design gallery. */
 data class SampleArtwork(
     val id: String,
     val title: String,

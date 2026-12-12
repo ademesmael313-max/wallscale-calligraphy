@@ -10,7 +10,7 @@ A native Android app for turning calligraphy artwork into accurately scaled, lab
 
 ## Workflow
 
-- Pick an image from the system photo picker or take a camera photo, or open **Explore calligraphy samples** to browse 145 bundled Arabic designs with search by category, transliteration, or Arabic text. Gallery filters separate 72 contemporary geometric Kufi compositions, a dedicated Colorful view of 24 layered designs, 11 Qur'anic ayat, and 62 ornate traditional ligatures. Qur'anic text is reproduced verbatim from Tanzil Quran Text (Uthmani 1.1), with references, source credit and license notices; the PDF exporter adds Tanzil's complete required notice page when a Qur'anic design is selected. Modern artwork is rendered from Reem Kufi glyph outlines; traditional artwork credits BaAlwi Heritage (ID) under CC BY 4.0. See `app/src/main/assets/licenses/ARTWORK_ATTRIBUTION.md` and bundled license notices. The selected image is copied into app-private storage so PDF rendering can region-decode it later.
+- Pick an image from the system photo picker or take a camera photo, or open **Explore designs** to browse 169 bundled designs with search by category, title, transliteration, or Arabic text. Gallery filters separate 72 contemporary geometric Kufi compositions, a dedicated Colorful view of 24 layered designs, 11 Qur'anic ayat, 24 original pen-and-ink Wall Sketches, and 62 ornate traditional ligatures. Wall Sketches are textured monochrome nature, animal, landscape, and architecture line art, kept separate from devotional calligraphy. Qur'anic text is reproduced verbatim from Tanzil Quran Text (Uthmani 1.1), with references, source credit and license notices; the PDF exporter adds Tanzil's complete required notice page when a Qur'anic design is selected. Modern artwork is rendered from Reem Kufi glyph outlines; traditional artwork credits BaAlwi Heritage (ID) under CC BY 4.0. See `app/src/main/assets/licenses/ARTWORK_ATTRIBUTION.md` and bundled license notices. The selected image is copied into app-private storage so PDF rendering can region-decode it later.
 - Crop/trim, optionally lock the crop to the wall aspect ratio, mirror horizontally, and tune brightness/contrast.
 - Enter wall dimensions. **Fit whole design** preserves the source aspect ratio inside that wall; **Exact dimensions** maps the design to the exact width and height.
 - Choose A4/A3/A2 in portrait or landscape, or enter a custom sheet size in cm/mm.
@@ -32,6 +32,10 @@ A native Android app for turning calligraphy artwork into accurately scaled, lab
 - `util/PdfExporter.kt` — assembly map and exact-size page rendering
 - `ui/WallScaleViewModel.kt` — configuration state, image import, and export lifecycle
 - `MainActivity.kt`, `ui/GridPreview.kt` — Compose app and interactive workflow
+
+## Wall Sketches collection
+
+The separate **Wall Sketches** filter contains 24 original, monochrome pen-and-ink sketches made for drawing on walls: botanical studies, animals, landscapes, playful scenes, and architecture. These are not religious or calligraphic designs. The hand-drawn finish uses slightly doubled, gently irregular ink contours and small pen-hatching accents on warm paper, while keeping the image high-contrast and easy to trace. Each design has an editable SVG master, full-resolution PNG for tiling/PDF export, and gallery thumbnail. To regenerate the artwork, run `npm ci --prefix tools` and `python tools/generate_wall_drawing_samples.py`. The designs were created in this repository without third-party source artwork.
 
 ## Qur'anic sample collection and artwork
 
