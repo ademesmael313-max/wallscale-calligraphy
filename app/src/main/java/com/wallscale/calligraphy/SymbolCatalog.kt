@@ -367,6 +367,168 @@ internal object SymbolCatalog {
             assetPath = "symbol_references/bat_silhouette.png",
             drawableRes = R.drawable.symbol_bat_silhouette,
             attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_geometric_spider",
+            title = "Angular Spider",
+            subtitle = "Icons & Symbols · animal emblem",
+            arabic = "",
+            assetPath = "symbol_references/geometric_spider.png",
+            drawableRes = R.drawable.symbol_geometric_spider,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_handcuffs",
+            title = "Handcuffs",
+            subtitle = "Icons & Symbols · line illustration",
+            arabic = "",
+            assetPath = "symbol_references/handcuffs.png",
+            drawableRes = R.drawable.symbol_handcuffs,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_balaclava_mask",
+            title = "Balaclava Mask",
+            subtitle = "Icons & Symbols · face covering",
+            arabic = "",
+            assetPath = "symbol_references/balaclava_mask.png",
+            drawableRes = R.drawable.symbol_balaclava_mask,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_hand_saw",
+            title = "Hand Saw",
+            subtitle = "Icons & Symbols · tool silhouette",
+            arabic = "",
+            assetPath = "symbol_references/hand_saw.png",
+            drawableRes = R.drawable.symbol_hand_saw,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_radiation_trefoil",
+            title = "Radiation Trefoil",
+            subtitle = "Icons & Symbols · warning symbol",
+            arabic = "",
+            assetPath = "symbol_references/radiation_trefoil.png",
+            drawableRes = R.drawable.symbol_radiation_trefoil,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_bullet_cartridge",
+            title = "Bullet Cartridge",
+            subtitle = "Icons & Symbols · object silhouette",
+            arabic = "",
+            assetPath = "symbol_references/bullet_cartridge.png",
+            drawableRes = R.drawable.symbol_bullet_cartridge,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_electric_guitar",
+            title = "Electric Guitar",
+            subtitle = "Icons & Symbols · music silhouette",
+            arabic = "",
+            assetPath = "symbol_references/electric_guitar.png",
+            drawableRes = R.drawable.symbol_electric_guitar,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_triple_sevens",
+            title = "Triple Sevens",
+            subtitle = "Icons & Symbols · number mark",
+            arabic = "",
+            assetPath = "symbol_references/triple_sevens.png",
+            drawableRes = R.drawable.symbol_triple_sevens,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_cleaver",
+            title = "Cleaver",
+            subtitle = "Icons & Symbols · tool silhouette",
+            arabic = "",
+            assetPath = "symbol_references/cleaver.png",
+            drawableRes = R.drawable.symbol_cleaver,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_razor_blade_tribute",
+            title = "Razor Blade 1966–2004 Tribute",
+            subtitle = "Icons & Symbols · commemorative mark",
+            arabic = "",
+            assetPath = "symbol_references/razor_blade_tribute.png",
+            drawableRes = R.drawable.symbol_razor_blade_tribute,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_anchor",
+            title = "Anchor",
+            subtitle = "Icons & Symbols · nautical symbol",
+            arabic = "",
+            assetPath = "symbol_references/anchor.png",
+            drawableRes = R.drawable.symbol_anchor,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_handgun_silhouette",
+            title = "Handgun Silhouette",
+            subtitle = "Icons & Symbols · object silhouette",
+            arabic = "",
+            assetPath = "symbol_references/handgun_silhouette.png",
+            drawableRes = R.drawable.symbol_handgun_silhouette,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_wood_axe",
+            title = "Wood Axe",
+            subtitle = "Icons & Symbols · tool silhouette",
+            arabic = "",
+            assetPath = "symbol_references/wood_axe.png",
+            drawableRes = R.drawable.symbol_wood_axe,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_sparkle_cluster",
+            title = "Sparkle Cluster",
+            subtitle = "Icons & Symbols · decorative mark",
+            arabic = "",
+            assetPath = "symbol_references/sparkle_cluster.png",
+            drawableRes = R.drawable.symbol_sparkle_cluster,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_crescent_star",
+            title = "Crescent and Star",
+            subtitle = "Icons & Symbols · celestial symbol",
+            arabic = "",
+            assetPath = "symbol_references/crescent_star.png",
+            drawableRes = R.drawable.symbol_crescent_star,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_musical_note",
+            title = "Musical Note",
+            subtitle = "Icons & Symbols · music symbol",
+            arabic = "",
+            assetPath = "symbol_references/musical_note.png",
+            drawableRes = R.drawable.symbol_musical_note,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_crescent_moon",
+            title = "Crescent Moon",
+            subtitle = "Icons & Symbols · celestial symbol",
+            arabic = "",
+            assetPath = "symbol_references/crescent_moon.png",
+            drawableRes = R.drawable.symbol_crescent_moon,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_four_leaf_clover",
+            title = "Four-Leaf Clover",
+            subtitle = "Icons & Symbols · plant emblem",
+            arabic = "",
+            assetPath = "symbol_references/four_leaf_clover.png",
+            drawableRes = R.drawable.symbol_four_leaf_clover,
+            attribution = referenceCredit
         )
     )
 }
