@@ -187,6 +187,186 @@ internal object SymbolCatalog {
             assetPath = "symbol_references/geometric_shark.png",
             drawableRes = R.drawable.symbol_geometric_shark,
             attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_puma_cat",
+            title = "Puma Cat Silhouette",
+            subtitle = "Icons & Symbols · animal mark",
+            arabic = "",
+            assetPath = "symbol_references/puma_cat.png",
+            drawableRes = R.drawable.symbol_puma_cat,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_mjr_mark",
+            title = "MJR Monogram",
+            subtitle = "Icons & Symbols · letter mark",
+            arabic = "",
+            assetPath = "symbol_references/mjr_mark.png",
+            drawableRes = R.drawable.symbol_mjr_mark,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_dc_roundel",
+            title = "DC Roundel",
+            subtitle = "Icons & Symbols · comic emblem",
+            arabic = "",
+            assetPath = "symbol_references/dc_roundel.png",
+            drawableRes = R.drawable.symbol_dc_roundel,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_winged_star",
+            title = "Winged Star Mark",
+            subtitle = "Icons & Symbols · athletic mark",
+            arabic = "",
+            assetPath = "symbol_references/winged_star.png",
+            drawableRes = R.drawable.symbol_winged_star,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_racing_95",
+            title = "95 Racing Number",
+            subtitle = "Icons & Symbols · racing lettering",
+            arabic = "",
+            assetPath = "symbol_references/racing_95.png",
+            drawableRes = R.drawable.symbol_racing_95,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_open_wheel_car",
+            title = "Open-Wheel Racecar",
+            subtitle = "Icons & Symbols · motorsport outline",
+            arabic = "",
+            assetPath = "symbol_references/open_wheel_car.png",
+            drawableRes = R.drawable.symbol_open_wheel_car,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_twin_bulls",
+            title = "Twin Bulls Wordmark",
+            subtitle = "Icons & Symbols · beverage mark",
+            arabic = "",
+            assetPath = "symbol_references/twin_bulls.png",
+            drawableRes = R.drawable.symbol_twin_bulls,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_formula_racing",
+            title = "Formula Racing Mark",
+            subtitle = "Icons & Symbols · motorsport mark",
+            arabic = "",
+            assetPath = "symbol_references/formula_racing.png",
+            drawableRes = R.drawable.symbol_formula_racing,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_rabbit_head",
+            title = "Rabbit Head Emblem",
+            subtitle = "Icons & Symbols · animal mark",
+            arabic = "",
+            assetPath = "symbol_references/rabbit_head.png",
+            drawableRes = R.drawable.symbol_rabbit_head,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_fishbone",
+            title = "Fishbone",
+            subtitle = "Icons & Symbols · silhouette",
+            arabic = "",
+            assetPath = "symbol_references/fishbone.png",
+            drawableRes = R.drawable.symbol_fishbone,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_paw_print",
+            title = "Paw Print",
+            subtitle = "Icons & Symbols · animal mark",
+            arabic = "",
+            assetPath = "symbol_references/paw_print.png",
+            drawableRes = R.drawable.symbol_paw_print,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_hero_cowl",
+            title = "Masked Hero Cowl",
+            subtitle = "Icons & Symbols · comic-style mask",
+            arabic = "",
+            assetPath = "symbol_references/hero_cowl.png",
+            drawableRes = R.drawable.symbol_hero_cowl,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_footprints",
+            title = "Footprints",
+            subtitle = "Icons & Symbols · pictogram",
+            arabic = "",
+            assetPath = "symbol_references/footprints.png",
+            drawableRes = R.drawable.symbol_footprints,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_walking_person",
+            title = "Walking Person Pictogram",
+            subtitle = "Icons & Symbols · pictogram",
+            arabic = "",
+            assetPath = "symbol_references/walking_person.png",
+            drawableRes = R.drawable.symbol_walking_person,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_gecko",
+            title = "Climbing Gecko",
+            subtitle = "Icons & Symbols · animal silhouette",
+            arabic = "",
+            assetPath = "symbol_references/gecko.png",
+            drawableRes = R.drawable.symbol_gecko,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_coiled_snake",
+            title = "Coiled Snake",
+            subtitle = "Icons & Symbols · animal silhouette",
+            arabic = "",
+            assetPath = "symbol_references/coiled_snake.png",
+            drawableRes = R.drawable.symbol_coiled_snake,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_spider_emblem",
+            title = "Angular Spider Emblem",
+            subtitle = "Icons & Symbols · comic-style emblem",
+            arabic = "",
+            assetPath = "symbol_references/spider_emblem.png",
+            drawableRes = R.drawable.symbol_spider_emblem,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_spider_silhouette",
+            title = "Spider Silhouette",
+            subtitle = "Icons & Symbols · animal mark",
+            arabic = "",
+            assetPath = "symbol_references/spider_silhouette.png",
+            drawableRes = R.drawable.symbol_spider_silhouette,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_hanging_spider",
+            title = "Hanging Spider",
+            subtitle = "Icons & Symbols · animal mark",
+            arabic = "",
+            assetPath = "symbol_references/hanging_spider.png",
+            drawableRes = R.drawable.symbol_hanging_spider,
+            attribution = referenceCredit
+        ),
+        SampleArtwork(
+            id = "symbol_bat_silhouette",
+            title = "Bat Silhouette",
+            subtitle = "Icons & Symbols · animal emblem",
+            arabic = "",
+            assetPath = "symbol_references/bat_silhouette.png",
+            drawableRes = R.drawable.symbol_bat_silhouette,
+            attribution = referenceCredit
         )
     )
 }
