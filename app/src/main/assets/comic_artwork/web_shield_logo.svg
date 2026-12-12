@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+<rect width="1200" height="1500" fill="#fffdf8"/>
+<g fill="none" stroke="#171717" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".22" transform="translate(4 5)">
+<path d="M600 245L970 405V720Q970 1010 600 1265Q230 1010 230 720V405Z" fill="#c8272c" stroke="#171717" stroke-width="28"/>
+<path d="M600 325L890 450V710Q890 940 600 1140Q310 940 310 710V450Z" fill="#f8f3e9" stroke="#171717" stroke-width="18"/>
+<path d="M600 325V1140M310 710H890M350 485Q600 620 850 485M350 935Q600 800 850 935M430 370Q475 620 600 710Q725 620 770 370M430 1050Q475 800 600 710Q725 800 770 1050" fill="none" stroke="#c8272c" stroke-width="18"/>
+<path d="M510 680L600 600L690 680L650 800L550 800Z" fill="#1b1b1b"/>
+</g>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M600 245L970 405V720Q970 1010 600 1265Q230 1010 230 720V405Z" fill="#c8272c" stroke="#171717" stroke-width="28"/>
+<path d="M600 325L890 450V710Q890 940 600 1140Q310 940 310 710V450Z" fill="#f8f3e9" stroke="#171717" stroke-width="18"/>
+<path d="M600 325V1140M310 710H890M350 485Q600 620 850 485M350 935Q600 800 850 935M430 370Q475 620 600 710Q725 620 770 370M430 1050Q475 800 600 710Q725 800 770 1050" fill="none" stroke="#c8272c" stroke-width="18"/>
+<path d="M510 680L600 600L690 680L650 800L550 800Z" fill="#1b1b1b"/>
+</g>
+</svg>
