@@ -67,7 +67,8 @@ fun SampleGalleryDialog(
     val quranicCount = remember(samples) { samples.count { it.id.startsWith("quranic_") } }
     val wallSketchCount = remember(samples) { samples.count { it.id.startsWith("wall_") } }
     val comicCount = remember(samples) { samples.count { it.id.startsWith("comic_") } }
-    val traditionalCount = samples.size - modernCount - quranicCount - wallSketchCount - comicCount
+    val symbolCount = remember(samples) { samples.count { it.id.startsWith("symbol_") } }
+    val traditionalCount = samples.size - modernCount - quranicCount - wallSketchCount - comicCount - symbolCount
     val filtered = remember(query, selectedStyle, samples, favoriteIds) {
         val q = query.trim().lowercase()
         samples.filter { sample ->
@@ -77,8 +78,9 @@ fun SampleGalleryDialog(
                 "Qur'anic" -> sample.id.startsWith("quranic_")
                 "Wall Sketches" -> sample.id.startsWith("wall_")
                 "Comics & Pop" -> sample.id.startsWith("comic_")
+                "Icons & Symbols" -> sample.id.startsWith("symbol_")
                 "Favorites" -> sample.id in favoriteIds
-                "Traditional" -> !sample.id.startsWith("modern_") && !sample.id.startsWith("quranic_") && !sample.id.startsWith("wall_") && !sample.id.startsWith("comic_")
+                "Traditional" -> !sample.id.startsWith("modern_") && !sample.id.startsWith("quranic_") && !sample.id.startsWith("wall_") && !sample.id.startsWith("comic_") && !sample.id.startsWith("symbol_")
                 else -> true
             }
             val matchesQuery = q.isEmpty() ||
@@ -119,7 +121,7 @@ fun SampleGalleryDialog(
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    listOf("All", "Favorites", "Modern", "Colorful", "Qur'anic", "Wall Sketches", "Comics & Pop", "Traditional").forEach { style ->
+                    listOf("All", "Favorites", "Modern", "Colorful", "Qur'anic", "Wall Sketches", "Comics & Pop", "Icons & Symbols", "Traditional").forEach { style ->
                         FilterChip(
                             selected = selectedStyle == style,
                             onClick = { selectedStyle = style },
@@ -128,7 +130,7 @@ fun SampleGalleryDialog(
                     }
                 }
                 Text(
-                    "${filtered.size} shown · ${favoriteIds.size} favorites · $modernCount modern ($colorfulCount colorful) + $quranicCount Qur'anic + $wallSketchCount wall sketches + $comicCount comics/pop + $traditionalCount traditional",
+                    "${filtered.size} shown · ${favoriteIds.size} favorites · $modernCount modern ($colorfulCount colorful) + $quranicCount Qur'anic + $wallSketchCount wall sketches + $comicCount comics/pop + $symbolCount icons & symbols + $traditionalCount traditional",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -208,7 +210,7 @@ fun SampleGalleryDialog(
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
-                                "Wall Sketches are original hand-inked pen-tracing designs created for this app, separate from devotional calligraphy. Qur'anic collection: Tanzil Quran Text (Uthmani 1.1), reproduced verbatim under CC BY 3.0; https://tanzil.net/. Modern collection: Reem Kufi Project Authors, SIL OFL 1.1. Traditional collection: BaAlwi Heritage (ID), Waqf 2026 by Ba Alawi Masters Heritage Trust, CC BY 4.0. Comics & Pop includes unofficial fan art and user-provided reference images; source permissions are not verified. Full notices are bundled with the app and exported Qur'anic PDFs.",
+                                "Wall Sketches are original hand-inked pen-tracing designs created for this app, separate from devotional calligraphy. Qur'anic collection: Tanzil Quran Text (Uthmani 1.1), reproduced verbatim under CC BY 3.0; https://tanzil.net/. Modern collection: Reem Kufi Project Authors, SIL OFL 1.1. Traditional collection: BaAlwi Heritage (ID), Waqf 2026 by Ba Alawi Masters Heritage Trust, CC BY 4.0. Comics & Pop includes unofficial fan art and user-provided references; Icons & Symbols contains user-provided stencils, including recognizable brand marks. Creators and redistribution permissions for user references are not verified, and no brand affiliation or endorsement is implied. Full notices are bundled with the app and exported Qur'anic PDFs.",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

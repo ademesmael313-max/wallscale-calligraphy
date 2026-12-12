@@ -1,6 +1,6 @@
 # Built-in calligraphy sample artwork attribution
 
-The app includes **72 contemporary, geometric Kufi compositions** (including **24 colorful layered designs**), **11 Qur'anic ayah designs**, **224 original pen-and-ink Wall Sketches**, **225 Comics & Pop designs**, and **62 ornate Arabic honorific designs**, including alternate rounded and square forms. Each design appears in the searchable gallery with its title, collection category, and Arabic text where applicable.
+The app includes **72 contemporary, geometric Kufi compositions** (including **24 colorful layered designs**), **11 Qur'anic ayah designs**, **224 original pen-and-ink Wall Sketches**, **225 Comics & Pop designs**, **20 Icons & Symbols references**, and **62 ornate Arabic honorific designs**, including alternate rounded and square forms. Each design appears in the searchable gallery with its title, collection category, and Arabic text where applicable.
 
 ## Wall Sketches collection
 
@@ -9,6 +9,10 @@ The 224 monochrome Wall Sketches are original pen-and-ink drawings created speci
 ## Comics & Pop collection
 
 The gallery's Comics & Pop filter contains 211 original, hand-authored vector fan-art designs and 14 distinct images supplied by the user: 100 Marvel designs and 100 DC designs across 20 characters (10 style treatments per character), plus 11 original franchise-logo studies. Styles include geometric, retro comic, monochrome ink, neon, blueprint, noir, stained glass, minimalist, and action-panel treatments. These do not imitate any named artist. The character illustrations are unofficial fan art; Marvel marks belong to Marvel Entertainment and DC marks belong to DC Comics. No affiliation or endorsement is implied. The reference images are preserved in `tools/comic_references/` and included in the gallery at the user's request. Their source filenames include Pinterest references; original creators and redistribution permissions were not independently verified. Do not treat this note as a rights clearance; confirm permissions before redistributing the app or these reference files.
+
+## Icons & Symbols references
+
+The gallery's Icons & Symbols filter adds 20 user-provided reference images. The supplied JPEGs were cleaned into transparent, high-resolution black stencils, with light backgrounds and compression noise removed; the pixel-art lettering was kept crisp. These edits improve tracing usability but do not make the images original or clear any reuse rights. Several references depict recognizable company, product, or social-media marks. Their creators, trademark status, and redistribution permissions have not been independently verified; no affiliation or endorsement is implied. The processed PNGs are bundled under `symbol_references/` and as `symbol_*.png` drawable resources. Confirm rights before redistributing the app or these reference files.
 
 ## Qur'anic calligraphy collection
 
