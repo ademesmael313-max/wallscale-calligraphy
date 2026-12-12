@@ -31,3 +31,7 @@ The modern layouts are original compositions made for the app. Reem Kufi-derived
 **Changes:** The original ornate SVG paths were rasterized to high-resolution grayscale PNG masters (maximum long edge 5000 px) for the app's image import and PDF tiling pipeline. Smaller PNG thumbnails are used in the gallery. The vector artwork was not redrawn.
 
 Required attribution: “Arabic honorific calligraphy artwork © 2026 BaAlwi Heritage (ID), from [arabic-honorific-ligatures](https://github.com/baalwi-id/arabic-honorific-ligatures), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rasterized for WallScale Calligraphy.”
+
+## Built-in calligraphy fonts
+
+The **Write Arabic calligraphy** composer bundles three SIL Open Font License 1.1 typefaces: Amiri Regular (Naskh), Aref Ruqaa Regular (Ruqaa), and Reem Kufi (Kufi). Copyright notices and the full license text are in `ARABIC-FONTS-OFL.txt`. The fonts are used only to render text the user types; no font is sold separately.
