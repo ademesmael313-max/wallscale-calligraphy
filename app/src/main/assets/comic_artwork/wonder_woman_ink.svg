@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500"><defs><filter id="mono"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="gamma" amplitude="1.25" exponent=".8" offset="0"/><feFuncG type="gamma" amplitude="1.25" exponent=".8" offset="0"/><feFuncB type="gamma" amplitude="1.25" exponent=".8" offset="0"/></feComponentTransfer></filter></defs>
+<rect width="1200" height="1500" fill="#fffdf8"/>
+<g transform="translate(205 135) scale(.66)" filter="url(#mono)" opacity=".30">
+<path d="M360 360L480 275L600 380L720 275L840 360L790 580L600 720L410 580Z" fill="#d7b244" stroke="#171717" stroke-width="24"/>
+<path d="M600 360L630 450L725 450L650 510L680 600L600 545L520 600L550 510L475 450L570 450Z" fill="#c52b31" stroke="#171717" stroke-width="14"/>
+<path d="M400 690L600 615L800 690L750 1130L600 1270L450 1130Z" fill="#c52b31" stroke="#171717" stroke-width="26"/>
+<path d="M600 650L540 790L600 900L660 790Z" fill="#d9b340" stroke="#171717" stroke-width="16"/>
+<ellipse cx="600" cy="1000" rx="360" ry="135" fill="none" stroke="#d9b340" stroke-width="22"/>
+</g>
+<g transform="translate(198 128) scale(.66)" filter="url(#mono)">
+<path d="M360 360L480 275L600 380L720 275L840 360L790 580L600 720L410 580Z" fill="#d7b244" stroke="#171717" stroke-width="24"/>
+<path d="M600 360L630 450L725 450L650 510L680 600L600 545L520 600L550 510L475 450L570 450Z" fill="#c52b31" stroke="#171717" stroke-width="14"/>
+<path d="M400 690L600 615L800 690L750 1130L600 1270L450 1130Z" fill="#c52b31" stroke="#171717" stroke-width="26"/>
+<path d="M600 650L540 790L600 900L660 790Z" fill="#d9b340" stroke="#171717" stroke-width="16"/>
+<ellipse cx="600" cy="1000" rx="360" ry="135" fill="none" stroke="#d9b340" stroke-width="22"/>
+</g>
+<g fill="none" stroke="#171717" stroke-width="8" stroke-linecap="round"><path d="M230 1180l105 -120m-65 150l105 -120m510 90l105 -120m-65 150l105 -120M260 320l70 -85m540 85l70 -85M300 1280l85 -100m430 0l85 100"/></g>
+<path d="M100 90H1100V1410H100Z" fill="none" stroke="#171717" stroke-width="12" stroke-dasharray="22 15"/></svg>

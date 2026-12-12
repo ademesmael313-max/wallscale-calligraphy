@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500"><defs><filter id="mono"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="gamma" amplitude="1.25" exponent=".8" offset="0"/><feFuncG type="gamma" amplitude="1.25" exponent=".8" offset="0"/><feFuncB type="gamma" amplitude="1.25" exponent=".8" offset="0"/></feComponentTransfer></filter></defs>
+<rect width="1200" height="1500" fill="#fffdf8"/>
+<g transform="translate(205 135) scale(.66)" filter="url(#mono)" opacity=".30">
+<path d="M600 270Q430 250 380 440L410 700L345 980L460 1200L600 1080L740 1200L855 980L790 700L820 440Q770 250 600 270Z" fill="#27252a" stroke="#171717" stroke-width="28"/>
+<path d="M410 390Q310 450 300 720L390 850L470 730L465 480ZM790 390Q890 450 900 720L810 850L730 730L735 480Z" fill="#a62a32" stroke="#171717" stroke-width="22"/>
+<path d="M480 505Q535 455 580 520L560 625L485 620ZM720 505Q665 455 620 520L640 625L715 620Z" fill="#f3eee1" stroke="#171717" stroke-width="15"/>
+<path d="M600 670L550 800L600 840L650 800Z" fill="#171717" stroke="#d6b64a" stroke-width="12"/>
+<path d="M375 875L525 1030M825 875L675 1030" stroke="#bfc5c8" stroke-width="25" stroke-linecap="round"/>
+</g>
+<g transform="translate(198 128) scale(.66)" filter="url(#mono)">
+<path d="M600 270Q430 250 380 440L410 700L345 980L460 1200L600 1080L740 1200L855 980L790 700L820 440Q770 250 600 270Z" fill="#27252a" stroke="#171717" stroke-width="28"/>
+<path d="M410 390Q310 450 300 720L390 850L470 730L465 480ZM790 390Q890 450 900 720L810 850L730 730L735 480Z" fill="#a62a32" stroke="#171717" stroke-width="22"/>
+<path d="M480 505Q535 455 580 520L560 625L485 620ZM720 505Q665 455 620 520L640 625L715 620Z" fill="#f3eee1" stroke="#171717" stroke-width="15"/>
+<path d="M600 670L550 800L600 840L650 800Z" fill="#171717" stroke="#d6b64a" stroke-width="12"/>
+<path d="M375 875L525 1030M825 875L675 1030" stroke="#bfc5c8" stroke-width="25" stroke-linecap="round"/>
+</g>
+<g fill="none" stroke="#171717" stroke-width="8" stroke-linecap="round"><path d="M230 1180l105 -120m-65 150l105 -120m510 90l105 -120m-65 150l105 -120M260 320l70 -85m540 85l70 -85M300 1280l85 -100m430 0l85 100"/></g>
+<path d="M100 90H1100V1410H100Z" fill="none" stroke="#171717" stroke-width="12" stroke-dasharray="22 15"/></svg>
