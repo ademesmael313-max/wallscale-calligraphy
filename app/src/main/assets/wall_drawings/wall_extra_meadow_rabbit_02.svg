@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1800" viewBox="0 0 1600 1800">
+<!-- Original WallScale Calligraphy pen-and-ink sketch template. Copyright (C) 2026. -->
+<metadata>Meadow Rabbit · Gathered Cluster. Original monochrome hand-inked wall sketch for pen tracing in WallScale Calligraphy. Separate from devotional calligraphy. No third-party artwork used.</metadata>
+<defs>
+  <filter id="inkWobble" x="-2%" y="-2%" width="104%" height="104%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="2" seed="137" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<rect width="1600" height="1800" fill="#FFFEFB"/>
+<g fill="none" stroke="#6F6961" stroke-opacity=".28" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-112 -126) scale(1.14) translate(7 -5)"><ellipse cx="591.25" cy="1006.25" rx="123.75" ry="78.75" transform="rotate(-10 591.25 1006.25)" fill="none" stroke="#252321" stroke-width="9"/>
+<circle cx="696.25" cy="916.25" r="66.0" fill="none" stroke="#252321" stroke-width="9"/>
+<path d="M658.75 871.25Q606.25 695.0 677.5 740.0Q711.25 800.0 700.0 852.5 M726.25 856.25Q745.0 691.25 778.75 755.0Q778.75 815.0 752.5 867.5" fill="none" stroke="#252321" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="718.75" cy="908.75" r="5.25" fill="none" stroke="#252321" stroke-width="5"/>
+<path d="M745.0 938.75q-35 25-65 0" fill="none" stroke="#252321" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1010.0" cy="992.0" rx="132.0" ry="84.0" transform="rotate(-10 1010.0 992.0)" fill="none" stroke="#252321" stroke-width="9"/>
+<circle cx="1122.0" cy="896.0" r="70.4" fill="none" stroke="#252321" stroke-width="9"/>
+<path d="M1082.0 848.0Q1026.0 660.0 1102.0 708.0Q1138.0 772.0 1126.0 828.0 M1154.0 832.0Q1174.0 656.0 1210.0 724.0Q1210.0 788.0 1182.0 844.0" fill="none" stroke="#252321" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1146.0" cy="888.0" r="5.6000000000000005" fill="none" stroke="#252321" stroke-width="5"/>
+<path d="M1174.0 920.0q-35 25-65 0" fill="none" stroke="#252321" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M205 1460l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 1478l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M225 1496l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235 1514l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 1532l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1365 1460l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1375 1478l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1385 1496l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1395 1514l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1405 1532l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(-112 -126) scale(1.14)" filter="url(#inkWobble)"><ellipse cx="591.25" cy="1006.25" rx="123.75" ry="78.75" transform="rotate(-10 591.25 1006.25)" fill="none" stroke="#252321" stroke-width="9"/>
+<circle cx="696.25" cy="916.25" r="66.0" fill="none" stroke="#252321" stroke-width="9"/>
+<path d="M658.75 871.25Q606.25 695.0 677.5 740.0Q711.25 800.0 700.0 852.5 M726.25 856.25Q745.0 691.25 778.75 755.0Q778.75 815.0 752.5 867.5" fill="none" stroke="#252321" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="718.75" cy="908.75" r="5.25" fill="none" stroke="#252321" stroke-width="5"/>
+<path d="M745.0 938.75q-35 25-65 0" fill="none" stroke="#252321" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1010.0" cy="992.0" rx="132.0" ry="84.0" transform="rotate(-10 1010.0 992.0)" fill="none" stroke="#252321" stroke-width="9"/>
+<circle cx="1122.0" cy="896.0" r="70.4" fill="none" stroke="#252321" stroke-width="9"/>
+<path d="M1082.0 848.0Q1026.0 660.0 1102.0 708.0Q1138.0 772.0 1126.0 828.0 M1154.0 832.0Q1174.0 656.0 1210.0 724.0Q1210.0 788.0 1182.0 844.0" fill="none" stroke="#252321" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1146.0" cy="888.0" r="5.6000000000000005" fill="none" stroke="#252321" stroke-width="5"/>
+<path d="M1174.0 920.0q-35 25-65 0" fill="none" stroke="#252321" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M205 1460l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 1478l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M225 1496l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235 1514l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 1532l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1365 1460l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1375 1478l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1385 1496l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1395 1514l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1405 1532l30 -36m-20 48l30 -36" fill="none" stroke="#252321" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

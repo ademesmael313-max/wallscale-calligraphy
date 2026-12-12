@@ -1,10 +1,10 @@
 # Built-in calligraphy sample artwork attribution
 
-The app includes **72 contemporary, geometric Kufi compositions** (including **24 colorful layered designs**), **11 Qur'anic ayah designs**, **24 original pen-and-ink Wall Sketches**, and **62 ornate Arabic honorific designs**, including alternate rounded and square forms. Each design appears in the searchable gallery with its title, collection category, and Arabic text where applicable.
+The app includes **72 contemporary, geometric Kufi compositions** (including **24 colorful layered designs**), **11 Qur'anic ayah designs**, **224 original pen-and-ink Wall Sketches**, and **62 ornate Arabic honorific designs**, including alternate rounded and square forms. Each design appears in the searchable gallery with its title, collection category, and Arabic text where applicable.
 
 ## Wall Sketches collection
 
-The 24 monochrome Wall Sketches are original pen-and-ink drawings created specifically for this app and are **separate from all Islamic and devotional collections**. They depict botanical subjects, animals, landscapes, playful scenes, and architecture, with gently irregular doubled contours and hand-hatching details for a sketchbook / pen-painting feel while staying clear to trace. The editable SVG masters and generation source are in `app/src/main/assets/wall_drawings/` and `tools/generate_wall_drawing_samples.py`; the full-resolution PNG masters and gallery thumbnails are bundled alongside them. No third-party illustration assets or fonts are used in this collection.
+The 224 monochrome Wall Sketches are original pen-and-ink drawings created specifically for this app and are **separate from all Islamic and devotional collections**. This release adds 200 designs across 40 subject families, each rendered in five layouts. They depict botanical subjects, animals, landscapes, playful scenes, and architecture, with gently irregular doubled contours and hand-hatching details for a sketchbook / pen-painting feel while staying clear to trace. The editable SVG masters and generation source are in `app/src/main/assets/wall_drawings/` and `tools/generate_wall_drawing_samples.py`; the full-resolution PNG masters and gallery thumbnails are bundled alongside them. No third-party illustration assets or fonts are used in this collection.
 
 ## Qur'anic calligraphy collection
 
