@@ -16,7 +16,9 @@ A native Android app for turning calligraphy artwork into accurately scaled, lab
 - Enter wall dimensions. **Fit whole design** preserves the source aspect ratio inside that wall; **Exact dimensions** maps the design to the exact width and height.
 - Choose A4/A3/A2 in portrait or landscape, or enter a custom sheet size in cm/mm.
 - Set overlap and an optional real-world grid cell. The live preview shows row/column labels and updates as settings change.
-- Export a PDF. Page 1 is the assembly map; Qur'anic designs add a dedicated Tanzil source-notice page, followed by one physical sheet per page. Print the tracing sheets at **Actual size / 100%**, not “fit to page”. The PDF is saved in `Downloads/WallScaleCalligraphy` and can be shared from the completion prompt.
+- Preview the selected design over a camera photo of the target wall; drag or pinch the overlay, adjust opacity, and inspect the guide grid before printing.
+- Save named projects locally with source image, crop, wall dimensions, paper, grid, and image settings; reload or delete them from **Projects**. Mark gallery designs as favorites and browse the Favorites filter.
+- Export a PDF. Page 1 is the assembly map; Qur'anic designs add a dedicated Tanzil source-notice page, followed by a print-scale check page and one physical sheet per page. Measure the check square and print all pages at **Actual size / 100%**, not “fit to page”. The PDF is saved in `Downloads/WallScaleCalligraphy` and can be shared from the completion prompt.
 - Use Screen trace for a single tile view with optional grid, brightness/contrast, dim control, and keep-screen-on behavior.
 
 ## Scaling and memory notes

@@ -2,6 +2,7 @@
 <paths>
     <!-- Imported source images and camera captures. -->
     <files-path name="sources" path="sources/" />
+    <files-path name="wall_previews" path="wall-previews/" />
     <!-- Temporary PDF before it is published to Downloads. -->
     <cache-path name="exports" path="exports/" />
     <!-- Legacy (Android 9 and below) public Downloads folder. -->

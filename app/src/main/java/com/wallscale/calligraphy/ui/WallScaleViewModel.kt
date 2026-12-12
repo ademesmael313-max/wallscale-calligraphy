@@ -3,6 +3,8 @@ package com.wallscale.calligraphy.ui
 import android.app.Application
 import android.graphics.Bitmap
 import android.net.Uri
+import org.json.JSONArray
+import org.json.JSONObject
 import android.util.LruCache
 import androidx.core.content.FileProvider
 import androidx.lifecycle.AndroidViewModel
@@ -38,6 +40,14 @@ import java.util.Date
 import java.util.Locale
 
 data class ExportResult(val uri: String, val displayName: String)
+
+data class SavedProject(
+    val id: String,
+    val name: String,
+    val wallSummary: String,
+    val savedAt: Long,
+    val snapshot: String
+)
 
 /**
  * All UI state. Numeric fields are kept as text so the user can type freely
@@ -75,7 +85,11 @@ data class UiState(
     val exportProgress: Int = 0,
     val exportTotal: Int = 0,
     val message: String? = null,
-    val exportResult: ExportResult? = null
+    val exportResult: ExportResult? = null,
+    val wallPreviewPhotoPath: String? = null,
+    val isWallPreviewOpen: Boolean = false,
+    val favoriteIds: Set<String> = emptySet(),
+    val savedProjects: List<SavedProject> = emptyList()
 ) {
     val wallWidthCm: Double
         get() = wallWidthText.replace(',', '.').toDoubleOrNull()?.takeIf { it > 0 } ?: 100.0
@@ -157,12 +171,19 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    private val _uiState = MutableStateFlow(UiState())
+    private val preferences = application.getSharedPreferences("wallscale_workspace", Application.MODE_PRIVATE)
+    private val _uiState = MutableStateFlow(
+        UiState(
+            favoriteIds = preferences.getStringSet("favorite_ids", emptySet()).orEmpty().toSet(),
+            savedProjects = readSavedProjects()
+        )
+    )
     val uiState: StateFlow<UiState> = _uiState.asStateFlow()
 
     private var previewJob: Job? = null
     private var exportJob: Job? = null
     private var pendingCapture: File? = null
+    private var pendingWallPhotoCapture: File? = null
 
     // ---------------------------------------------------------------- image input
 
@@ -265,6 +286,56 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    fun createWallPhotoCaptureTarget(): Uri {
+        val dir = File(getApplication<Application>().filesDir, "wall-previews").apply { mkdirs() }
+        val file = File(dir, "wall_${System.currentTimeMillis()}.jpg")
+        pendingWallPhotoCapture = file
+        return FileProvider.getUriForFile(
+            getApplication(),
+            "${getApplication<Application>().packageName}.fileprovider",
+            file
+        )
+    }
+
+    fun onWallPhotoCaptureResult(success: Boolean) {
+        val file = pendingWallPhotoCapture
+        pendingWallPhotoCapture = null
+        if (!success || file == null || !file.exists()) {
+            file?.delete()
+            return
+        }
+        _uiState.update { it.copy(wallPreviewPhotoPath = file.absolutePath, isWallPreviewOpen = true) }
+    }
+
+    fun onWallPhotoPicked(uri: Uri) {
+        viewModelScope.launch {
+            try {
+                val file = withContext(Dispatchers.IO) {
+                    val dir = File(getApplication<Application>().filesDir, "wall-previews").apply { mkdirs() }
+                    val target = File(dir, "wall_${System.currentTimeMillis()}.img")
+                    getApplication<Application>().contentResolver.openInputStream(uri).use { input ->
+                        requireNotNull(input) { "Cannot open selected wall photo" }
+                        target.outputStream().use { output -> input.copyTo(output) }
+                    }
+                    target
+                }
+                _uiState.update { it.copy(wallPreviewPhotoPath = file.absolutePath, isWallPreviewOpen = true) }
+            } catch (t: Throwable) {
+                _uiState.update { it.copy(message = "Could not open wall photo: ${t.message}") }
+            }
+        }
+    }
+
+    fun openWallPreview() {
+        if (_uiState.value.source == null) {
+            _uiState.update { it.copy(message = "Choose a design before previewing it on a wall") }
+            return
+        }
+        _uiState.update { it.copy(isWallPreviewOpen = true) }
+    }
+
+    fun closeWallPreview() = _uiState.update { it.copy(isWallPreviewOpen = false) }
+
     private suspend fun importFile(file: File, attribution: String? = null) {
         val source = withContext(Dispatchers.IO) { loader.readSource(file) }
             .copy(attribution = attribution)
@@ -358,6 +429,133 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
     fun setGridEnabled(enabled: Boolean) = _uiState.update { it.copy(gridEnabled = enabled) }
     fun setGridCellCm(value: String) = _uiState.update { it.copy(gridCellCmText = value.filterDecimal()) }
 
+    fun toggleFavorite(id: String) {
+        val next = _uiState.value.favoriteIds.toMutableSet().apply {
+            if (!add(id)) remove(id)
+        }.toSet()
+        preferences.edit().putStringSet("favorite_ids", next).apply()
+        _uiState.update { it.copy(favoriteIds = next) }
+    }
+
+    fun saveProject(name: String) {
+        val state = _uiState.value
+        val source = state.source
+        if (source == null) {
+            _uiState.update { it.copy(message = "Choose a design before saving a project") }
+            return
+        }
+        val snapshot = JSONObject().apply {
+            put("sourcePath", source.path)
+            put("attribution", source.attribution ?: "")
+            put("cropLeft", state.cropRect?.left ?: -1f)
+            put("cropTop", state.cropRect?.top ?: -1f)
+            put("cropRight", state.cropRect?.right ?: -1f)
+            put("cropBottom", state.cropRect?.bottom ?: -1f)
+            put("flipHorizontal", state.flipHorizontal)
+            put("brightness", state.brightness)
+            put("contrast", state.contrast)
+            put("wallWidth", state.wallWidthText)
+            put("wallHeight", state.wallHeightText)
+            put("scaleMode", state.scaleMode.name)
+            put("paperPreset", state.paperPreset.name)
+            put("orientation", state.orientation.name)
+            put("customWidth", state.customSheetWidthText)
+            put("customHeight", state.customSheetHeightText)
+            put("customUnit", state.customUnit.name)
+            put("overlap", state.overlapMmText)
+            put("gridEnabled", state.gridEnabled)
+            put("gridCell", state.gridCellCmText)
+        }.toString()
+        val project = SavedProject(
+            id = System.currentTimeMillis().toString(),
+            name = name.trim().ifBlank { "Untitled project" }.take(60),
+            wallSummary = "${state.wallWidthText} × ${state.wallHeightText} cm · ${state.paperLabel}",
+            savedAt = System.currentTimeMillis(),
+            snapshot = snapshot
+        )
+        val updated = listOf(project) + state.savedProjects
+        writeSavedProjects(updated)
+        _uiState.update { it.copy(savedProjects = updated, message = "Saved project: ${project.name}") }
+    }
+
+    fun loadSavedProject(project: SavedProject) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+            try {
+                val data = JSONObject(project.snapshot)
+                val file = File(data.getString("sourcePath"))
+                require(file.isFile) { "The saved artwork file is missing" }
+                val source = withContext(Dispatchers.IO) {
+                    loader.readSource(file).copy(attribution = data.optString("attribution").takeIf { it.isNotBlank() })
+                }
+                val left = data.optDouble("cropLeft", -1.0).toFloat()
+                val crop = if (left < 0f) null else CropRect(
+                    left, data.optDouble("cropTop").toFloat(),
+                    data.optDouble("cropRight").toFloat(), data.optDouble("cropBottom").toFloat()
+                ).takeIf { it.isValid() }
+                val preview = withContext(Dispatchers.IO) {
+                    loader.decodePreview(source, crop, data.optBoolean("flipHorizontal"))
+                }
+                val oldPreview = _uiState.value.previewBitmap
+                tileCache.evictAll()
+                _uiState.update { current ->
+                    current.copy(
+                        source = source,
+                        cropRect = crop,
+                        flipHorizontal = data.optBoolean("flipHorizontal"),
+                        brightness = data.optDouble("brightness").toFloat(),
+                        contrast = data.optDouble("contrast").toFloat(),
+                        wallWidthText = data.optString("wallWidth", "100"),
+                        wallHeightText = data.optString("wallHeight", "60"),
+                        scaleMode = runCatching { ScaleMode.valueOf(data.optString("scaleMode")) }.getOrDefault(ScaleMode.FIT_WALL),
+                        paperPreset = runCatching { PaperPreset.valueOf(data.optString("paperPreset")) }.getOrDefault(PaperPreset.A4),
+                        orientation = runCatching { PageOrientation.valueOf(data.optString("orientation")) }.getOrDefault(PageOrientation.PORTRAIT),
+                        customSheetWidthText = data.optString("customWidth", "24.5"),
+                        customSheetHeightText = data.optString("customHeight", "17"),
+                        customUnit = runCatching { LengthUnit.valueOf(data.optString("customUnit")) }.getOrDefault(LengthUnit.CM),
+                        overlapMmText = data.optString("overlap", "5"),
+                        gridEnabled = data.optBoolean("gridEnabled", true),
+                        gridCellCmText = data.optString("gridCell", "5"),
+                        previewBitmap = preview,
+                        isLoading = false,
+                        message = "Loaded project: ${project.name}"
+                    )
+                }
+                oldPreview?.takeIf { !it.isRecycled && it !== preview }?.recycle()
+            } catch (t: Throwable) {
+                _uiState.update { it.copy(isLoading = false, message = "Could not load project: ${t.message}") }
+            }
+        }
+    }
+
+    fun deleteSavedProject(project: SavedProject) {
+        val updated = _uiState.value.savedProjects.filterNot { it.id == project.id }
+        writeSavedProjects(updated)
+        _uiState.update { it.copy(savedProjects = updated, message = "Deleted project: ${project.name}") }
+    }
+
+    private fun readSavedProjects(): List<SavedProject> = runCatching {
+        val array = JSONArray(preferences.getString("saved_projects", "[]"))
+        (0 until array.length()).mapNotNull { index ->
+            val item = array.optJSONObject(index) ?: return@mapNotNull null
+            SavedProject(
+                id = item.optString("id"), name = item.optString("name"),
+                wallSummary = item.optString("wallSummary"), savedAt = item.optLong("savedAt"),
+                snapshot = item.optString("snapshot")
+            )
+        }.filter { it.id.isNotBlank() && it.snapshot.isNotBlank() }
+    }.getOrDefault(emptyList())
+
+    private fun writeSavedProjects(projects: List<SavedProject>) {
+        val array = JSONArray()
+        projects.forEach { project ->
+            array.put(JSONObject().put("id", project.id).put("name", project.name)
+                .put("wallSummary", project.wallSummary).put("savedAt", project.savedAt)
+                .put("snapshot", project.snapshot))
+        }
+        preferences.edit().putString("saved_projects", array.toString()).apply()
+    }
+
     private fun String.filterDecimal(): String =
         filter { it.isDigit() || it == '.' || it == ',' }.take(7)
 
@@ -411,6 +609,7 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
         if (exportJob?.isActive == true) return
 
         val tiling = state.tiling
+        val noticePages = if (source.attribution?.contains("Tanzil Quran Text") == true) 1 else 0
         val fileName = "WallScale_" +
             SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date()) + ".pdf"
         val outputFile = File(getApplication<Application>().cacheDir, "exports/$fileName")
@@ -420,7 +619,7 @@ class WallScaleViewModel(application: Application) : AndroidViewModel(applicatio
                 it.copy(
                     isExporting = true,
                     exportProgress = 0,
-                    exportTotal = tiling.sheetCount + 1,
+                    exportTotal = tiling.sheetCount + 2 + noticePages,
                     exportResult = null
                 )
             }

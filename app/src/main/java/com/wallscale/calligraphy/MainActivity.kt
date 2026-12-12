@@ -133,7 +133,9 @@ import com.wallscale.calligraphy.model.TilingResult
 import com.wallscale.calligraphy.ui.CalligraphyComposerDialog
 import com.wallscale.calligraphy.ui.GridPreview
 import com.wallscale.calligraphy.ui.SampleGalleryDialog
+import com.wallscale.calligraphy.ui.SavedProject
 import com.wallscale.calligraphy.ui.UiState
+import com.wallscale.calligraphy.ui.WallMockupDialog
 import com.wallscale.calligraphy.ui.WallScaleViewModel
 import com.wallscale.calligraphy.ui.theme.WallScaleTheme
 import com.wallscale.calligraphy.util.ImageAdjust
@@ -159,6 +161,7 @@ private fun WallScaleApp(viewModel: WallScaleViewModel = viewModel()) {
     val state by viewModel.uiState.collectAsState()
     var showSamples by remember { mutableStateOf(false) }
     var showCalligraphy by remember { mutableStateOf(false) }
+    var showProjects by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val snackbars = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -168,6 +171,12 @@ private fun WallScaleApp(viewModel: WallScaleViewModel = viewModel()) {
     }
     val cameraCapture = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
         viewModel.onCameraCaptureResult(success)
+    }
+    val wallPhotoPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) viewModel.onWallPhotoPicked(uri)
+    }
+    val wallPhotoCamera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
+        viewModel.onWallPhotoCaptureResult(success)
     }
     val legacyStoragePermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) viewModel.exportPdf()
@@ -250,7 +259,10 @@ private fun WallScaleApp(viewModel: WallScaleViewModel = viewModel()) {
                 onCrop = { viewModel.openCrop() },
                 onFlip = { viewModel.setFlipHorizontal(it) },
                 onBrightness = { viewModel.setBrightness(it) },
-                onContrast = { viewModel.setContrast(it) }
+                onContrast = { viewModel.setContrast(it) },
+                onWallPreview = { viewModel.openWallPreview() },
+                onSaveProject = { showProjects = true },
+                onProjects = { showProjects = true }
             )
             WallSizeSection(state, viewModel)
             PaperSection(state, viewModel)
@@ -274,6 +286,8 @@ private fun WallScaleApp(viewModel: WallScaleViewModel = viewModel()) {
     if (showSamples) {
         SampleGalleryDialog(
             samples = SampleCatalog.gallery,
+            favoriteIds = state.favoriteIds,
+            onToggleFavorite = viewModel::toggleFavorite,
             onDismiss = { showSamples = false },
             onSelect = { sample ->
                 showSamples = false
@@ -287,6 +301,27 @@ private fun WallScaleApp(viewModel: WallScaleViewModel = viewModel()) {
             onApply = { text, style ->
                 showCalligraphy = false
                 viewModel.onCalligraphyCreated(text, style)
+            }
+        )
+    }
+    if (showProjects) {
+        SavedProjectsDialog(
+            projects = state.savedProjects,
+            canSaveCurrent = state.source != null,
+            onSave = viewModel::saveProject,
+            onLoad = { project -> viewModel.loadSavedProject(project); showProjects = false },
+            onDelete = viewModel::deleteSavedProject,
+            onDismiss = { showProjects = false }
+        )
+    }
+    if (state.isWallPreviewOpen) {
+        WallMockupDialog(
+            state = state,
+            onDismiss = viewModel::closeWallPreview,
+            onChoosePhoto = { wallPhotoPicker.launch("image/*") },
+            onTakePhoto = {
+                try { wallPhotoCamera.launch(viewModel.createWallPhotoCaptureTarget()) }
+                catch (_: Exception) { scope.launch { snackbars.showSnackbar("No camera app available") } }
             }
         )
     }
@@ -349,6 +384,57 @@ private fun WallScaleApp(viewModel: WallScaleViewModel = viewModel()) {
             }
         )
     }
+}
+
+@Composable
+private fun SavedProjectsDialog(
+    projects: List<SavedProject>,
+    canSaveCurrent: Boolean,
+    onSave: (String) -> Unit,
+    onLoad: (SavedProject) -> Unit,
+    onDelete: (SavedProject) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var name by remember { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Saved projects") },
+        text = {
+            Column(
+                Modifier.fillMaxWidth().heightIn(max = 470.dp).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text("Save this design with its wall measurements, paper, grid, crop, and image settings.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                OutlinedTextField(
+                    value = name, onValueChange = { name = it.take(60) },
+                    label = { Text("Project name") }, singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Button(onClick = { onSave(name); name = "" }, enabled = canSaveCurrent, modifier = Modifier.fillMaxWidth()) {
+                    Text("Save current setup")
+                }
+                if (projects.isEmpty()) {
+                    Text("No saved projects yet.", style = MaterialTheme.typography.bodySmall)
+                } else {
+                    Text("Your projects", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    projects.forEach { project ->
+                        Surface(color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .45f), shape = RoundedCornerShape(12.dp)) {
+                            Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                                Text(project.name, fontWeight = FontWeight.SemiBold)
+                                Text(project.wallSummary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    TextButton(onClick = { onLoad(project) }) { Text("Load") }
+                                    TextButton(onClick = { onDelete(project) }) { Text("Delete") }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } }
+    )
 }
 
 private fun viewModelShare(context: android.content.Context, uri: String, name: String) {
@@ -453,7 +539,10 @@ private fun ImageTools(
     onCrop: () -> Unit,
     onFlip: (Boolean) -> Unit,
     onBrightness: (Float) -> Unit,
-    onContrast: (Float) -> Unit
+    onContrast: (Float) -> Unit,
+    onWallPreview: () -> Unit,
+    onSaveProject: () -> Unit,
+    onProjects: () -> Unit
 ) {
     SectionCard(title = "Artwork", subtitle = "Import and refine your source") {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
@@ -469,6 +558,17 @@ private fun ImageTools(
         }
         OutlinedButton(onClick = onCalligraphy, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
             Icon(Icons.Default.TextFields, null, Modifier.size(18.dp)); Spacer(Modifier.width(7.dp)); Text("Write Arabic calligraphy")
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(onClick = onWallPreview, enabled = state.source != null, modifier = Modifier.weight(1f), shape = RoundedCornerShape(12.dp)) {
+                Text("Wall preview", style = MaterialTheme.typography.labelMedium)
+            }
+            OutlinedButton(onClick = onSaveProject, enabled = state.source != null, modifier = Modifier.weight(.8f), shape = RoundedCornerShape(12.dp)) {
+                Text("Save", style = MaterialTheme.typography.labelMedium)
+            }
+            OutlinedButton(onClick = onProjects, modifier = Modifier.weight(1f), shape = RoundedCornerShape(12.dp)) {
+                Text("Projects", style = MaterialTheme.typography.labelMedium)
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             ToolButton("Crop / trim", Icons.Default.Crop, onCrop, enabled = state.source != null, modifier = Modifier.weight(1f))
@@ -606,7 +706,7 @@ private fun ExportSection(state: UiState, onExport: () -> Unit, onCancel: () -> 
                 Icon(Icons.Default.PictureAsPdf, null); Spacer(Modifier.width(7.dp)); Text("Export PDF")
             }
         }
-        Text("Includes assembly map, labeled ${state.tiling.sheetCount} sheet pages, wall-edge lines, grid and registration marks.",
+        Text("Includes a print-scale check, assembly map, labeled ${state.tiling.sheetCount} sheet pages, wall-edge lines, grid and registration marks.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
